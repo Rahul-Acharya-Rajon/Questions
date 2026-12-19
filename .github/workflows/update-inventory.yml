@@ -1,0 +1,34 @@
+name: Update question bank inventory
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate inventory
+        run: node generate-inventory.js
+
+      - name: Commit inventory when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add inventory.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update question bank inventory"
+            git push
+          fi

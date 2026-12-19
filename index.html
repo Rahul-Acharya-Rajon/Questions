@@ -456,6 +456,14 @@
             return normalize(data);
         }
 
+        async function fromInventoryFile() {
+            const response = await fetch(`./inventory.json?ts=${Date.now()}`, { cache: "no-store" });
+            if (!response.ok) throw new Error("Inventory file unavailable");
+            const data = await response.json();
+            if (!Array.isArray(data)) throw new Error("Invalid inventory file");
+            return normalize(data);
+        }
+
         function githubRepository() {
             const fallback = { owner: "Rahul-Acharya-Rajon", repo: "Questions" };
             const hostname = window.location.hostname.toLowerCase();
@@ -544,6 +552,10 @@
                     if (items.length) return { items, source: "Live folder scan" };
                 } catch (_) {}
             }
+            try {
+                const items = await fromInventoryFile();
+                if (items.length) return { items, source: "Repository inventory" };
+            } catch (_) {}
             try {
                 const items = await fromGitHub();
                 return { items, source: "GitHub live inventory" };
