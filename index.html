@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Question bank collection">
+    <title>Question Library</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap");
+
+        :root {
+            --ink: #eff6ff;
+            --muted: #9ba9c3;
+            --page: #080b14;
+            --panel: rgba(20, 27, 47, 0.72);
+            --panel-strong: #171f36;
+            --line: rgba(255, 255, 255, 0.09);
+            --mint: #65e6bd;
+            --blue: #82aaff;
+            --violet: #bd91ff;
+            --orange: #ffbd80;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(101, 230, 189, 0.13), transparent 27rem),
+                radial-gradient(circle at 90% 20%, rgba(130, 170, 255, 0.14), transparent 30rem),
+                radial-gradient(circle at 55% 100%, rgba(189, 145, 255, 0.08), transparent 35rem),
+                var(--page);
+            font-family: "Manrope", "Noto Sans Bengali", sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.22;
+            background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        .shell {
+            position: relative;
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 38px 0 80px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 54px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--ink);
+            font-size: 0.86rem;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 37px;
+            height: 37px;
+            place-items: center;
+            border: 1px solid rgba(101, 230, 189, .42);
+            border-radius: 12px;
+            background: rgba(101, 230, 189, .12);
+            color: var(--mint);
+        }
+
+        .live {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .live::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow: 0 0 14px var(--mint);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 330px;
+            gap: 48px;
+            align-items: end;
+            margin-bottom: 42px;
+        }
+
+        .kicker {
+            margin: 0 0 16px;
+            color: var(--mint);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(3.1rem, 7.5vw, 7.2rem);
+            line-height: .84;
+            letter-spacing: -.075em;
+        }
+
+        h1 span {
+            color: transparent;
+            background: linear-gradient(100deg, var(--mint), var(--blue) 58%, var(--violet));
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .intro {
+            margin: 20px 0 0;
+            color: var(--muted);
+            font-family: "Noto Sans Bengali", "Manrope", sans-serif;
+            line-height: 1.72;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat {
+            min-height: 112px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: var(--panel);
+            backdrop-filter: blur(18px);
+        }
+
+        .stat strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 2.35rem;
+            line-height: 1;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .72rem;
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: minmax(200px, 1fr) auto;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap::before {
+            content: "⌕";
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-54%);
+            color: var(--muted);
+            font-size: 1.35rem;
+        }
+
+        .search {
+            width: 100%;
+            height: 48px;
+            padding: 0 18px 0 48px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            outline: none;
+            color: var(--ink);
+            background: rgba(255,255,255,.055);
+            font: inherit;
+        }
+
+        .search:focus {
+            border-color: rgba(101,230,189,.65);
+            box-shadow: 0 0 0 4px rgba(101,230,189,.09);
+        }
+
+        .source {
+            display: inline-flex;
+            align-items: center;
+            height: 48px;
+            padding: 0 15px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            color: var(--muted);
+            background: rgba(255,255,255,.035);
+            font-size: .72rem;
+        }
+
+        .direct-open-notice {
+            display: none;
+            margin: 0 0 18px;
+            padding: 15px 17px;
+            border: 1px solid rgba(255, 189, 128, .38);
+            border-radius: 16px;
+            color: #ffd7ad;
+            background: rgba(255, 189, 128, .09);
+            font-family: "Noto Sans Bengali", "Manrope", sans-serif;
+            line-height: 1.55;
+        }
+
+        .direct-open-notice a {
+            color: var(--mint);
+            font-weight: 800;
+        }
+
+        #libraries { display: grid; gap: 36px; }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            margin-bottom: 13px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 1.12rem;
+            letter-spacing: -.02em;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: .72rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .bank-link {
+            position: relative;
+            display: grid;
+            grid-template-columns: 47px minmax(0, 1fr) 24px;
+            gap: 13px;
+            align-items: center;
+            min-height: 94px;
+            padding: 15px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            color: var(--ink);
+            background: var(--panel);
+            text-decoration: none;
+            backdrop-filter: blur(16px);
+            transition: transform .2s ease, border-color .2s ease, background .2s ease;
+        }
+
+        .bank-link::before {
+            content: "";
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            right: -70px;
+            bottom: -85px;
+            border-radius: 50%;
+            background: var(--card-glow, var(--mint));
+            filter: blur(38px);
+            opacity: 0;
+            transition: opacity .2s ease;
+        }
+
+        .bank-link:hover,
+        .bank-link:focus-visible {
+            transform: translateY(-4px);
+            border-color: rgba(130,170,255,.48);
+            background: var(--panel-strong);
+            outline: none;
+        }
+
+        .bank-link:hover::before { opacity: .22; }
+
+        .bank-icon {
+            display: grid;
+            width: 47px;
+            height: 47px;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 15px;
+            color: #090d19;
+            background: linear-gradient(135deg, var(--card-color, var(--mint)), rgba(255,255,255,.82));
+            font-size: .77rem;
+            font-weight: 850;
+        }
+
+        .bank-name {
+            display: block;
+            overflow: hidden;
+            font-size: .92rem;
+            font-weight: 760;
+            line-height: 1.25;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .bank-path {
+            display: block;
+            margin-top: 6px;
+            overflow: hidden;
+            color: var(--muted);
+            font-size: .68rem;
+            font-weight: 500;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .arrow { color: var(--muted); font-size: 1.15rem; transition: color .2s, transform .2s; }
+        .bank-link:hover .arrow { color: var(--mint); transform: translate(2px,-2px); }
+
+        [hidden] { display: none !important; }
+
+        .empty {
+            padding: 38px;
+            border: 1px dashed var(--line);
+            border-radius: 20px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .stats { max-width: 330px; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 580px) {
+            .shell { width: min(100% - 24px, 1180px); padding-top: 22px; }
+            .topbar { margin-bottom: 38px; }
+            .live { display: none; }
+            h1 { font-size: 3.35rem; }
+            .hero { gap: 28px; }
+            .grid { grid-template-columns: 1fr; }
+            .toolbar { grid-template-columns: 1fr; }
+            .source { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <nav class="topbar" aria-label="Site navigation">
+            <a class="brand" href="#"><span class="brand-mark">Q</span> Question Library</a>
+            <span class="live" id="liveStatus">Inventory ready</span>
+        </nav>
+
+        <section class="hero">
+            <div>
+                <p class="kicker">Your study archive</p>
+                <h1>Question<br><span>Banks.</span></h1>
+                <p class="intro">সব প্রশ্ন ব্যাংক একটি সুন্দর লাইব্রেরিতে। নতুন ফাইল যোগ করলেই হোমপেজে তা স্বয়ংক্রিয়ভাবে দেখা যাবে।</p>
+            </div>
+            <div class="stats">
+                <div class="stat"><strong id="bankCount">0</strong><span>Question banks</span></div>
+                <div class="stat"><strong id="categoryCount">0</strong><span>Collections</span></div>
+            </div>
+        </section>
+
+        <div class="toolbar">
+            <div class="search-wrap">
+                <input id="search" class="search" type="search" placeholder="Bank বা ফোল্ডার খুঁজুন…" aria-label="Search question banks">
+            </div>
+            <span class="source" id="sourceLabel">Scanning library…</span>
+        </div>
+
+        <p class="direct-open-notice" id="directOpenNotice">
+            আপনি index.html সরাসরি খুলেছেন। browser security-এর কারণে এই অবস্থায় local folder scan সম্ভব নয়।
+            <a href="http://127.0.0.1:8000">Local server URL-এ খুলুন</a> অথবা terminal-এ <strong>node serve.js</strong> চালান।
+        </p>
+
+        <div id="libraries"></div>
+        <p id="empty" class="empty" hidden>কোনো question bank পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজুন।</p>
+    </main>
+
+    <script>
+        const FALLBACK = [
+            ["onushiloni / physics_first", "onushiloni/physics_first/p101.html"],
+            ["onushiloni / physics_first", "onushiloni/physics_first/p102.html"],
+            ["onushiloni / physics_second", "onushiloni/physics_second/p201.html"],
+            ["question_bank / engineering", "question_bank/engineering/buet/mcq.html"],
+            ["question_bank / gst", "question_bank/gst/a_unit.html"],
+            ["question_bank / medical", "question_bank/medical/afmc.html"]
+        ].map(([category, path]) => ({ category, path }));
+
+        const nameOverrides = {
+            p101: "p101", p102: "p102", p103: "p103", p104: "p104", p105: "p105", p106: "p106",
+            p107: "p107", p108: "p108", p109: "p109", p110: "p110", p201: "p201", p202: "p202",
+            p203: "p203", p204: "p204", p205: "p205", p206: "p206", p207: "p207",
+            mcq: "BUET MCQ", written: "BUET Written", a_unit: "GST A Unit", b_unit: "GST B Unit",
+            cou_a_unit: "COU A Unit", afmc: "AFMC", dental: "Dental"
+        };
+
+        function humanName(path) {
+            const file = path.split("/").pop().replace(/\.html$/i, "");
+            if (nameOverrides[file]) return nameOverrides[file];
+            return file.split(/[-_]+/).filter(Boolean).map(word => word.length < 4
+                ? word.toUpperCase()
+                : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(" ");
+        }
+
+        function categoryFor(path) {
+            const parts = path.split("/");
+            if (parts.length > 2) return parts.slice(0, -1).join(" / ");
+            if (parts.length === 2) return parts[0];
+            return "Question Banks";
+        }
+
+        function normalize(items) {
+            return items
+                .map(item => typeof item === "string" ? { path: item, category: categoryFor(item) } : item)
+                .filter(item => item.path && item.path !== "index.html" && /\.html$/i.test(item.path))
+                .map(item => ({ path: item.path.replace(/^\/+/, ""), category: item.category || categoryFor(item.path) }))
+                .filter((item, index, all) => all.findIndex(other => other.path === item.path) === index)
+                .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+        }
+
+        async function fromLocalApi() {
+            const response = await fetch(`/api/question-banks?ts=${Date.now()}`, { cache: "no-store" });
+            if (!response.ok) throw new Error("Local API unavailable");
+            const data = await response.json();
+            if (!Array.isArray(data)) throw new Error("Invalid local API response");
+            return normalize(data);
+        }
+
+        function githubRepository() {
+            const fallback = { owner: "Rahul-Acharya-Rajon", repo: "Questions" };
+            const hostname = window.location.hostname.toLowerCase();
+            const pathParts = window.location.pathname.split("/").filter(Boolean);
+
+            if (hostname.endsWith(".github.io")) {
+                const owner = hostname.slice(0, -".github.io".length);
+                if (!owner) return fallback;
+                if (pathParts.length && pathParts[0].toLowerCase() !== "index.html") {
+                    return { owner, repo: pathParts[0] };
+                }
+                return { owner, repo: owner === fallback.owner.toLowerCase() ? fallback.repo : `${owner}.github.io` };
+            }
+
+            return fallback;
+        }
+
+        async function githubJson(url) {
+            const response = await fetch(url, {
+                headers: { "Accept": "application/vnd.github+json" },
+                cache: "no-store"
+            });
+            if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+            return response.json();
+        }
+
+        async function fromGitHub() {
+            const { owner, repo } = githubRepository();
+            let branches = [];
+
+            try {
+                const repository = await githubJson(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+                if (repository.default_branch) branches.push(repository.default_branch);
+            } catch (_) {}
+
+            ["main", "master"].forEach(branch => {
+                if (!branches.includes(branch)) branches.push(branch);
+            });
+
+            for (const branch of branches) {
+                try {
+                    const data = await githubJson(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
+                    const paths = (data.tree || [])
+                        .filter(item => item.type === "blob" && /\.html$/i.test(item.path) && item.path !== "index.html")
+                        .map(item => item.path);
+                    if (paths.length) return normalize(paths);
+                } catch (_) {}
+            }
+
+            throw new Error("GitHub inventory unavailable");
+        }
+
+        function flattenJsDelivrFiles(entries, prefix = "") {
+            const files = [];
+            (entries || []).forEach(entry => {
+                const name = prefix ? `${prefix}/${entry.name}` : entry.name;
+                if (entry.type === "file") files.push(name);
+                if (entry.type === "directory" && entry.files) {
+                    files.push(...flattenJsDelivrFiles(entry.files, name));
+                }
+            });
+            return files;
+        }
+
+        async function fromJsDelivr() {
+            const { owner, repo } = githubRepository();
+            for (const branch of ["", "main", "master"]) {
+                try {
+                    const ref = branch ? `@${encodeURIComponent(branch)}` : "";
+                    const data = await githubJson(`https://data.jsdelivr.com/v1/package/gh/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${ref}`);
+                    const paths = flattenJsDelivrFiles(data.files)
+                        .filter(path => /\.html$/i.test(path) && path !== "index.html");
+                    if (paths.length) return normalize(paths);
+                } catch (_) {}
+            }
+            throw new Error("CDN inventory unavailable");
+        }
+
+        async function discover() {
+            if (window.location.protocol === "file:") {
+                return { items: normalize(FALLBACK), source: "Direct file mode — server required" };
+            }
+            if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
+                try {
+                    const items = await fromLocalApi();
+                    if (items.length) return { items, source: "Live folder scan" };
+                } catch (_) {}
+            }
+            try {
+                const items = await fromGitHub();
+                return { items, source: "GitHub live inventory" };
+            } catch (_) {}
+            try {
+                const items = await fromJsDelivr();
+                return { items, source: "Repository CDN inventory" };
+            } catch (_) {}
+            return { items: normalize(FALLBACK), source: "Built-in fallback" };
+        }
+
+        function palette(index) {
+            const colors = ["#65e6bd", "#82aaff", "#bd91ff", "#ffbd80", "#70d8ff", "#ed91c5"];
+            return colors[index % colors.length];
+        }
+
+        function render(items) {
+            const libraries = document.getElementById("libraries");
+            libraries.innerHTML = "";
+            const grouped = new Map();
+            items.forEach(item => {
+                if (!grouped.has(item.category)) grouped.set(item.category, []);
+                grouped.get(item.category).push(item);
+            });
+
+            [...grouped.entries()].forEach(([category, banks], sectionIndex) => {
+                const section = document.createElement("section");
+                section.dataset.section = "";
+                section.innerHTML = `<div class="section-heading"><h2></h2><span></span></div><div class="grid"></div>`;
+                section.querySelector("h2").textContent = category;
+                section.querySelector(".section-heading span").textContent = `${banks.length} bank${banks.length === 1 ? "" : "s"}`;
+                const grid = section.querySelector(".grid");
+
+                banks.forEach((bank, bankIndex) => {
+                    const color = palette(sectionIndex + bankIndex);
+                    const link = document.createElement("a");
+                    link.className = "bank-link";
+                    link.href = bank.path;
+                    link.dataset.name = `${category} ${humanName(bank.path)} ${bank.path}`.toLowerCase();
+                    link.style.setProperty("--card-color", color);
+                    link.style.setProperty("--card-glow", color);
+                    link.innerHTML = `<span class="bank-icon"></span><span><span class="bank-name"></span><small class="bank-path"></small></span><span class="arrow">↗</span>`;
+                    link.querySelector(".bank-icon").textContent = humanName(bank.path).replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "QB";
+                    link.querySelector(".bank-name").textContent = humanName(bank.path);
+                    link.querySelector(".bank-path").textContent = bank.path;
+                    grid.appendChild(link);
+                });
+                libraries.appendChild(section);
+            });
+
+            document.getElementById("bankCount").textContent = items.length;
+            document.getElementById("categoryCount").textContent = grouped.size;
+        }
+
+        function setupSearch() {
+            const search = document.getElementById("search");
+            const empty = document.getElementById("empty");
+            search.addEventListener("input", () => {
+                const query = search.value.trim().toLowerCase();
+                let visible = 0;
+                document.querySelectorAll("[data-section]").forEach(section => {
+                    let sectionVisible = 0;
+                    section.querySelectorAll(".bank-link").forEach(link => {
+                        const match = link.dataset.name.includes(query);
+                        link.hidden = !match;
+                        if (match) sectionVisible++;
+                    });
+                    section.hidden = sectionVisible === 0;
+                    visible += sectionVisible;
+                });
+                empty.hidden = visible !== 0;
+            });
+        }
+
+        let searchInitialized = false;
+        let refreshTimer = null;
+
+        async function refreshInventory() {
+            const { items, source } = await discover();
+            render(items);
+            if (!searchInitialized) {
+                setupSearch();
+                searchInitialized = true;
+            }
+            document.getElementById("sourceLabel").textContent = source;
+            document.getElementById("liveStatus").textContent = source;
+        }
+
+        if (window.location.protocol === "file:") {
+            document.getElementById("directOpenNotice").style.display = "block";
+        }
+
+        refreshInventory();
+        refreshTimer = window.setInterval(refreshInventory, 30000);
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") refreshInventory();
+        });
+    </script>
+</body>
+
+</html>
