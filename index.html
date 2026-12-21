@@ -22,9 +22,13 @@
             --orange: #ffbd80;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             min-height: 100vh;
@@ -45,7 +49,7 @@
             inset: 0;
             pointer-events: none;
             opacity: 0.22;
-            background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-image: linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
             background-size: 48px 48px;
             mask-image: linear-gradient(to bottom, black, transparent 85%);
         }
@@ -199,13 +203,13 @@
             border-radius: 15px;
             outline: none;
             color: var(--ink);
-            background: rgba(255,255,255,.055);
+            background: rgba(255, 255, 255, .055);
             font: inherit;
         }
 
         .search:focus {
-            border-color: rgba(101,230,189,.65);
-            box-shadow: 0 0 0 4px rgba(101,230,189,.09);
+            border-color: rgba(101, 230, 189, .65);
+            box-shadow: 0 0 0 4px rgba(101, 230, 189, .09);
         }
 
         .source {
@@ -216,7 +220,7 @@
             border: 1px solid var(--line);
             border-radius: 15px;
             color: var(--muted);
-            background: rgba(255,255,255,.035);
+            background: rgba(255, 255, 255, .035);
             font-size: .72rem;
         }
 
@@ -237,7 +241,10 @@
             font-weight: 800;
         }
 
-        #libraries { display: grid; gap: 36px; }
+        #libraries {
+            display: grid;
+            gap: 36px;
+        }
 
         .section-heading {
             display: flex;
@@ -298,22 +305,24 @@
         .bank-link:hover,
         .bank-link:focus-visible {
             transform: translateY(-4px);
-            border-color: rgba(130,170,255,.48);
+            border-color: rgba(130, 170, 255, .48);
             background: var(--panel-strong);
             outline: none;
         }
 
-        .bank-link:hover::before { opacity: .22; }
+        .bank-link:hover::before {
+            opacity: .22;
+        }
 
         .bank-icon {
             display: grid;
             width: 47px;
             height: 47px;
             place-items: center;
-            border: 1px solid rgba(255,255,255,.13);
+            border: 1px solid rgba(255, 255, 255, .13);
             border-radius: 15px;
             color: #090d19;
-            background: linear-gradient(135deg, var(--card-color, var(--mint)), rgba(255,255,255,.82));
+            background: linear-gradient(135deg, var(--card-color, var(--mint)), rgba(255, 255, 255, .82));
             font-size: .77rem;
             font-weight: 850;
         }
@@ -339,10 +348,20 @@
             white-space: nowrap;
         }
 
-        .arrow { color: var(--muted); font-size: 1.15rem; transition: color .2s, transform .2s; }
-        .bank-link:hover .arrow { color: var(--mint); transform: translate(2px,-2px); }
+        .arrow {
+            color: var(--muted);
+            font-size: 1.15rem;
+            transition: color .2s, transform .2s;
+        }
 
-        [hidden] { display: none !important; }
+        .bank-link:hover .arrow {
+            color: var(--mint);
+            transform: translate(2px, -2px);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
 
         .empty {
             padding: 38px;
@@ -353,20 +372,52 @@
         }
 
         @media (max-width: 900px) {
-            .hero { grid-template-columns: 1fr; }
-            .stats { max-width: 330px; }
-            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                max-width: 330px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 580px) {
-            .shell { width: min(100% - 24px, 1180px); padding-top: 22px; }
-            .topbar { margin-bottom: 38px; }
-            .live { display: none; }
-            h1 { font-size: 3.35rem; }
-            .hero { gap: 28px; }
-            .grid { grid-template-columns: 1fr; }
-            .toolbar { grid-template-columns: 1fr; }
-            .source { display: none; }
+            .shell {
+                width: min(100% - 24px, 1180px);
+                padding-top: 22px;
+            }
+
+            .topbar {
+                margin-bottom: 38px;
+            }
+
+            .live {
+                display: none;
+            }
+
+            h1 {
+                font-size: 3.35rem;
+            }
+
+            .hero {
+                gap: 28px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .source {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -382,7 +433,7 @@
             <div>
                 <p class="kicker">Your study archive</p>
                 <h1>Question<br><span>Banks.</span></h1>
-                <p class="intro">সব প্রশ্ন ব্যাংক একটি সুন্দর লাইব্রেরিতে। নতুন ফাইল যোগ করলেই হোমপেজে তা স্বয়ংক্রিয়ভাবে দেখা যাবে।</p>
+                <p class="intro">Here you can find all your question banks organized by category.</p>
             </div>
             <div class="stats">
                 <div class="stat"><strong id="bankCount">0</strong><span>Question banks</span></div>
@@ -392,14 +443,16 @@
 
         <div class="toolbar">
             <div class="search-wrap">
-                <input id="search" class="search" type="search" placeholder="Bank বা ফোল্ডার খুঁজুন…" aria-label="Search question banks">
+                <input id="search" class="search" type="search" placeholder="Bank বা ফোল্ডার খুঁজুন…"
+                    aria-label="Search question banks">
             </div>
             <span class="source" id="sourceLabel">Scanning library…</span>
         </div>
 
         <p class="direct-open-notice" id="directOpenNotice">
             আপনি index.html সরাসরি খুলেছেন। browser security-এর কারণে এই অবস্থায় local folder scan সম্ভব নয়।
-            <a href="http://127.0.0.1:8000">Local server URL-এ খুলুন</a> অথবা terminal-এ <strong>node serve.js</strong> চালান।
+            <a href="http://127.0.0.1:8000">Local server URL-এ খুলুন</a> অথবা terminal-এ <strong>node serve.js</strong>
+            চালান।
         </p>
 
         <div id="libraries"></div>
@@ -497,7 +550,7 @@
             try {
                 const repository = await githubJson(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
                 if (repository.default_branch) branches.push(repository.default_branch);
-            } catch (_) {}
+            } catch (_) { }
 
             ["main", "master"].forEach(branch => {
                 if (!branches.includes(branch)) branches.push(branch);
@@ -510,7 +563,7 @@
                         .filter(item => item.type === "blob" && /\.html$/i.test(item.path) && item.path !== "index.html")
                         .map(item => item.path);
                     if (paths.length) return normalize(paths);
-                } catch (_) {}
+                } catch (_) { }
             }
 
             throw new Error("GitHub inventory unavailable");
@@ -537,7 +590,7 @@
                     const paths = flattenJsDelivrFiles(data.files)
                         .filter(path => /\.html$/i.test(path) && path !== "index.html");
                     if (paths.length) return normalize(paths);
-                } catch (_) {}
+                } catch (_) { }
             }
             throw new Error("CDN inventory unavailable");
         }
@@ -550,20 +603,20 @@
                 try {
                     const items = await fromLocalApi();
                     if (items.length) return { items, source: "Live folder scan" };
-                } catch (_) {}
+                } catch (_) { }
             }
             try {
                 const items = await fromInventoryFile();
                 if (items.length) return { items, source: "Repository inventory" };
-            } catch (_) {}
+            } catch (_) { }
             try {
                 const items = await fromGitHub();
                 return { items, source: "GitHub live inventory" };
-            } catch (_) {}
+            } catch (_) { }
             try {
                 const items = await fromJsDelivr();
                 return { items, source: "Repository CDN inventory" };
-            } catch (_) {}
+            } catch (_) { }
             return { items: normalize(FALLBACK), source: "Built-in fallback" };
         }
 
