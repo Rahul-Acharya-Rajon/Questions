@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Allin1exam Question Bank Enhancer",
+  "version": "1.0.0",
+  "description": "Adds saved questions, answer-key controls, feedback, and explanations to the Allin1exam question banks.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["file:///*"],
+      "js": ["question-bank.js"],
+      "css": ["question-bank.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
