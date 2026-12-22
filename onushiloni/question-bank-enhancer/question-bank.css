@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap");
+
 html.qb-enhanced {
     color-scheme: dark;
     min-height: 100%;
@@ -12,7 +14,22 @@ body.qb-enhanced {
         radial-gradient(ellipse at 50% 0, rgba(63, 53, 42, 0.18), transparent 58%),
         #100f0e;
     color: #eeeae6;
-    font-family: Inter, "Nirmala UI", "Noto Sans Bengali", sans-serif;
+    font-family: "Noto Sans Bengali", "Nirmala UI", Inter, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+.qb-enhanced .stu-questions,
+.qb-enhanced .qb-toolbar,
+.qb-enhanced .qb-teacher-filters {
+    font-family: "Noto Sans Bengali", "Nirmala UI", Inter, system-ui, sans-serif;
+}
+
+.qb-enhanced .stu-q h3,
+.qb-enhanced .stu-options .stu-opt,
+.qb-enhanced .stu-explain,
+.qb-enhanced .qb-feedback {
+    font-family: "Noto Sans Bengali", "Nirmala UI", Inter, system-ui, sans-serif;
 }
 
 .qb-enhanced .stu-questions {

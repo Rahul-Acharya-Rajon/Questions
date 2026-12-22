@@ -2,7 +2,9 @@
     const pagePath = decodeURIComponent(window.location.pathname)
         .replace(/\\/g, "/")
         .toLowerCase();
-    const supportedBank = /\/c(?:101|102|103|104|105|201|202)\.html$/.test(pagePath);
+    const supportedBank = pagePath.includes("/onushiloni/")
+        && !pagePath.includes("/onushiloni/question-bank-enhancer/")
+        && /\.html$/.test(pagePath);
     const supportedProtocol = ["file:", "http:", "https:"].includes(window.location.protocol);
 
     if (!supportedProtocol || !supportedBank ||
@@ -14,6 +16,11 @@
     if (document.body) {
         document.body.classList.add("qb-enhanced");
     }
+
+    const lazyRenderStyle = document.createElement("style");
+    lazyRenderStyle.textContent =
+        ".stu-questions > .qb-q { content-visibility: auto; contain-intrinsic-size: auto 420px; }";
+    document.head.append(lazyRenderStyle);
 
     const correctAnswers = new WeakMap();
     const answerKeySnapshots = new WeakMap();
@@ -105,59 +112,117 @@
 
     const teacherFilters = document.createElement("div");
     teacherFilters.className = "qb-teacher-filters";
-    teacherFilters.hidden = bankName !== "c101";
     const teacherFilterLabel = document.createElement("span");
     teacherFilterLabel.className = "qb-teacher-filter-label";
     teacherFilterLabel.textContent = "স্যার অনুযায়ী:";
     const teacherFilterButtons = new Map();
     const teacherCards = new Map();
 
-    if (bankName === "c101") {
-        questionCards.forEach((card) => {
-            const teacherBadge = Array.from(
-                card.querySelectorAll(".q-tags .badge.info")
-            ).map((badge) => (badge.innerText || badge.textContent).replace(/\s+/g, " ").trim())
-                .find((tag) => /\bsir\b|স্যার/i.test(tag));
+    const topicFilters = document.createElement("div");
+    topicFilters.className = "qb-teacher-filters";
+    const topicFilterLabel = document.createElement("span");
+    topicFilterLabel.className = "qb-teacher-filter-label";
+    topicFilterLabel.textContent = "টপিক অনুযায়ী:";
+    const topicFilterButtons = new Map();
+    const topicCards = new Map();
 
-            if (!teacherBadge) {
-                teacherByCard.set(card, null);
-                return;
-            }
+    const examFilters = document.createElement("div");
+    examFilters.className = "qb-teacher-filters";
+    const examFilterLabel = document.createElement("span");
+    examFilterLabel.className = "qb-teacher-filter-label";
+    examFilterLabel.textContent = "পরীক্ষা অনুযায়ী:";
+    const examFilterButtons = new Map();
+    const examCards = new Map();
 
-            const teacherName = teacherBadge
-                .split("·")[0]
-                .trim()
-                .replace(/\s+\d{4}(?:-\d{2})?$/, "")
-                .trim();
-            if (!teacherName) {
-                teacherByCard.set(card, null);
-                return;
-            }
+    questionCards.forEach((card) => {
+        const badges = Array.from(card.querySelectorAll(".q-tags .badge")).map((badge) => ({
+            element: badge,
+            text: (badge.innerText || badge.textContent).replace(/\s+/g, " ").trim()
+        }));
 
-            teacherByCard.set(card, teacherName);
-            if (!teacherCards.has(teacherName)) {
-                teacherCards.set(teacherName, []);
-            }
+        const teacherBadge = badges.find(({ text }) => /\bsir\b|স্যার/i.test(text));
+        const teacherName = teacherBadge
+            ? teacherBadge.text.split("·")[0].trim().replace(/\s+\d{4}(?:-\d{2})?$/, "").trim()
+            : null;
+        teacherByCard.set(card, teacherName);
+        if (teacherName) {
+            if (!teacherCards.has(teacherName)) teacherCards.set(teacherName, []);
             teacherCards.get(teacherName).push(card);
+        }
+
+        const topics = Array.from(new Set(badges
+            .filter(({ element }) => element.classList.contains("neutral"))
+            .map(({ text }) => text)
+            .filter(Boolean)));
+        card._qbTopics = topics;
+        topics.forEach((topic) => {
+            if (!topicCards.has(topic)) topicCards.set(topic, []);
+            topicCards.get(topic).push(card);
         });
 
-        Array.from(teacherCards.keys())
-            .sort((left, right) => left.localeCompare(right))
-            .forEach((teacherName) => {
-                const button = document.createElement("button");
-                button.type = "button";
-                button.className = "qb-teacher-chip";
-                button.textContent = teacherName;
-                button.setAttribute("aria-pressed", "false");
-                teacherFilterButtons.set(teacherName, button);
-                teacherFilters.append(button);
-            });
-    }
+        const exams = badges
+            .filter(({ element, text }) =>
+                element.classList.contains("info") &&
+                !/\bsir\b|স্যার|সম্ভাব্য অনুশীলনীর প্রশ্ন|likely practice/i.test(text))
+            .map(({ text }) => text)
+            .filter(Boolean);
+        card._qbExams = exams;
+        exams.forEach((exam) => {
+            if (!examCards.has(exam)) examCards.set(exam, []);
+            examCards.get(exam).push(card);
+        });
+    });
+
+    Array.from(teacherCards.keys())
+        .sort((left, right) => left.localeCompare(right))
+        .forEach((teacherName) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "qb-teacher-chip";
+            button.textContent = teacherName;
+            button.setAttribute("aria-pressed", "false");
+            teacherFilterButtons.set(teacherName, button);
+            teacherFilters.append(button);
+        });
+
+    Array.from(topicCards.keys())
+        .sort((left, right) => left.localeCompare(right))
+        .forEach((topic) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "qb-teacher-chip";
+            button.textContent = topic;
+            button.setAttribute("aria-pressed", "false");
+            topicFilterButtons.set(topic, button);
+            topicFilters.append(button);
+        });
+
+    Array.from(examCards.keys())
+        .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }))
+        .forEach((exam) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "qb-teacher-chip";
+            button.textContent = exam;
+            button.setAttribute("aria-pressed", "false");
+            examFilterButtons.set(exam, button);
+            examFilters.append(button);
+        });
 
     if (teacherCards.size > 0) {
         teacherFilters.insertBefore(teacherFilterLabel, teacherFilters.firstChild);
     } else {
         teacherFilters.hidden = true;
+    }
+    if (topicCards.size > 0) {
+        topicFilters.insertBefore(topicFilterLabel, topicFilters.firstChild);
+    } else {
+        topicFilters.hidden = true;
+    }
+    if (examCards.size > 0) {
+        examFilters.insertBefore(examFilterLabel, examFilters.firstChild);
+    } else {
+        examFilters.hidden = true;
     }
 
     const savedEmpty = document.createElement("p");
@@ -165,7 +230,9 @@
     savedEmpty.textContent = "এই bank-এ কোনো প্রশ্ন Save করা নেই।";
     savedEmpty.hidden = true;
     questionList.insertBefore(teacherFilters, toolbar.nextSibling);
-    questionList.insertBefore(savedEmpty, teacherFilters.nextSibling);
+    questionList.insertBefore(topicFilters, teacherFilters.nextSibling);
+    questionList.insertBefore(examFilters, topicFilters.nextSibling);
+    questionList.insertBefore(savedEmpty, examFilters.nextSibling);
 
     const setExplanationVisibility = (card, visible) => {
         const explanation = card.querySelector(".stu-explain");
@@ -272,6 +339,26 @@
             return;
         }
 
+        if (Array.from(questionCards).some((card) =>
+            card.dataset.qbInitialized !== "true")) {
+            const initializeRemaining = () => {
+                const chunkStart = nextCardIndex;
+                while (nextCardIndex < questionCards.length &&
+                    nextCardIndex - chunkStart < 8) {
+                    initializeCard(questionCards[nextCardIndex], nextCardIndex);
+                    nextCardIndex += 1;
+                }
+
+                if (nextCardIndex < questionCards.length) {
+                    window.setTimeout(initializeRemaining, 0);
+                } else {
+                    revealAnswerKey(mode);
+                }
+            };
+            window.setTimeout(initializeRemaining, 0);
+            return;
+        }
+
         if (revealMode === null) {
             questionCards.forEach((card) => {
                 answerKeySnapshots.set(card, captureQuestionState(card));
@@ -312,6 +399,22 @@
     showAllButton.addEventListener("click", () => revealAnswerKey("all"));
     showAnswersButton.addEventListener("click", () => revealAnswerKey("answers"));
 
+    const updateTopicProgress = () => {
+        topicFilterButtons.forEach((button, topic) => {
+            const topicCardsForTopic = topicCards.get(topic) || [];
+            const total = topicCardsForTopic.length;
+            const answered = topicCardsForTopic.filter((card) =>
+                card.classList.contains("qb-answered")).length;
+            const percentage = total > 0 ? Math.round((answered / total) * 100) : 0;
+            button.textContent = `${topic} · ${total}টি প্রশ্ন · ${answered}/${total} (${percentage}%)`;
+            button.title = `${topic}: ${total}টি প্রশ্ন, ${answered}টি উত্তর দেওয়া হয়েছে (${percentage}%)`;
+            button.setAttribute(
+                "aria-label",
+                `${topic}, ${total}টি প্রশ্ন, ${answered}টি উত্তর দেওয়া হয়েছে, ${percentage}% সম্পন্ন`
+            );
+        });
+    };
+
     const updateProgress = () => {
         const answeredCount = Array.from(questionCards)
             .filter((card) => card.classList.contains("qb-answered"))
@@ -324,7 +427,10 @@
             `${progressText} প্রশ্নের উত্তর দেওয়া হয়েছে`
         );
         progressFill.style.width = `${(answeredCount / questionCards.length) * 100}%`;
+        updateTopicProgress();
     };
+
+    updateProgress();
 
     const savedButtons = [];
     const savedQuestionIds = new Set();
@@ -337,6 +443,8 @@
     let saveInProgress = false;
     let savedOnly = false;
     let activeTeacher = null;
+    let activeTopic = null;
+    let activeExam = null;
 
     const applySavedFilter = () => {
         let visibleSavedCount = 0;
@@ -344,8 +452,11 @@
             const id = savedIdByCard.get(card);
             const isSaved = Boolean(id && savedQuestionIds.has(id));
             const matchesTeacher = !activeTeacher || teacherByCard.get(card) === activeTeacher;
-            card.hidden = (savedOnly && !isSaved) || !matchesTeacher;
-            if (isSaved && matchesTeacher) {
+            const matchesTopic = !activeTopic || (card._qbTopics || []).includes(activeTopic);
+            const matchesExam = !activeExam || (card._qbExams || []).includes(activeExam);
+            const matchesFilters = matchesTeacher && matchesTopic && matchesExam;
+            card.hidden = (savedOnly && !isSaved) || !matchesFilters;
+            if (isSaved && matchesFilters) {
                 visibleSavedCount += 1;
             }
         });
@@ -353,6 +464,16 @@
         savedEmpty.hidden = !savedOnly || visibleSavedCount > 0;
         teacherFilterButtons.forEach((button, teacherName) => {
             const isActive = activeTeacher === teacherName;
+            button.classList.toggle("is-active", isActive);
+            button.setAttribute("aria-pressed", String(isActive));
+        });
+        topicFilterButtons.forEach((button, topic) => {
+            const isActive = activeTopic === topic;
+            button.classList.toggle("is-active", isActive);
+            button.setAttribute("aria-pressed", String(isActive));
+        });
+        examFilterButtons.forEach((button, exam) => {
+            const isActive = activeExam === exam;
             button.classList.toggle("is-active", isActive);
             button.setAttribute("aria-pressed", String(isActive));
         });
@@ -367,6 +488,20 @@
     teacherFilterButtons.forEach((button, teacherName) => {
         button.addEventListener("click", () => {
             activeTeacher = activeTeacher === teacherName ? null : teacherName;
+            applySavedFilter();
+        });
+    });
+
+    topicFilterButtons.forEach((button, topic) => {
+        button.addEventListener("click", () => {
+            activeTopic = activeTopic === topic ? null : topic;
+            applySavedFilter();
+        });
+    });
+
+    examFilterButtons.forEach((button, exam) => {
+        button.addEventListener("click", () => {
+            activeExam = activeExam === exam ? null : exam;
             applySavedFilter();
         });
     });
@@ -488,7 +623,12 @@
         });
     };
 
-    questionCards.forEach((card, index) => {
+    const initializeCard = (card, index) => {
+        if (card.dataset.qbInitialized === "true") {
+            return;
+        }
+        card.dataset.qbInitialized = "true";
+
         const optionGroup = card.querySelector(".stu-options");
         const explanation = card.querySelector(".stu-explain");
         const options = optionGroup
@@ -614,22 +754,47 @@
                 answerKeySnapshots.set(card, updatedState);
             }
         });
-    });
+    };
 
-    readSavedQuestions((storageError, savedIds) => {
-        if (storageError) {
-            showStorageError(storageError.message);
+    const scheduleIdle = (callback) => {
+        if ("requestIdleCallback" in window) {
+            window.requestIdleCallback(callback, { timeout: 500 });
+        } else {
+            window.setTimeout(callback, 0);
+        }
+    };
+
+    let nextCardIndex = 0;
+    const initializeCardChunk = () => {
+        const chunkStart = nextCardIndex;
+        while (nextCardIndex < questionCards.length &&
+            nextCardIndex - chunkStart < 8) {
+            initializeCard(questionCards[nextCardIndex], nextCardIndex);
+            nextCardIndex += 1;
+        }
+
+        if (nextCardIndex < questionCards.length) {
+            scheduleIdle(initializeCardChunk);
             return;
         }
 
-        savedIds.forEach((id) => savedQuestionIds.add(id));
-        savedButtons.forEach((entry) => {
-            setSaveButtonState(entry, savedQuestionIds.has(entry.id));
+        readSavedQuestions((storageError, savedIds) => {
+            if (storageError) {
+                showStorageError(storageError.message);
+                return;
+            }
+
+            savedIds.forEach((id) => savedQuestionIds.add(id));
+            savedButtons.forEach((entry) => {
+                setSaveButtonState(entry, savedQuestionIds.has(entry.id));
+            });
+            storageReady = true;
+            setSaveButtonsDisabled(false);
+            savedToggle.disabled = false;
+            savedToggle.setAttribute("aria-disabled", "false");
+            applySavedFilter();
         });
-        storageReady = true;
-        setSaveButtonsDisabled(false);
-        savedToggle.disabled = false;
-        savedToggle.setAttribute("aria-disabled", "false");
-        applySavedFilter();
-    });
+    };
+
+    scheduleIdle(initializeCardChunk);
 })();
