@@ -17,6 +17,7 @@
 
     const correctAnswers = new WeakMap();
     const answerKeySnapshots = new WeakMap();
+    const teacherByCard = new WeakMap();
     const questionCards = document.querySelectorAll(".qb-q");
     const questionList = document.querySelector(".stu-questions");
     const bankName = pagePath.substring(pagePath.lastIndexOf("/") + 1, pagePath.lastIndexOf("."));
@@ -102,11 +103,69 @@
     toolbar.append(progress, toolbarActions);
     questionList.insertBefore(toolbar, questionList.firstElementChild);
 
+    const teacherFilters = document.createElement("div");
+    teacherFilters.className = "qb-teacher-filters";
+    teacherFilters.hidden = bankName !== "c101";
+    const teacherFilterLabel = document.createElement("span");
+    teacherFilterLabel.className = "qb-teacher-filter-label";
+    teacherFilterLabel.textContent = "স্যার অনুযায়ী:";
+    const teacherFilterButtons = new Map();
+    const teacherCards = new Map();
+
+    if (bankName === "c101") {
+        questionCards.forEach((card) => {
+            const teacherBadge = Array.from(
+                card.querySelectorAll(".q-tags .badge.info")
+            ).map((badge) => (badge.innerText || badge.textContent).replace(/\s+/g, " ").trim())
+                .find((tag) => /\bsir\b|স্যার/i.test(tag));
+
+            if (!teacherBadge) {
+                teacherByCard.set(card, null);
+                return;
+            }
+
+            const teacherName = teacherBadge
+                .split("·")[0]
+                .trim()
+                .replace(/\s+\d{4}(?:-\d{2})?$/, "")
+                .trim();
+            if (!teacherName) {
+                teacherByCard.set(card, null);
+                return;
+            }
+
+            teacherByCard.set(card, teacherName);
+            if (!teacherCards.has(teacherName)) {
+                teacherCards.set(teacherName, []);
+            }
+            teacherCards.get(teacherName).push(card);
+        });
+
+        Array.from(teacherCards.keys())
+            .sort((left, right) => left.localeCompare(right))
+            .forEach((teacherName) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "qb-teacher-chip";
+                button.textContent = teacherName;
+                button.setAttribute("aria-pressed", "false");
+                teacherFilterButtons.set(teacherName, button);
+                teacherFilters.append(button);
+            });
+    }
+
+    if (teacherCards.size > 0) {
+        teacherFilters.insertBefore(teacherFilterLabel, teacherFilters.firstChild);
+    } else {
+        teacherFilters.hidden = true;
+    }
+
     const savedEmpty = document.createElement("p");
     savedEmpty.className = "qb-saved-empty";
     savedEmpty.textContent = "এই bank-এ কোনো প্রশ্ন Save করা নেই।";
     savedEmpty.hidden = true;
-    questionList.insertBefore(savedEmpty, toolbar.nextSibling);
+    questionList.insertBefore(teacherFilters, toolbar.nextSibling);
+    questionList.insertBefore(savedEmpty, teacherFilters.nextSibling);
 
     const setExplanationVisibility = (card, visible) => {
         const explanation = card.querySelector(".stu-explain");
@@ -277,19 +336,26 @@
     let storageReady = false;
     let saveInProgress = false;
     let savedOnly = false;
+    let activeTeacher = null;
 
     const applySavedFilter = () => {
         let visibleSavedCount = 0;
         questionCards.forEach((card) => {
             const id = savedIdByCard.get(card);
             const isSaved = Boolean(id && savedQuestionIds.has(id));
-            card.hidden = savedOnly && !isSaved;
-            if (isSaved) {
+            const matchesTeacher = !activeTeacher || teacherByCard.get(card) === activeTeacher;
+            card.hidden = (savedOnly && !isSaved) || !matchesTeacher;
+            if (isSaved && matchesTeacher) {
                 visibleSavedCount += 1;
             }
         });
 
         savedEmpty.hidden = !savedOnly || visibleSavedCount > 0;
+        teacherFilterButtons.forEach((button, teacherName) => {
+            const isActive = activeTeacher === teacherName;
+            button.classList.toggle("is-active", isActive);
+            button.setAttribute("aria-pressed", String(isActive));
+        });
         savedToggle.classList.toggle("is-active", savedOnly);
         savedToggle.setAttribute("aria-pressed", String(savedOnly));
         savedToggle.setAttribute(
@@ -297,6 +363,13 @@
             savedOnly ? "Show all questions" : "Show saved questions only"
         );
     };
+
+    teacherFilterButtons.forEach((button, teacherName) => {
+        button.addEventListener("click", () => {
+            activeTeacher = activeTeacher === teacherName ? null : teacherName;
+            applySavedFilter();
+        });
+    });
 
     savedToggle.addEventListener("click", () => {
         if (!storageReady) {
