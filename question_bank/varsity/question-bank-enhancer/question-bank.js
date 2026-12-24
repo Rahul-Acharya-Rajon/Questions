@@ -1,13 +1,14 @@
 (() => {
     const syncScript = document.createElement("script");
-    syncScript.src = new URL("../../jsonbin-sync.js", document.currentScript.src).href;
+    syncScript.src = new URL("../../../jsonbin-sync.js", document.currentScript.src).href;
     document.head.appendChild(syncScript);
 
     const pagePath = decodeURIComponent(window.location.pathname)
         .replace(/\\/g, "/")
         .toLowerCase();
-    const supportedBank = pagePath.includes("/onushiloni/")
-        && !pagePath.includes("/onushiloni/question-bank-enhancer/")
+    const supportedBank = (pagePath.includes("/onushiloni/")
+        || pagePath.includes("/question_bank/varsity/"))
+        && !pagePath.includes("/question-bank-enhancer/")
         && /\.html$/.test(pagePath);
     const supportedProtocol = ["file:", "http:", "https:"].includes(window.location.protocol);
 
