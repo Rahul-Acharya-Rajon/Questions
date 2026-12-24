@@ -1,4 +1,8 @@
 (() => {
+    const syncScript = document.createElement("script");
+    syncScript.src = new URL("../../jsonbin-sync.js", document.currentScript.src).href;
+    document.head.appendChild(syncScript);
+
     const pagePath = decodeURIComponent(window.location.pathname)
         .replace(/\\/g, "/")
         .toLowerCase();

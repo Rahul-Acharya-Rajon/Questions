@@ -1,3 +1,9 @@
+(() => {
+    const script = document.createElement("script");
+    script.src = new URL("./jsonbin-sync.js", document.currentScript.src).href;
+    document.head.appendChild(script);
+})();
+
 var savedTheme = null;
 try {
     savedTheme = localStorage.getItem("mcq-theme");

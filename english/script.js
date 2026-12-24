@@ -1,3 +1,9 @@
+(() => {
+    const script = document.createElement('script');
+    script.src = new URL('../jsonbin-sync.js', document.currentScript.src).href;
+    document.head.appendChild(script);
+})();
+
 function initExamEnhancements() {
     const cards = Array.from(document.querySelectorAll('body > ul > li'));
     let pageFileName = '';
