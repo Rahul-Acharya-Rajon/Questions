@@ -108,6 +108,32 @@
             box-shadow: 0 0 14px var(--mint);
         }
 
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .clear-storage {
+            height: 36px;
+            padding: 0 13px;
+            border: 1px solid rgba(255, 189, 128, .38);
+            border-radius: 11px;
+            color: #ffd7ad;
+            background: rgba(255, 189, 128, .09);
+            font: inherit;
+            font-size: .72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .clear-storage:hover,
+        .clear-storage:focus-visible {
+            border-color: rgba(255, 189, 128, .72);
+            background: rgba(255, 189, 128, .16);
+            outline: none;
+        }
+
         .hero {
             display: grid;
             grid-template-columns: minmax(0, 1fr) 330px;
@@ -176,9 +202,26 @@
 
         .toolbar {
             display: grid;
-            grid-template-columns: minmax(200px, 1fr) auto;
+            grid-template-columns: minmax(200px, 1fr) auto auto;
             gap: 12px;
             margin-bottom: 26px;
+        }
+
+        .subject-sort {
+            height: 48px;
+            padding: 0 38px 0 15px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            color: var(--ink);
+            background: rgba(255, 255, 255, .055);
+            font: inherit;
+            font-size: .75rem;
+            cursor: pointer;
+        }
+
+        .subject-sort:focus {
+            border-color: rgba(101, 230, 189, .65);
+            outline: none;
         }
 
         .search-wrap {
@@ -348,6 +391,30 @@
             white-space: nowrap;
         }
 
+        .bank-folder {
+            display: block;
+            margin-top: 5px;
+            overflow: hidden;
+            color: var(--mint);
+            font-size: .68rem;
+            font-weight: 800;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .bank-folder.exercise-folder {
+            width: fit-content;
+            max-width: 100%;
+            margin-top: 7px;
+            padding: 4px 8px;
+            border: 1px solid rgba(101, 230, 189, .28);
+            border-radius: 999px;
+            color: #08130f;
+            background: var(--mint);
+            font-family: "Noto Sans Bengali", "Manrope", sans-serif;
+            letter-spacing: .01em;
+        }
+
         .arrow {
             color: var(--muted);
             font-size: 1.15rem;
@@ -419,34 +486,337 @@
                 display: none;
             }
         }
+        /* Professional question-bank presentation */
+        body {
+            background: #07111f;
+            font-family: "Manrope", "Noto Sans Bengali", sans-serif;
+        }
+
+        body::before {
+            z-index: -2;
+            opacity: .38;
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 54px 54px;
+            mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+        }
+
+        .ambient-wallpaper,
+        .ambient-wallpaper span {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .ambient-wallpaper {
+            z-index: 0;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .ambient-wallpaper span {
+            width: 34rem;
+            height: 34rem;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .18;
+            animation: floatWallpaper 18s ease-in-out infinite alternate;
+        }
+
+        .ambient-wallpaper span:nth-child(1) {
+            top: -12rem;
+            left: -10rem;
+            background: #36d399;
+        }
+
+        .ambient-wallpaper span:nth-child(2) {
+            top: 8%;
+            right: -14rem;
+            background: #4f83ff;
+            animation-delay: -6s;
+        }
+
+        .ambient-wallpaper span:nth-child(3) {
+            bottom: -18rem;
+            left: 38%;
+            background: #a855f7;
+            animation-delay: -11s;
+        }
+
+        @keyframes floatWallpaper {
+            from { transform: translate3d(-2%, -2%, 0) scale(.95); }
+            to { transform: translate3d(7%, 5%, 0) scale(1.12); }
+        }
+
+        .shell {
+            width: min(1180px, calc(100% - 48px));
+            padding-top: 26px;
+            z-index: 1;
+        }
+
+        .topbar {
+            min-height: 58px;
+            margin-bottom: 46px;
+            padding: 10px 12px 10px 16px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 18px;
+            background: rgba(8, 17, 31, .72);
+            backdrop-filter: blur(18px);
+        }
+
+        .brand {
+            letter-spacing: .04em;
+            text-transform: none;
+        }
+
+        .brand-mark {
+            border-radius: 10px;
+        }
+
+        .topbar-actions {
+            gap: 9px;
+        }
+
+        .clear-storage {
+            height: 38px;
+            border-color: rgba(255,255,255,.14);
+            color: #dce8f8;
+            background: rgba(255,255,255,.06);
+        }
+
+        .hero {
+            grid-template-columns: minmax(0, 1fr) 300px;
+            margin-bottom: 34px;
+        }
+
+        .kicker {
+            display: inline-flex;
+            margin-bottom: 12px;
+            padding: 7px 11px;
+            border: 1px solid rgba(101,230,189,.24);
+            border-radius: 999px;
+            background: rgba(101,230,189,.08);
+            letter-spacing: .08em;
+        }
+
+        h1 {
+            font-size: clamp(3.2rem, 7vw, 6.2rem);
+            line-height: .9;
+        }
+
+        .intro {
+            max-width: 620px;
+            color: #afbdd1;
+            font-size: 1.02rem;
+        }
+
+        .stat {
+            border-color: rgba(255,255,255,.11);
+            background: rgba(20,31,52,.68);
+            box-shadow: 0 18px 50px rgba(0,0,0,.18);
+        }
+
+        .toolbar {
+            grid-template-columns: minmax(220px, 1fr) minmax(210px, 260px) auto;
+            align-items: center;
+            margin-bottom: 38px;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 20px;
+            background: rgba(12,22,38,.84);
+            box-shadow: 0 20px 60px rgba(0,0,0,.22);
+            backdrop-filter: blur(18px);
+        }
+
+        .subject-control {
+            display: grid;
+            gap: 5px;
+            color: #aebbd0;
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .subject-sort {
+            height: 48px;
+            min-width: 210px;
+            border: 2px solid #65e6bd;
+            border-radius: 13px;
+            color: #08130f;
+            background: #65e6bd;
+            font-size: .86rem;
+            font-weight: 800;
+            box-shadow: 0 8px 24px rgba(101,230,189,.18);
+        }
+
+        .subject-sort option {
+            color: #111827;
+            background: #fff;
+        }
+
+        .search,
+        .subject-sort,
+        .source {
+            height: 50px;
+        }
+
+        .search {
+            border-radius: 13px;
+            background: rgba(255,255,255,.07);
+        }
+
+        .source {
+            max-width: 190px;
+            border-radius: 13px;
+        }
+
+        #libraries {
+            gap: 44px;
+        }
+
+        .section-heading {
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .section-heading h2 {
+            font-size: 1.28rem;
+        }
+
+        .grid {
+            gap: 14px;
+        }
+
+        .bank-link {
+            min-height: 112px;
+            border-color: rgba(255,255,255,.1);
+            background: rgba(20,29,48,.78);
+            box-shadow: 0 12px 35px rgba(0,0,0,.14);
+        }
+
+        .bank-link:hover,
+        .bank-link:focus-visible {
+            border-color: rgba(101,230,189,.55);
+            background: rgba(25,38,62,.96);
+        }
+
+        .bank-name {
+            font-size: 1rem;
+        }
+
+        .bank-folder.exercise-folder {
+            background: #65e6bd;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-wallpaper span { animation: none; }
+        }
+
+        @media (max-width: 900px) {
+            .toolbar {
+                grid-template-columns: 1fr 230px;
+            }
+
+            .source {
+                display: none;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .shell {
+                width: min(100% - 20px, 1180px);
+                padding-top: 10px;
+            }
+
+            .topbar {
+                margin-bottom: 30px;
+            }
+
+            .brand {
+                font-size: .78rem;
+            }
+
+            .live {
+                display: none;
+            }
+
+            .clear-storage {
+                height: 36px;
+                max-width: 96px;
+                font-size: .66rem;
+            }
+
+            h1 {
+                font-size: 3.15rem;
+            }
+
+            .hero {
+                gap: 24px;
+            }
+
+            .stats {
+                max-width: none;
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .subject-control,
+            .subject-sort {
+                width: 100%;
+            }
+
+            .subject-sort {
+                min-width: 0;
+            }
+        }
     </style>
 </head>
 
 <body>
+    <div class="ambient-wallpaper" aria-hidden="true"><span></span><span></span><span></span></div>
     <main class="shell">
         <nav class="topbar" aria-label="Site navigation">
-            <a class="brand" href="#"><span class="brand-mark">Q</span> Question Library</a>
-            <span class="live" id="liveStatus">Inventory ready</span>
+            <a class="brand" href="#"><span class="brand-mark">Q</span> Exam Question Bank</a>
+            <div class="topbar-actions">
+                <span class="live" id="liveStatus">Library ready</span>
+                <button class="clear-storage" id="clearStorageButton" type="button">Saved data clear</button>
+            </div>
         </nav>
 
         <section class="hero">
             <div>
-                <p class="kicker">Your study archive</p>
-                <h1>Question<br><span>Banks.</span></h1>
-                <p class="intro">Here you can find all your question banks organized by category.</p>
+                <p class="kicker">Your preparation companion</p>
+                <h1>প্রস্তুতির <span>প্রশ্ন ব্যাংক</span></h1>
+                <p class="intro">বিষয় ও অধ্যায় অনুযায়ী সাজানো প্রশ্নগুলো থেকে সহজে পড়াশোনা ও অনুশীলন করুন।</p>
             </div>
             <div class="stats">
-                <div class="stat"><strong id="bankCount">0</strong><span>Question banks</span></div>
-                <div class="stat"><strong id="categoryCount">0</strong><span>Collections</span></div>
+                <div class="stat"><strong id="bankCount">0</strong><span>মোট প্রশ্ন সেট</span></div>
+                <div class="stat"><strong id="categoryCount">0</strong><span>বিষয় বিভাগ</span></div>
             </div>
         </section>
 
         <div class="toolbar">
             <div class="search-wrap">
-                <input id="search" class="search" type="search" placeholder="Bank বা ফোল্ডার খুঁজুন…"
-                    aria-label="Search question banks">
+                <input id="search" class="search" type="search" placeholder="বিষয়, অধ্যায় বা প্রশ্ন সেট খুঁজুন…"
+                    aria-label="প্রশ্ন ব্যাংক খুঁজুন">
             </div>
-            <span class="source" id="sourceLabel">Scanning library…</span>
+            <label class="subject-control" for="subjectSort">
+                বিষয় নির্বাচন
+                <select id="subjectSort" class="subject-sort" aria-label="বিষয় দিয়ে সাজান">
+                    <option value="">সব বিষয়</option>
+                    <option value="Zoology">Zoology</option>
+                    <option value="Botany">Botany</option>
+                    <option value="Physics 1st">Physics 1st</option>
+                    <option value="Physics 2nd">Physics 2nd</option>
+                    <option value="Chemistry 1st">Chemistry 1st</option>
+                    <option value="Chemistry 2nd">Chemistry 2nd</option>
+                </select>
+            </label>
+            <span class="source" id="sourceLabel">Library scanning…</span>
         </div>
 
         <p class="direct-open-notice" id="directOpenNotice">
@@ -479,10 +849,52 @@
 
         function humanName(path) {
             const file = path.split("/").pop().replace(/\.html$/i, "");
+            const subject = subjectForPath(path);
+            const chapter = chapterForPath(path);
+            if (path.split("/")[0].toLowerCase() === "onushiloni" && subject && chapter) {
+                return `${subject} Chapter ${chapter}`;
+            }
             if (nameOverrides[file]) return nameOverrides[file];
             return file.split(/[-_]+/).filter(Boolean).map(word => word.length < 4
                 ? word.toUpperCase()
                 : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(" ");
+        }
+
+        function subjectForPath(path) {
+            const parts = path.split("/");
+            if (parts[0].toLowerCase() !== "onushiloni") return categoryFor(path);
+
+            const file = parts[parts.length - 1].replace(/\.html$/i, "").toLowerCase();
+            if (/^z\d{2}$/.test(file)) return "Zoology";
+            if (/^b\d{2}$/.test(file)) return "Botany";
+            if (/^p1\d{2}$/.test(file)) return "Physics 1st";
+            if (/^p2\d{2}$/.test(file)) return "Physics 2nd";
+            if (/^c1\d{2}$/.test(file)) return "Chemistry 1st";
+            if (/^c2\d{2}$/.test(file)) return "Chemistry 2nd";
+            return categoryFor(path);
+        }
+
+        function chapterForPath(path) {
+            const parts = path.split("/");
+            if (parts[0].toLowerCase() !== "onushiloni") return "";
+            const file = parts[parts.length - 1].replace(/\.html$/i, "").toLowerCase();
+            const match = file.match(/^(?:z|b)(\d{2})$|^(?:p1|p2|c1|c2)(\d{2})$/);
+            if (!match) return "";
+            return (match[1] || match[2]).replace(/^0/, "");
+        }
+
+        function folderForPath(path) {
+            const parts = path.split("/");
+            parts.pop();
+            return parts.length ? parts.join(" / ") : "(root)";
+        }
+
+        function sourceLabelForPath(path) {
+            const parts = path.split("/");
+            if (parts[0].toLowerCase() === "onushiloni") {
+                return "অনুশীলনীর প্রশ্ন";
+            }
+            return `Folder: ${folderForPath(path)}`;
         }
 
         function categoryFor(path) {
@@ -630,29 +1042,53 @@
             libraries.innerHTML = "";
             const grouped = new Map();
             items.forEach(item => {
-                if (!grouped.has(item.category)) grouped.set(item.category, []);
-                grouped.get(item.category).push(item);
+                const subject = subjectForPath(item.path);
+                if (!grouped.has(subject)) grouped.set(subject, []);
+                grouped.get(subject).push(item);
             });
 
-            [...grouped.entries()].forEach(([category, banks], sectionIndex) => {
+            const subjectOrder = [
+                "Zoology", "Botany", "Physics 1st", "Physics 2nd",
+                "Chemistry 1st", "Chemistry 2nd"
+            ];
+            const orderedSubjects = [
+                ...subjectOrder.filter(subject => grouped.has(subject)),
+                ...[...grouped.keys()].filter(subject => !subjectOrder.includes(subject))
+                    .sort((a, b) => a.localeCompare(b))
+            ];
+
+            orderedSubjects.forEach((subject, sectionIndex) => {
+                const banks = grouped.get(subject);
                 const section = document.createElement("section");
                 section.dataset.section = "";
+                section.dataset.subject = subject;
                 section.innerHTML = `<div class="section-heading"><h2></h2><span></span></div><div class="grid"></div>`;
-                section.querySelector("h2").textContent = category;
+                section.querySelector("h2").textContent = subject;
                 section.querySelector(".section-heading span").textContent = `${banks.length} bank${banks.length === 1 ? "" : "s"}`;
                 const grid = section.querySelector(".grid");
 
-                banks.forEach((bank, bankIndex) => {
+                banks.sort((a, b) => {
+                    const chapterA = chapterForPath(a.path);
+                    const chapterB = chapterForPath(b.path);
+                    if (chapterA && chapterB) return Number(chapterA) - Number(chapterB);
+                    return a.path.localeCompare(b.path, undefined, { numeric: true });
+                }).forEach((bank, bankIndex) => {
                     const color = palette(sectionIndex + bankIndex);
                     const link = document.createElement("a");
                     link.className = "bank-link";
                     link.href = bank.path;
-                    link.dataset.name = `${category} ${humanName(bank.path)} ${bank.path}`.toLowerCase();
+                    link.dataset.name = `${subject} ${humanName(bank.path)} ${bank.path}`.toLowerCase();
+                    link.dataset.subject = subject;
                     link.style.setProperty("--card-color", color);
                     link.style.setProperty("--card-glow", color);
-                    link.innerHTML = `<span class="bank-icon"></span><span><span class="bank-name"></span><small class="bank-path"></small></span><span class="arrow">↗</span>`;
+                    link.innerHTML = `<span class="bank-icon"></span><span><span class="bank-name"></span><small class="bank-folder"></small><small class="bank-path"></small></span><span class="arrow">↗</span>`;
                     link.querySelector(".bank-icon").textContent = humanName(bank.path).replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "QB";
                     link.querySelector(".bank-name").textContent = humanName(bank.path);
+                    const folderLabel = link.querySelector(".bank-folder");
+                    folderLabel.textContent = sourceLabelForPath(bank.path);
+                    if (bank.path.split("/")[0].toLowerCase() === "onushiloni") {
+                        folderLabel.classList.add("exercise-folder");
+                    }
                     link.querySelector(".bank-path").textContent = bank.path;
                     grid.appendChild(link);
                 });
@@ -665,14 +1101,18 @@
 
         function setupSearch() {
             const search = document.getElementById("search");
+            const subjectSort = document.getElementById("subjectSort");
             const empty = document.getElementById("empty");
-            search.addEventListener("input", () => {
+
+            function applyFilters() {
                 const query = search.value.trim().toLowerCase();
+                const selectedSubject = subjectSort.value;
                 let visible = 0;
                 document.querySelectorAll("[data-section]").forEach(section => {
                     let sectionVisible = 0;
+                    const subjectMatches = !selectedSubject || section.dataset.subject === selectedSubject;
                     section.querySelectorAll(".bank-link").forEach(link => {
-                        const match = link.dataset.name.includes(query);
+                        const match = subjectMatches && link.dataset.name.includes(query);
                         link.hidden = !match;
                         if (match) sectionVisible++;
                     });
@@ -680,7 +1120,10 @@
                     visible += sectionVisible;
                 });
                 empty.hidden = visible !== 0;
-            });
+            }
+
+            search.addEventListener("input", applyFilters);
+            subjectSort.addEventListener("change", applyFilters);
         }
 
         let searchInitialized = false;
@@ -692,6 +1135,8 @@
             if (!searchInitialized) {
                 setupSearch();
                 searchInitialized = true;
+            } else {
+                document.getElementById("subjectSort").dispatchEvent(new Event("change"));
             }
             document.getElementById("sourceLabel").textContent = source;
             document.getElementById("liveStatus").textContent = source;
@@ -700,6 +1145,23 @@
         if (window.location.protocol === "file:") {
             document.getElementById("directOpenNotice").style.display = "block";
         }
+
+        const clearStorageButton = document.getElementById("clearStorageButton");
+        clearStorageButton.addEventListener("click", () => {
+            try {
+                localStorage.clear();
+                clearStorageButton.textContent = "Cleared";
+                document.getElementById("liveStatus").textContent = "Local storage cleared";
+                window.setTimeout(() => {
+                    clearStorageButton.textContent = "Saved data clear";
+                }, 1800);
+            } catch (error) {
+                clearStorageButton.textContent = "Clear failed";
+                window.setTimeout(() => {
+                    clearStorageButton.textContent = "Saved data clear";
+                }, 1800);
+            }
+        });
 
         refreshInventory();
         refreshTimer = window.setInterval(refreshInventory, 30000);

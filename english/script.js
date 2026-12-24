@@ -1,6 +1,13 @@
 function initExamEnhancements() {
     const cards = Array.from(document.querySelectorAll('body > ul > li'));
-    const savedStorageKey = 'synonymSavedQuestionIds';
+    let pageFileName = '';
+    try {
+        pageFileName = decodeURIComponent(window.location.pathname.split('/').pop() || '');
+    } catch (error) {
+        pageFileName = window.location.pathname.split('/').pop() || '';
+    }
+    if (!pageFileName) pageFileName = (document.title || 'page').trim();
+    const savedStorageKey = 'examSavedQuestionIds:' + pageFileName.toLowerCase();
     let savedIds = new Set();
 
     try {
