@@ -655,6 +655,10 @@
             background: #fff;
         }
 
+        .mobile-subjects {
+            display: none;
+        }
+
         .search,
         .subject-sort,
         .source {
@@ -773,6 +777,342 @@
                 min-width: 0;
             }
         }
+
+        @media (max-width: 580px) {
+            body {
+                font-size: 15px;
+                font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope", sans-serif;
+                overflow-x: hidden;
+            }
+
+            .shell {
+                width: calc(100% - 24px);
+                max-width: 100%;
+                padding: 12px 0 48px;
+                overflow-x: hidden;
+            }
+
+            .topbar {
+                align-items: center;
+                gap: 8px;
+                min-height: 54px;
+                margin-bottom: 28px;
+                padding: 8px;
+            }
+
+            .brand {
+                min-width: 0;
+                gap: 8px;
+                font-size: .69rem;
+                line-height: 1.15;
+                white-space: nowrap;
+            }
+
+            .brand {
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .brand-mark {
+                flex: 0 0 34px;
+                width: 34px;
+                height: 34px;
+            }
+
+            .topbar-actions {
+                flex: 0 0 auto;
+            }
+
+            .clear-storage {
+                width: 76px;
+                height: 34px;
+                padding: 0 7px;
+                line-height: 1.05;
+                white-space: normal;
+            }
+
+            .hero {
+                gap: 22px;
+                margin-bottom: 26px;
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
+            .hero > div {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .kicker {
+                display: block;
+                width: 100%;
+                margin-bottom: 10px;
+                overflow: hidden;
+                font-size: .58rem;
+                line-height: 1.2;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+
+            h1 {
+                max-width: 100%;
+                font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope", sans-serif;
+                font-size: clamp(1.02rem, 5.2vw, 1.35rem);
+                line-height: 1.3;
+                letter-spacing: -.035em;
+                overflow-wrap: normal;
+                word-break: normal;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            h1 span {
+                color: #82aaff;
+                background: none;
+                -webkit-text-fill-color: #82aaff;
+            }
+
+            .intro {
+                display: none;
+            }
+
+            .stats {
+                width: 100%;
+                max-width: 100% !important;
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .stat {
+                min-width: 0;
+                min-height: 82px;
+                padding: 14px 16px;
+                overflow: visible;
+            }
+
+            .stat strong {
+                display: block;
+                margin-bottom: 5px;
+                font-size: 2rem;
+            }
+
+            .stat span {
+                display: block;
+                width: 100%;
+                overflow: visible;
+                white-space: nowrap;
+                word-break: normal;
+                overflow-wrap: normal;
+                text-align: left;
+                text-overflow: clip;
+            }
+
+            .toolbar {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 24px;
+                padding: 10px;
+                min-width: 0;
+                width: 100%;
+                overflow: visible;
+            }
+
+            .subject-control {
+                min-width: 0;
+                display: none;
+            }
+
+            .subject-sort,
+            .search,
+            .subject-control {
+                width: 100%;
+            }
+
+            .subject-sort,
+            .search {
+                font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope", sans-serif;
+                font-size: 16px;
+                line-height: 1.35;
+            }
+
+            .subject-control,
+            .stat span,
+            .section-heading span,
+            .bank-name,
+            .bank-path,
+            .bank-folder {
+                font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope", sans-serif;
+            }
+
+            .subject-control {
+                line-height: 1.5;
+            }
+
+            .source {
+                display: none;
+            }
+
+            .mobile-subjects {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                width: 100%;
+                max-width: 100%;
+                gap: 8px;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding: 2px 1px 10px;
+                scroll-snap-type: x proximity;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+            }
+
+            .mobile-subjects::-webkit-scrollbar {
+                height: 6px;
+            }
+
+            .mobile-subjects::-webkit-scrollbar-track {
+                border-radius: 999px;
+                background: rgba(255,255,255,.08);
+            }
+
+            .mobile-subjects::-webkit-scrollbar-thumb {
+                border-radius: 999px;
+                background: rgba(101,230,189,.78);
+            }
+
+            .mobile-subject-chip {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: auto;
+                min-width: max-content;
+                height: 38px;
+                padding: 0 13px;
+                border: 1px solid rgba(255,255,255,.14);
+                border-radius: 999px;
+                color: #dce8f8;
+                background: rgba(255,255,255,.07);
+                font: inherit;
+                font-size: .78rem;
+                font-weight: 800;
+                line-height: 38px;
+                white-space: nowrap;
+                overflow: visible;
+                scroll-snap-align: start;
+            }
+
+            .mobile-subject-chip.active {
+                border-color: #65e6bd;
+                color: #08130f;
+                background: #65e6bd;
+            }
+
+            #libraries {
+                gap: 34px;
+            }
+
+            .section-heading {
+                align-items: center;
+                gap: 12px;
+            }
+
+            .section-heading h2 {
+                min-width: 0;
+                overflow-wrap: anywhere;
+                font-size: 1.12rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .bank-link {
+                grid-template-columns: 44px minmax(0, 1fr) 20px;
+                gap: 11px;
+                min-height: 104px;
+                padding: 13px;
+            }
+
+            .bank-icon {
+                width: 44px;
+                height: 44px;
+            }
+
+            .bank-name,
+            .bank-path,
+            .bank-folder {
+                white-space: normal;
+                overflow-wrap: normal;
+                word-break: keep-all;
+            }
+
+            .bank-name {
+                line-height: 1.45;
+            }
+
+            .bank-path,
+            .bank-folder {
+                line-height: 1.4;
+            }
+
+            .bank-name {
+                text-overflow: clip;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .bank-folder.exercise-folder {
+                max-width: 100%;
+            }
+
+            .direct-open-notice {
+                font-size: .86rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .shell {
+                width: calc(100% - 16px);
+            }
+
+            .topbar {
+                border-radius: 14px;
+            }
+
+            .brand {
+                max-width: 190px;
+                font-size: .64rem;
+            }
+
+            .clear-storage {
+                width: 68px;
+                font-size: .58rem;
+            }
+
+            h1 {
+                font-size: clamp(.98rem, 5.2vw, 1.28rem);
+                line-height: 1.3;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .stat {
+                padding: 12px 14px;
+            }
+
+            .stat span {
+                font-size: .72rem;
+                letter-spacing: -.01em;
+                white-space: nowrap;
+            }
+        }
     </style>
 </head>
 
@@ -816,6 +1156,15 @@
                     <option value="Chemistry 2nd">Chemistry 2nd</option>
                 </select>
             </label>
+            <div class="mobile-subjects" aria-label="বিষয় নির্বাচন">
+                <button class="mobile-subject-chip active" type="button" data-subject="">সব বিষয়</button>
+                <button class="mobile-subject-chip" type="button" data-subject="Zoology">Zoology</button>
+                <button class="mobile-subject-chip" type="button" data-subject="Botany">Botany</button>
+                <button class="mobile-subject-chip" type="button" data-subject="Physics 1st">Physics 1st</button>
+                <button class="mobile-subject-chip" type="button" data-subject="Physics 2nd">Physics 2nd</button>
+                <button class="mobile-subject-chip" type="button" data-subject="Chemistry 1st">Chemistry 1st</button>
+                <button class="mobile-subject-chip" type="button" data-subject="Chemistry 2nd">Chemistry 2nd</button>
+            </div>
             <span class="source" id="sourceLabel">Library scanning…</span>
         </div>
 
@@ -1124,6 +1473,15 @@
 
             search.addEventListener("input", applyFilters);
             subjectSort.addEventListener("change", applyFilters);
+            document.querySelectorAll(".mobile-subject-chip").forEach(chip => {
+                chip.addEventListener("click", () => {
+                    subjectSort.value = chip.dataset.subject;
+                    document.querySelectorAll(".mobile-subject-chip").forEach(item => {
+                        item.classList.toggle("active", item === chip);
+                    });
+                    subjectSort.dispatchEvent(new Event("change"));
+                });
+            });
         }
 
         let searchInitialized = false;
