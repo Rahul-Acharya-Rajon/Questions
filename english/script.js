@@ -2,9 +2,102 @@
     const script = document.createElement('script');
     script.src = new URL('../jsonbin-sync.js', document.currentScript.src).href;
     document.head.appendChild(script);
+
+    const onushiloniStyle = document.createElement('link');
+    onushiloniStyle.rel = 'stylesheet';
+    onushiloniStyle.href = new URL('../onushiloni/question-bank-enhancer/question-bank.css', document.currentScript.src).href;
+    document.head.appendChild(onushiloniStyle);
+
+    const adapterOverrides = document.createElement('style');
+    adapterOverrides.textContent = `
+        body.qb-enhanced > ul.stu-questions {
+            width: min(100%, 1280px) !important;
+            max-width: 1280px !important;
+            margin: 0 auto !important;
+            padding: 22px 24px 40px !important;
+        }
+        body.qb-enhanced > ul.stu-questions > li.stu-q {
+            border-radius: 16px;
+        }
+        @media (max-width: 680px) {
+            body.qb-enhanced > ul.stu-questions {
+                padding: 12px 10px 28px !important;
+            }
+            body.qb-enhanced > ul.stu-questions > li.stu-q {
+                border-radius: 13px !important;
+            }
+        }
+    `;
+    document.head.appendChild(adapterOverrides);
 })();
 
+function adaptEnglishCardsToOnushiloniStyle() {
+    document.documentElement.classList.add('qb-enhanced');
+    document.body.classList.add('qb-enhanced');
+
+    const list = document.querySelector('body > ul');
+    if (!list) return;
+    list.classList.add('stu-questions');
+
+    Array.from(list.children).forEach((card, index) => {
+        if (card.tagName !== 'LI') return;
+        card.classList.add('qb-q', 'panel', 'stu-q', 'q-card');
+        card.dataset.mode = 'practice';
+        card.setAttribute('aria-label', `Question ${index + 1}`);
+
+        const header = card.querySelector(':scope > div');
+        if (header) {
+            const numberCandidates = Array.from(header.querySelectorAll('span'))
+                .filter((span) => /^\d{1,3}$/.test(span.textContent.trim()));
+            const number = numberCandidates.length
+                ? numberCandidates[0].textContent.trim()
+                : String(index + 1).padStart(2, '0');
+            card.dataset.englishNumber = number;
+            header.className = 'q-head';
+            header.innerHTML = '<div class="q-status"></div>';
+        }
+
+        const questionContainer = Array.from(card.children).find((child) =>
+            child !== header && child.querySelector(':scope > .changeWidthQuestion')
+        );
+        if (questionContainer) {
+            const heading = document.createElement('h3');
+            heading.innerHTML = questionContainer.innerHTML;
+            heading.insertAdjacentHTML('afterbegin', `<span class="stu-q-num">${String(card.dataset.englishNumber).replace(/^0/, '')}.</span> `);
+            questionContainer.replaceWith(heading);
+        }
+
+        const options = card.querySelector(':scope > ul');
+        if (options) {
+            options.classList.add('stu-options');
+            Array.from(options.children).forEach((option) => {
+                if (option.tagName !== 'LI') return;
+                option.classList.add('stu-opt');
+                const badge = option.querySelector(':scope > span');
+                if (badge) badge.classList.add('stu-opt-letter');
+                const text = option.querySelector(':scope > div');
+                if (text) text.classList.add('grow');
+            });
+        }
+
+        const explanation = card.querySelector(':scope > details.rp-explain');
+        if (explanation) {
+            explanation.classList.add('stu-explain');
+            explanation.open = false;
+        }
+    });
+}
+
 function initExamEnhancements() {
+    adaptEnglishCardsToOnushiloniStyle();
+    const savedEnglishTheme = (() => {
+        try {
+            return localStorage.getItem('english-theme');
+        } catch (error) {
+            return null;
+        }
+    })();
+    document.documentElement.classList.toggle('qb-light-theme', savedEnglishTheme === 'light');
     const cards = Array.from(document.querySelectorAll('body > ul > li'));
     let pageFileName = '';
     try {
@@ -14,13 +107,24 @@ function initExamEnhancements() {
     }
     if (!pageFileName) pageFileName = (document.title || 'page').trim();
     const savedStorageKey = 'examSavedQuestionIds:' + pageFileName.toLowerCase();
+    const progressStorageKey = 'examProgress:' + pageFileName.toLowerCase();
     let savedIds = new Set();
+    let progressAnswers = {};
 
     try {
         const storedIds = JSON.parse(localStorage.getItem(savedStorageKey) || '[]');
         if (Array.isArray(storedIds)) savedIds = new Set(storedIds.map(String));
     } catch (error) {
         savedIds = new Set();
+    }
+
+    try {
+        const storedProgress = JSON.parse(localStorage.getItem(progressStorageKey) || '{}');
+        if (storedProgress && typeof storedProgress === 'object' && !Array.isArray(storedProgress)) {
+            progressAnswers = storedProgress;
+        }
+    } catch (error) {
+        progressAnswers = {};
     }
 
     const persistSavedIds = () => {
@@ -123,31 +227,113 @@ function initExamEnhancements() {
         return title + ' Question Bank';
     };
 
-    const nav = document.createElement('nav');
-    nav.className = 'exam-nav';
+    const nav = document.createElement('div');
+    nav.className = 'qb-toolbar';
     nav.setAttribute('aria-label', 'Question tools');
     nav.innerHTML = `
-        <div class="exam-nav-inner">
-            <div class="exam-brand"></div>
-            <button class="exam-nav-action" id="examExplainToggle" type="button" aria-pressed="false">Explain</button>
-            <button class="exam-nav-action" id="examAnswersToggle" type="button" aria-pressed="false">Answers</button>
-            <button class="exam-nav-action" id="examFontsToggle" type="button" aria-expanded="false">Fonts</button>
+        <div class="exam-brand qb-brand">${derivePageTitle()}</div>
+        <div class="qb-progress" id="examProgress" aria-label="Question progress">
+            <div class="qb-progress-heading">উত্তরের অগ্রগতি</div>
+            <strong class="qb-progress-count" id="examProgressCount">0 / ${cards.length}</strong>
+            <div class="qb-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${cards.length}" aria-valuenow="0">
+                <div class="qb-progress-fill" id="examProgressFill"></div>
+            </div>
         </div>
-        <div class="exam-font-panel" id="examFontPanel">
-            <input id="examFontInput" type="text" list="examGoogleFonts" placeholder="Google font name (e.g. Poppins)" aria-label="Google font name">
-            <datalist id="examGoogleFonts">
-                <option value="Poppins"></option>
-                <option value="Roboto"></option>
-                <option value="Noto Sans Bengali"></option>
-                <option value="Hind Siliguri"></option>
-                <option value="Noto Serif Bengali"></option>
-                <option value="Merriweather"></option>
-            </datalist>
-            <button id="examFontApply" type="button">Apply</button>
+        <div class="qb-toolbar-actions">
+            <button class="qb-bulk-button qb-show-solutions" id="examExplainToggle" type="button" aria-pressed="false">সব উত্তর + ব্যাখ্যা</button>
+            <button class="qb-bulk-button qb-show-answers" id="examAnswersToggle" type="button" aria-pressed="false">শুধু উত্তর</button>
+            <button class="qb-bulk-button exam-font-toggle" id="examFontsToggle" type="button" aria-expanded="false">⚙ সেটিংস</button>
+            <button class="qb-bulk-button exam-reset-progress" id="examResetProgress" type="button">Reset progress</button>
+        </div>
+        <div class="exam-font-panel qb-font-panel" id="examFontPanel">
+            <div class="qb-font-modal-header">
+                <strong>সেটিংস</strong>
+                <button type="button" class="qb-font-close" id="examFontClose" aria-label="ফন্ট modal বন্ধ করুন">×</button>
+            </div>
+            <div class="qb-settings-section">
+                <span class="qb-settings-label">থিম</span>
+                <div class="qb-theme-options" role="group" aria-label="Website theme">
+                    <button type="button" class="qb-theme-option" data-theme="dark">ডার্ক মোড</button>
+                    <button type="button" class="qb-theme-option" data-theme="light">লাইট মোড</button>
+                </div>
+            </div>
+            <div class="qb-settings-section qb-font-settings">
+                <label class="qb-settings-label" for="examFontInput">ফন্ট</label>
+                <div class="qb-font-controls">
+                    <input id="examFontInput" type="text" list="examGoogleFonts" placeholder="Google font name (e.g. Poppins)" aria-label="Google font name">
+                    <datalist id="examGoogleFonts">
+                        <option value="Poppins"></option>
+                        <option value="Roboto"></option>
+                        <option value="Noto Sans Bengali"></option>
+                        <option value="Hind Siliguri"></option>
+                        <option value="Noto Serif Bengali"></option>
+                        <option value="Merriweather"></option>
+                    </datalist>
+                    <button id="examFontApply" type="button">Apply</button>
+                </div>
+            </div>
         </div>`;
     document.body.insertBefore(nav, document.body.firstChild);
-    nav.querySelector('.exam-brand').textContent = derivePageTitle();
-    nav.querySelector('.exam-nav-inner').appendChild(savedNavButton);
+    const fontBackdrop = document.createElement('div');
+    fontBackdrop.className = 'qb-font-backdrop';
+    fontBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(fontBackdrop);
+    document.body.appendChild(document.getElementById('examFontPanel'));
+    savedNavButton.className = 'qb-bulk-button qb-saved-toggle';
+    savedNavButton.textContent = 'Saved';
+    nav.querySelector('.qb-toolbar-actions').appendChild(savedNavButton);
+
+    const progressCount = document.getElementById('examProgressCount');
+    const progressFill = document.getElementById('examProgressFill');
+    const progressTrack = nav.querySelector('.qb-progress-track');
+
+    const persistProgress = () => {
+        try {
+            localStorage.setItem(progressStorageKey, JSON.stringify(progressAnswers));
+        } catch (error) {
+            // Progress should still update for the current page if storage is unavailable.
+        }
+    };
+
+    const updateProgress = () => {
+        const solvedCount = cards.filter((card) => Object.prototype.hasOwnProperty.call(progressAnswers, card.dataset.examId)).length;
+        const percent = cards.length ? Math.round((solvedCount / cards.length) * 100) : 0;
+        progressCount.textContent = `${solvedCount} / ${cards.length} (${percent}%)`;
+        progressFill.style.width = `${percent}%`;
+        progressTrack.setAttribute('aria-valuemax', String(cards.length));
+        progressTrack.setAttribute('aria-valuenow', String(solvedCount));
+        progressTrack.setAttribute('aria-valuetext', `${solvedCount} of ${cards.length} questions solved`);
+    };
+
+    updateProgress();
+
+    const resetProgressButton = document.getElementById('examResetProgress');
+    resetProgressButton.addEventListener('click', () => {
+        const confirmed = window.confirm('এই পেজের saved progress reset করবেন?');
+        if (!confirmed) return;
+
+        progressAnswers = {};
+        try {
+            localStorage.removeItem(progressStorageKey);
+        } catch (error) {
+            // Reset should still update for the current page if storage is unavailable.
+        }
+
+        cards.forEach((card) => {
+            const options = card.querySelectorAll('.exam-option-item');
+            options.forEach((option) => {
+                option.classList.remove(
+                    'exam-option-selected',
+                    'exam-user-correct',
+                    'exam-user-wrong',
+                    'exam-revealed-correct',
+                    'exam-revealed-wrong'
+                );
+                option.setAttribute('aria-pressed', 'false');
+            });
+        });
+        updateProgress();
+    });
 
     const explainButton = document.getElementById('examExplainToggle');
     const answersButton = document.getElementById('examAnswersToggle');
@@ -155,6 +341,44 @@ function initExamEnhancements() {
     const fontPanel = document.getElementById('examFontPanel');
     const fontInput = document.getElementById('examFontInput');
     const fontApply = document.getElementById('examFontApply');
+    const fontClose = document.getElementById('examFontClose');
+    const themeOptions = Array.from(fontPanel.querySelectorAll('.qb-theme-option'));
+
+    const syncThemeOptions = () => {
+        const isLight = document.documentElement.classList.contains('qb-light-theme');
+        themeOptions.forEach((option) => {
+            const active = (option.dataset.theme === 'light') === isLight;
+            option.classList.toggle('active', active);
+            option.setAttribute('aria-pressed', String(active));
+        });
+    };
+
+    themeOptions.forEach((option) => {
+        option.addEventListener('click', () => {
+            const isLight = option.dataset.theme === 'light';
+            document.documentElement.classList.toggle('qb-light-theme', isLight);
+            try {
+                localStorage.setItem('english-theme', isLight ? 'light' : 'dark');
+            } catch (error) {
+                // Theme should still apply for the current page if storage is unavailable.
+            }
+            syncThemeOptions();
+        });
+    });
+    syncThemeOptions();
+
+    const closeFontModal = () => {
+        fontPanel.classList.remove('open');
+        fontBackdrop.classList.remove('open');
+        fontsButton.setAttribute('aria-expanded', 'false');
+        fontsButton.classList.remove('active');
+    };
+
+    fontClose.addEventListener('click', closeFontModal);
+    fontBackdrop.addEventListener('click', closeFontModal);
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && fontPanel.classList.contains('open')) closeFontModal();
+    });
 
     const updateSavedNavButton = () => {
         savedNavButton.textContent = savedIds.size ? `Saved (${savedIds.size})` : 'Saved';
@@ -182,9 +406,11 @@ function initExamEnhancements() {
 
         const syncSaveButton = () => {
             const isSaved = savedIds.has(card.dataset.examId);
-            saveButton.textContent = isSaved ? 'Saved' : 'Save';
+            saveButton.innerHTML = `<span aria-hidden="true">${isSaved ? '★' : '☆'}</span>`;
             saveButton.classList.toggle('saved', isSaved);
             saveButton.setAttribute('aria-pressed', String(isSaved));
+            saveButton.setAttribute('aria-label', isSaved ? 'Remove saved question' : 'Save question');
+            saveButton.title = isSaved ? 'Save removed' : 'Save question';
         };
 
         saveButton.addEventListener('click', () => {
@@ -201,15 +427,9 @@ function initExamEnhancements() {
         saveRow.className = 'exam-save-row';
         saveRow.appendChild(saveButton);
 
-        const sourceBadge = card.querySelector(':scope > .exam-source');
-        const questionContainer = card.querySelector(':scope > div:nth-child(2)');
-        if (sourceBadge) {
-            sourceBadge.insertAdjacentElement('afterend', saveRow);
-        } else if (questionContainer) {
-            questionContainer.insertAdjacentElement('afterend', saveRow);
-        } else {
-            card.insertBefore(saveRow, card.firstElementChild.nextElementSibling);
-        }
+        const status = card.querySelector(':scope > .q-head > .q-status');
+        if (status) status.appendChild(saveRow);
+        else card.insertBefore(saveRow, card.querySelector(':scope > h3') || card.firstElementChild.nextElementSibling);
         syncSaveButton();
     };
 
@@ -230,8 +450,8 @@ function initExamEnhancements() {
         const optionList = Array.from(card.children).find((child) => child.tagName === 'UL');
         if (optionList) {
             optionList.classList.add('exam-mcq-options');
-            Array.from(optionList.children).forEach((option) => {
-                if (option.tagName !== 'LI') return;
+            const optionItems = Array.from(optionList.children).filter((option) => option.tagName === 'LI');
+            optionItems.forEach((option, optionIndex) => {
                 option.classList.add('exam-option-item');
                 option.setAttribute('role', 'button');
                 option.setAttribute('tabindex', '0');
@@ -281,6 +501,9 @@ function initExamEnhancements() {
                     } else {
                         option.classList.add('exam-user-wrong');
                     }
+                    progressAnswers[card.dataset.examId] = optionIndex;
+                    persistProgress();
+                    updateProgress();
                 };
                 option.addEventListener('click', selectOption);
                 option.addEventListener('keydown', (event) => {
@@ -291,25 +514,64 @@ function initExamEnhancements() {
                 });
             });
 
-            const actionRow = document.createElement('div');
-            actionRow.className = 'exam-solution-actions';
+            const savedAnswerIndex = Number(progressAnswers[card.dataset.examId]);
+            if (Number.isInteger(savedAnswerIndex) && optionItems[savedAnswerIndex]) {
+                optionItems[savedAnswerIndex].click();
+            }
+
             const solutionButton = document.createElement('button');
             solutionButton.type = 'button';
-            solutionButton.className = 'exam-solution-toggle';
-            solutionButton.textContent = 'সমাধান দেখুন';
+            solutionButton.className = 'exam-solution-toggle qb-explanation-toggle';
+            solutionButton.innerHTML = '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/></svg></span>';
             solutionButton.setAttribute('aria-expanded', 'false');
-            actionRow.appendChild(solutionButton);
+            solutionButton.title = 'সমাধান দেখুন';
+            solutionButton.setAttribute('aria-label', 'সমাধান দেখুন');
 
-            const explanation = card.querySelector('details.rp-explain');
-            if (explanation) card.insertBefore(actionRow, explanation);
-            else card.appendChild(actionRow);
+            const status = card.querySelector(':scope > .q-head > .q-status');
+            if (status) status.prepend(solutionButton);
 
             solutionButton.addEventListener('click', () => {
                 const revealed = solutionButton.getAttribute('aria-expanded') === 'true';
-                revealSolution(card, !revealed);
-                solutionButton.setAttribute('aria-expanded', String(!revealed));
-                solutionButton.textContent = revealed ? 'সমাধান দেখুন' : 'সমাধান লুকান';
+                const shouldReveal = !revealed;
+                revealSolution(card, shouldReveal);
+                const explanation = card.querySelector('details.rp-explain');
+                if (explanation) explanation.open = shouldReveal;
+                solutionButton.setAttribute('aria-expanded', String(shouldReveal));
+                solutionButton.innerHTML = shouldReveal
+                    ? '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>'
+                    : '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/></svg></span>';
+                solutionButton.title = shouldReveal ? 'সমাধান লুকান' : 'সমাধান দেখুন';
+                solutionButton.setAttribute('aria-label', shouldReveal ? 'সমাধান লুকান' : 'সমাধান দেখুন');
+                solutionButton.classList.toggle('is-active', shouldReveal);
             });
+
+            const explanation = card.querySelector('details.rp-explain');
+            if (explanation) {
+                const summary = explanation.querySelector('summary');
+                if (summary) {
+                    summary.innerHTML = '<span aria-hidden="true" class="exam-explanation-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H8l-4 4V4Z"/><path d="M8 8h8M8 12h6"/></svg></span>';
+                    summary.title = 'ব্যাখ্যা দেখুন';
+                    summary.setAttribute('aria-label', 'ব্যাখ্যা দেখুন');
+                }
+                summary.setAttribute('aria-label', explanation.open ? 'ব্যাখ্যা লুকান' : 'ব্যাখ্যা দেখুন');
+                explanation.addEventListener('toggle', () => {
+                    revealSolution(card, explanation.open);
+                    solutionButton.setAttribute('aria-expanded', String(explanation.open));
+                    solutionButton.innerHTML = explanation.open
+                        ? '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>'
+                        : '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/></svg></span>';
+                    solutionButton.title = explanation.open ? 'সমাধান লুকান' : 'সমাধান দেখুন';
+                    solutionButton.setAttribute('aria-label', explanation.open ? 'সমাধান লুকান' : 'সমাধান দেখুন');
+                    solutionButton.classList.toggle('is-active', explanation.open);
+                    if (summary) {
+                        summary.innerHTML = explanation.open
+                            ? '<span aria-hidden="true" class="exam-explanation-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H8l-4 4V4Z"/><path d="m8 11 2 2 5-5"/></svg></span>'
+                            : '<span aria-hidden="true" class="exam-explanation-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H8l-4 4V4Z"/><path d="M8 8h8M8 12h6"/></svg></span>';
+                        summary.title = explanation.open ? 'ব্যাখ্যা লুকান' : 'ব্যাখ্যা দেখুন';
+                        summary.setAttribute('aria-label', explanation.open ? 'ব্যাখ্যা লুকান' : 'ব্যাখ্যা দেখুন');
+                    }
+                });
+            }
         }
 
         card.querySelectorAll('details.rp-explain').forEach((detail) => {
@@ -388,6 +650,7 @@ function initExamEnhancements() {
     fontsButton.addEventListener('click', () => {
         const open = !fontPanel.classList.contains('open');
         fontPanel.classList.toggle('open', open);
+        fontBackdrop.classList.toggle('open', open);
         fontsButton.setAttribute('aria-expanded', String(open));
         fontsButton.classList.toggle('active', open);
         if (open) fontInput.focus();
@@ -406,9 +669,15 @@ function initExamEnhancements() {
         document.body.style.fontFamily =
             '"' + name.replace(/"/g, '') + '", "Noto Sans Bengali", "Segoe UI", sans-serif';
     };
-    fontApply.addEventListener('click', applyFont);
+    fontApply.addEventListener('click', () => {
+        applyFont();
+        closeFontModal();
+    });
     fontInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') applyFont();
+        if (event.key === 'Enter') {
+            applyFont();
+            closeFontModal();
+        }
     });
 }
 

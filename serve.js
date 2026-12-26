@@ -29,6 +29,17 @@ function walk(directory) {
     return files;
 }
 
+function countQuestions(file) {
+    const html = fs.readFileSync(file, "utf8");
+    const dataQuestionCount = (html.match(/data-question-id\s*=/gi) || []).length;
+    if (dataQuestionCount) return dataQuestionCount;
+
+    const qbCount = (html.match(/class=["'][^"']*\bqb-q\b[^"']*["']/gi) || []).length;
+    if (qbCount) return qbCount;
+
+    return (html.match(/<li\b[^>]*class=["'][^"']*(?:border\s+rounded-\[14px\]|rounded-\[14px\])[^"']*["']/gi) || []).length;
+}
+
 const server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
 
@@ -38,10 +49,28 @@ const server = http.createServer((request, response) => {
     }
 
     if (pathname === "/api/question-banks") {
-        const files = walk(root)
-            .map(file => path.relative(root, file).split(path.sep).join("/"))
-            .filter(file => file !== "index.html")
-            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        let files;
+        try {
+            const inventory = JSON.parse(fs.readFileSync(path.join(root, "inventory.json"), "utf8"));
+            if (Array.isArray(inventory) && inventory.length) {
+                files = inventory
+                    .map(item => typeof item === "string"
+                        ? { path: item, questionCount: null }
+                        : item)
+                    .filter(item => item.path && item.path !== "index.html")
+                    .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+            }
+        } catch (_) { }
+
+        if (!files) {
+            files = walk(root)
+                .map(file => ({
+                    path: path.relative(root, file).split(path.sep).join("/"),
+                    questionCount: null
+                }))
+                .filter(file => file.path !== "index.html")
+                .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+        }
         response.writeHead(200, {
             "Content-Type": "application/json; charset=utf-8",
             "Cache-Control": "no-store"

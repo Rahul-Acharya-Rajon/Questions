@@ -415,6 +415,23 @@
             letter-spacing: .01em;
         }
 
+        .bank-question-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            width: fit-content;
+            margin-top: 8px;
+            padding: 4px 8px;
+            border: 1px solid rgba(130, 170, 255, .28);
+            border-radius: 999px;
+            color: #dce8ff;
+            background: rgba(130, 170, 255, .12);
+            font-family: "Noto Sans Bengali", "Manrope", sans-serif;
+            font-size: .66rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
         .arrow {
             color: var(--muted);
             font-size: 1.15rem;
@@ -1258,13 +1275,29 @@
             return items
                 .map(item => typeof item === "string" ? { path: item, category: categoryFor(item) } : item)
                 .filter(item => item.path && item.path !== "index.html" && /\.html$/i.test(item.path))
-                .map(item => ({ path: item.path.replace(/^\/+/, ""), category: item.category || categoryFor(item.path) }))
+                .map(item => ({
+                    path: item.path.replace(/^\/+/, ""),
+                    category: item.category || categoryFor(item.path),
+                    questionCount: item.questionCount !== null && item.questionCount !== undefined && Number.isFinite(Number(item.questionCount))
+                        ? Number(item.questionCount)
+                        : null
+                }))
                 .filter((item, index, all) => all.findIndex(other => other.path === item.path) === index)
                 .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
         }
 
         async function fromLocalApi() {
-            const response = await fetch(`/api/question-banks?ts=${Date.now()}`, { cache: "no-store" });
+            const controller = new AbortController();
+            const timeout = window.setTimeout(() => controller.abort(), 2500);
+            let response;
+            try {
+                response = await fetch(`/api/question-banks?ts=${Date.now()}`, {
+                    cache: "no-store",
+                    signal: controller.signal
+                });
+            } finally {
+                window.clearTimeout(timeout);
+            }
             if (!response.ok) throw new Error("Local API unavailable");
             const data = await response.json();
             if (!Array.isArray(data)) throw new Error("Invalid local API response");
@@ -1361,16 +1394,16 @@
             if (window.location.protocol === "file:") {
                 return { items: normalize(FALLBACK), source: "Direct file mode — server required" };
             }
+            try {
+                const items = await fromInventoryFile();
+                if (items.length) return { items, source: "Repository inventory" };
+            } catch (_) { }
             if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
                 try {
                     const items = await fromLocalApi();
                     if (items.length) return { items, source: "Live folder scan" };
                 } catch (_) { }
             }
-            try {
-                const items = await fromInventoryFile();
-                if (items.length) return { items, source: "Repository inventory" };
-            } catch (_) { }
             try {
                 const items = await fromGitHub();
                 return { items, source: "GitHub live inventory" };
@@ -1380,6 +1413,42 @@
                 return { items, source: "Repository CDN inventory" };
             } catch (_) { }
             return { items: normalize(FALLBACK), source: "Built-in fallback" };
+        }
+
+        function countQuestionsFromHtml(html) {
+            const dataQuestionCount = (html.match(/data-question-id\s*=/gi) || []).length;
+            if (dataQuestionCount) return dataQuestionCount;
+
+            const qbCount = (html.match(/class=["'][^"']*\bqb-q\b[^"']*["']/gi) || []).length;
+            if (qbCount) return qbCount;
+
+            return (html.match(/<li\b[^>]*class=["'][^"']*(?:border\s+rounded-\[14px\]|rounded-\[14px\])[^"']*["']/gi) || []).length;
+        }
+
+        async function hydrateQuestionCounts(items, onProgress) {
+            const pending = items.filter(item =>
+                !Number.isFinite(item.questionCount) || item.questionCount < 0
+            );
+            let completed = 0;
+            const concurrency = 6;
+            let nextIndex = 0;
+
+            async function worker() {
+                while (nextIndex < pending.length) {
+                    const item = pending[nextIndex++];
+                    try {
+                        const response = await fetch(`./${item.path}?ts=${Date.now()}`, { cache: "no-store" });
+                        if (response.ok) {
+                            item.questionCount = countQuestionsFromHtml(await response.text());
+                        }
+                    } catch (_) { }
+                    completed++;
+                    if (onProgress) onProgress(completed, pending.length, item);
+                }
+            }
+
+            await Promise.all(Array.from({ length: Math.min(concurrency, pending.length) }, worker));
+            return items;
         }
 
         function palette(index) {
@@ -1427,11 +1496,12 @@
                     const link = document.createElement("a");
                     link.className = "bank-link";
                     link.href = bank.path;
+                    link.dataset.path = bank.path;
                     link.dataset.name = `${subject} ${humanName(bank.path)} ${bank.path}`.toLowerCase();
                     link.dataset.subject = subject;
                     link.style.setProperty("--card-color", color);
                     link.style.setProperty("--card-glow", color);
-                    link.innerHTML = `<span class="bank-icon"></span><span><span class="bank-name"></span><small class="bank-folder"></small><small class="bank-path"></small></span><span class="arrow">↗</span>`;
+                    link.innerHTML = `<span class="bank-icon"></span><span><span class="bank-name"></span><small class="bank-folder"></small><small class="bank-question-count"></small><small class="bank-path"></small></span><span class="arrow">↗</span>`;
                     link.querySelector(".bank-icon").textContent = humanName(bank.path).replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "QB";
                     link.querySelector(".bank-name").textContent = humanName(bank.path);
                     const folderLabel = link.querySelector(".bank-folder");
@@ -1439,6 +1509,10 @@
                     if (bank.path.split("/")[0].toLowerCase() === "onushiloni") {
                         folderLabel.classList.add("exercise-folder");
                     }
+                    const countLabel = link.querySelector(".bank-question-count");
+                    countLabel.textContent = Number.isFinite(bank.questionCount) && bank.questionCount >= 0
+                        ? `${bank.questionCount.toLocaleString("bn-BD")}টি প্রশ্ন`
+                        : "প্রশ্নসংখ্যা গণনা হচ্ছে...";
                     link.querySelector(".bank-path").textContent = bank.path;
                     grid.appendChild(link);
                 });
@@ -1499,6 +1573,27 @@
             }
             document.getElementById("sourceLabel").textContent = source;
             document.getElementById("liveStatus").textContent = source;
+
+            const pendingCount = items.filter(item =>
+                !Number.isFinite(item.questionCount) || item.questionCount < 0
+            ).length;
+            if (!pendingCount) return;
+
+            document.getElementById("liveStatus").textContent = `প্রশ্নসংখ্যা গণনা হচ্ছে… (0/${pendingCount})`;
+            await hydrateQuestionCounts(items, (completed, total, item) => {
+                const link = Array.from(document.querySelectorAll(".bank-link"))
+                    .find(candidate => candidate.dataset.path === item.path);
+                if (link) {
+                    const countLabel = link.querySelector(".bank-question-count");
+                    countLabel.textContent = Number.isFinite(item.questionCount) && item.questionCount >= 0
+                        ? `${item.questionCount.toLocaleString("bn-BD")}টি প্রশ্ন`
+                        : "প্রশ্নসংখ্যা গণনা করা যায়নি";
+                }
+                document.getElementById("liveStatus").textContent =
+                    completed === total
+                        ? `প্রশ্নসংখ্যা গণনা সম্পন্ন (${total}/${total})`
+                        : `প্রশ্নসংখ্যা গণনা হচ্ছে… (${completed}/${total})`;
+            });
         }
 
         if (window.location.protocol === "file:") {
