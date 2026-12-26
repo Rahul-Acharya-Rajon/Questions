@@ -283,6 +283,19 @@ function initExamEnhancements() {
     savedNavButton.textContent = 'Saved';
     nav.querySelector('.qb-toolbar-actions').appendChild(savedNavButton);
 
+    [
+        ['examExplainToggle', 'সব উত্তর + ব্যাখ্যা দেখুন'],
+        ['examAnswersToggle', 'শুধু উত্তর দেখুন'],
+        ['examFontsToggle', 'সেটিংস'],
+        ['examResetProgress', 'Progress reset করুন'],
+        ['examSavedToggle', 'Saved questions']
+    ].forEach(([id, label]) => {
+        const button = document.getElementById(id);
+        if (!button) return;
+        button.title = label;
+        button.setAttribute('aria-label', label);
+    });
+
     const progressCount = document.getElementById('examProgressCount');
     const progressFill = document.getElementById('examProgressFill');
     const progressTrack = nav.querySelector('.qb-progress-track');
@@ -382,6 +395,9 @@ function initExamEnhancements() {
 
     const updateSavedNavButton = () => {
         savedNavButton.textContent = savedIds.size ? `Saved (${savedIds.size})` : 'Saved';
+        const isOn = savedNavButton.getAttribute('aria-pressed') === 'true';
+        savedNavButton.classList.toggle('active', isOn);
+        savedNavButton.classList.toggle('is-active', isOn);
     };
 
     const applySavedFilter = () => {
@@ -439,7 +455,7 @@ function initExamEnhancements() {
     savedNavButton.addEventListener('click', () => {
         const showSavedOnly = savedNavButton.getAttribute('aria-pressed') !== 'true';
         savedNavButton.setAttribute('aria-pressed', String(showSavedOnly));
-        savedNavButton.classList.toggle('active', showSavedOnly);
+        updateSavedNavButton();
         applySavedFilter();
     });
 

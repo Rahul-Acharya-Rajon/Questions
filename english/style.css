@@ -201,24 +201,148 @@ html.qb-enhanced.qb-light-theme body.qb-enhanced .qb-brand {
 
 @media (max-width: 640px) {
     body.qb-enhanced .qb-toolbar {
-        align-items: stretch;
-        padding: 10px;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px 8px;
+        min-height: 78px;
+        padding: 5px 8px;
+        overflow: visible;
     }
     body.qb-enhanced .qb-brand {
-        flex-basis: 100%;
+        display: block;
+        flex: 1 1 auto;
         min-width: 0;
-        text-align: center;
+        max-width: calc(100% - 132px);
+        margin: 0;
+        overflow: hidden;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 12px;
     }
     body.qb-enhanced .qb-progress {
-        flex-basis: 100%;
+        display: block;
+        flex: 0 0 120px;
+        max-width: 120px;
+        height: 32px;
+        min-height: 32px;
+        padding: 3px 6px;
+        box-sizing: border-box;
+    }
+    body.qb-enhanced .qb-progress-heading {
+        display: none;
+    }
+    body.qb-enhanced .qb-progress-count {
+        font-size: 11px;
+        line-height: 12px;
+    }
+    body.qb-enhanced .qb-progress-track {
+        height: 3px;
+        margin-top: 2px;
     }
     body.qb-enhanced .qb-toolbar-actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        flex: 0 0 100%;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        height: 38px;
+        overflow: visible;
     }
     body.qb-enhanced .qb-toolbar-actions .qb-bulk-button {
-        width: 100%;
+        position: relative;
+        flex: 0 0 auto;
+        display: block;
+        width: 40px;
+        min-width: 40px;
+        min-height: 38px;
+        height: 38px;
+        padding: 0;
+        font-size: 0;
+        overflow: visible;
+        border-radius: 9px;
+        text-align: center;
     }
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button::before {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        display: block;
+        width: 20px;
+        height: 20px;
+        background: currentColor;
+        content: "";
+        transform: translate(-50%, -50%);
+        -webkit-mask-position: center;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-size: contain;
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+    body.qb-enhanced .qb-show-solutions::before {
+        color: #ecc58d;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M12 5.25c-2.2-1.55-4.78-2.22-7.75-2.02-.69.05-1.25.62-1.25 1.31v12.4c0 .78.68 1.38 1.45 1.29 2.55-.31 4.8.25 6.72 1.67.47.35 1.12.35 1.66 0 1.92-1.42 4.17-1.98 6.72-1.67.77.09 1.45-.51 1.45-1.29V4.54c0-.69-.56-1.26-1.25-1.31C16.78 3.03 14.2 3.7 12 5.25Zm0 13.2c-2.03-1.18-4.25-1.66-6.75-1.43V5.15c2.25-.08 4.5.55 6.75 1.9v11.4Zm1.75-11.4c2.25-1.35 4.5-1.98 6.75-1.9v11.87c-2.5-.23-4.72.25-6.75 1.43V7.05Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M12 5.25c-2.2-1.55-4.78-2.22-7.75-2.02-.69.05-1.25.62-1.25 1.31v12.4c0 .78.68 1.38 1.45 1.29 2.55-.31 4.8.25 6.72 1.67.47.35 1.12.35 1.66 0 1.92-1.42 4.17-1.98 6.72-1.67.77.09 1.45-.51 1.45-1.29V4.54c0-.69-.56-1.26-1.25-1.31C16.78 3.03 14.2 3.7 12 5.25Zm0 13.2c-2.03-1.18-4.25-1.66-6.75-1.43V5.15c2.25-.08 4.5.55 6.75 1.9v11.4Zm1.75-11.4c2.25-1.35 4.5-1.98 6.75-1.9v11.87c-2.5-.23-4.72.25-6.75 1.43V7.05Z'/%3E%3C/svg%3E");
+    }
+    body.qb-enhanced .qb-show-answers::before {
+        color: #a7dcb6;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V5h14v14Zm-2.41-9.41-7 7L6.41 13l1.42-1.41L9.59 14l5.59-5.59 1.41 1.18Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V5h14v14Zm-2.41-9.41-7 7L6.41 13l1.42-1.41L9.59 14l5.59-5.59 1.41 1.18Z'/%3E%3C/svg%3E");
+    }
+    body.qb-enhanced .exam-font-toggle::before {
+        color: #aeb8c8;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.49.49 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94L14.38 2.8a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.52c-.58.24-1.12.56-1.62.94l-2.39-.96a.49.49 0 0 0-.61.22L2.68 9.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.31-.07.63-.07.94s.02.63.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.22.38.31.61.22l2.39-.96c.5.38 1.04.7 1.62.94l.36 2.52c.03.22.23.41.48.41h3.84c.25 0 .45-.19.48-.41l.36-2.52c.58-.24 1.12-.56 1.62-.94l2.39.96c.23.09.49 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.02-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.49.49 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94L14.38 2.8a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.52c-.58.24-1.12.56-1.62.94l-2.39-.96a.49.49 0 0 0-.61.22L2.68 9.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.31-.07.63-.07.94s.02.63.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.22.38.31.61.22l2.39-.96c.5.38 1.04.7 1.62.94l.36 2.52c.03.22.23.41.48.41h3.84c.25 0 .45-.19.48-.41l.36-2.52c.58-.24 1.12-.56 1.62-.94l2.39.96c.23.09.49 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.02-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7Z'/%3E%3C/svg%3E");
+    }
+    body.qb-enhanced .exam-reset-progress::before {
+        color: #ffd1d3;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11a8 8 0 1 1-2.34-5.66' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M17.66 2.34v3h3' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11a8 8 0 1 1-2.34-5.66' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M17.66 2.34v3h3' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    body.qb-enhanced .qb-saved-toggle::before {
+        color: #9ba4b3;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='m12 2.6 2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.17l-5.7 3 1.09-6.36-4.62-4.5 6.38-.93L12 2.6Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='m12 2.6 2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.17l-5.7 3 1.09-6.36-4.62-4.5 6.38-.93L12 2.6Z'/%3E%3C/svg%3E");
+    }
+}
+
+body.qb-enhanced .qb-saved-toggle {
+    border-color: #59616f;
+    background: #242a33;
+    color: #bdc6d4;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+body.qb-enhanced .qb-saved-toggle::before {
+    color: #9ba4b3;
+}
+
+body.qb-enhanced .qb-saved-toggle.active,
+body.qb-enhanced .qb-saved-toggle.is-active {
+    border-color: #45c978;
+    background: #174d32;
+    color: #effff4;
+    box-shadow: 0 0 0 2px rgba(69, 201, 120, 0.22);
+}
+
+body.qb-enhanced .qb-saved-toggle.active::before,
+body.qb-enhanced .qb-saved-toggle.is-active::before {
+    color: #78eda4;
+}
+
+html.qb-enhanced.qb-light-theme body.qb-enhanced .qb-saved-toggle {
+    border-color: #bdc5cf;
+    background: #edf0f4;
+    color: #596270;
+}
+
+html.qb-enhanced.qb-light-theme body.qb-enhanced .qb-saved-toggle.active,
+html.qb-enhanced.qb-light-theme body.qb-enhanced .qb-saved-toggle.is-active {
+    border-color: #2e9b5b;
+    background: #dff2e6;
+    color: #205d38;
 }
 
 body.qb-enhanced .exam-action-label {
