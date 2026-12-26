@@ -453,6 +453,22 @@ body.qb-enhanced .qb-theme-option {
     flex: 1;
 }
 
+/* Theme changes should not replay button text/color animations or flicker
+   the settings controls. */
+body.qb-enhanced .qb-theme-option,
+body.qb-enhanced .qb-font-controls button,
+body.qb-enhanced .qb-theme-changing .qb-font-panel *,
+body.qb-enhanced.qb-theme-changing .qb-font-panel * {
+    transition: none !important;
+    animation: none !important;
+}
+
+body.qb-enhanced.qb-theme-changing .qb-theme-option,
+body.qb-enhanced.qb-theme-changing .qb-font-controls button {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
 body.qb-enhanced .qb-theme-option.active {
     border-color: #83c99a;
     background: #1d3828;

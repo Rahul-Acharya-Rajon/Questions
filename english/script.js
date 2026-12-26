@@ -368,6 +368,7 @@ function initExamEnhancements() {
 
     themeOptions.forEach((option) => {
         option.addEventListener('click', () => {
+            document.body.classList.add('qb-theme-changing');
             const isLight = option.dataset.theme === 'light';
             document.documentElement.classList.toggle('qb-light-theme', isLight);
             try {
@@ -376,6 +377,11 @@ function initExamEnhancements() {
                 // Theme should still apply for the current page if storage is unavailable.
             }
             syncThemeOptions();
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    document.body.classList.remove('qb-theme-changing');
+                });
+            });
         });
     });
     syncThemeOptions();
