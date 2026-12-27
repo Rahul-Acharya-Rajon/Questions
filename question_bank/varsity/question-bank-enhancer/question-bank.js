@@ -6,9 +6,8 @@
     const pagePath = decodeURIComponent(window.location.pathname)
         .replace(/\\/g, "/")
         .toLowerCase();
-    const supportedBank = (pagePath.includes("/onushiloni/")
-        || pagePath.includes("/question_bank/varsity/"))
-        && !pagePath.includes("/question-bank-enhancer/")
+    const supportedBank = pagePath.includes("/question_bank/varsity/")
+        && !pagePath.includes("/question_bank/varsity/question-bank-enhancer/")
         && /\.html$/.test(pagePath);
     const supportedProtocol = ["file:", "http:", "https:"].includes(window.location.protocol);
 
@@ -31,9 +30,40 @@
     const answerKeySnapshots = new WeakMap();
     const teacherByCard = new WeakMap();
     const questionCards = document.querySelectorAll(".qb-q");
+    questionCards.forEach((card, index) => {
+        const serial = card.querySelector(".stu-q-num");
+        if (serial) {
+            serial.textContent = `${index + 1}.`;
+        }
+    });
     const questionList = document.querySelector(".stu-questions");
     const bankName = pagePath.substring(pagePath.lastIndexOf("/") + 1, pagePath.lastIndexOf("."));
     let revealMode = null;
+    const progressStorageKey = `allin1exam:progress:${bankName}`;
+    let persistedAnsweredIds = new Set();
+    try {
+        const storedProgress = JSON.parse(window.localStorage.getItem(progressStorageKey) || "[]");
+        if (Array.isArray(storedProgress)) {
+            persistedAnsweredIds = new Set(storedProgress.filter((id) => typeof id === "string"));
+        }
+    } catch (error) {
+        persistedAnsweredIds = new Set();
+    }
+
+    const persistProgress = () => {
+        const answeredIds = Array.from(questionCards)
+            .filter((card) => card.classList.contains("qb-answered"))
+            .map((card, index) => {
+                const questionNumber = card.querySelector(".stu-q-num")
+                    ?.textContent.trim().replace(/\.$/, "") || String(index + 1);
+                return card.dataset.qid || questionNumber;
+            });
+        try {
+            window.localStorage.setItem(progressStorageKey, JSON.stringify(answeredIds));
+        } catch (error) {
+            console.error("[Question Bank Enhancer] Could not save progress.", error);
+        }
+    };
 
     if (!questionList || questionCards.length === 0) {
         console.error("[Question Bank Enhancer] No question bank was found on the supported page.");
@@ -48,7 +78,7 @@
 
     const progressHeading = document.createElement("div");
     progressHeading.className = "qb-progress-heading";
-    progressHeading.textContent = "উত্তরের অগ্রগতি";
+    progressHeading.textContent = "Answer Progress";
 
     const progressCount = document.createElement("span");
     progressCount.className = "qb-progress-count";
@@ -70,13 +100,13 @@
     const themeToggle = document.createElement("button");
     themeToggle.type = "button";
     themeToggle.className = "qb-theme-toggle";
-    themeToggle.textContent = "লাইট মোড";
-    themeToggle.setAttribute("aria-label", "লাইট মোড চালু করুন");
+    themeToggle.textContent = "Light Mode";
+    themeToggle.setAttribute("aria-label", "Enable light mode");
     themeToggle.setAttribute("aria-pressed", "false");
     themeToggle.addEventListener("click", () => {
         const isLightTheme = document.documentElement.classList.toggle("qb-light-theme");
-        themeToggle.textContent = isLightTheme ? "ডার্ক মোড" : "লাইট মোড";
-        themeToggle.setAttribute("aria-label", `${themeToggle.textContent} চালু করুন`);
+        themeToggle.textContent = isLightTheme ? "Dark Mode" : "Light Mode";
+        themeToggle.setAttribute("aria-label", isLightTheme ? "Enable dark mode" : "Enable light mode");
         themeToggle.setAttribute("aria-pressed", String(isLightTheme));
     });
 
@@ -86,19 +116,25 @@
     const showAllButton = document.createElement("button");
     showAllButton.type = "button";
     showAllButton.className = "qb-bulk-button qb-show-solutions";
-    showAllButton.textContent = "সব উত্তর + ব্যাখ্যা";
+    showAllButton.textContent = "All Answers + Explanations";
     showAllButton.setAttribute("aria-pressed", "false");
 
     const showAnswersButton = document.createElement("button");
     showAnswersButton.type = "button";
     showAnswersButton.className = "qb-bulk-button qb-show-answers";
-    showAnswersButton.textContent = "শুধু উত্তর";
+    showAnswersButton.textContent = "Answers Only";
     showAnswersButton.setAttribute("aria-pressed", "false");
+
+    const resetProgressButton = document.createElement("button");
+    resetProgressButton.type = "button";
+    resetProgressButton.className = "qb-bulk-button qb-reset-progress";
+    resetProgressButton.innerHTML = '<span class="qb-reset-icon" aria-hidden="true">↻</span><span>Reset Progress</span>';
+    resetProgressButton.setAttribute("aria-label", "Reset progress");
 
     const savedToggle = document.createElement("button");
     savedToggle.type = "button";
     savedToggle.className = "qb-bulk-button qb-saved-toggle";
-    savedToggle.textContent = "Saved";
+    savedToggle.textContent = "Saved (0)";
     savedToggle.setAttribute("aria-label", "Show saved questions only");
     savedToggle.setAttribute("aria-expanded", "false");
     savedToggle.setAttribute("aria-pressed", "false");
@@ -111,7 +147,7 @@
     toolbarStatus.setAttribute("aria-live", "polite");
     toolbarStatus.hidden = true;
 
-    toolbarActions.append(showAllButton, showAnswersButton, themeToggle, savedToggle, toolbarStatus);
+    toolbarActions.append(showAllButton, showAnswersButton, themeToggle, resetProgressButton, savedToggle, toolbarStatus);
     toolbar.append(progress, toolbarActions);
     questionList.insertBefore(toolbar, questionList.firstElementChild);
 
@@ -437,6 +473,28 @@
 
     updateProgress();
 
+    resetProgressButton.addEventListener("click", () => {
+        questionCards.forEach((card) => {
+            card.classList.remove("qb-answered", "qb-answer-correct", "qb-key-revealed");
+            card.querySelectorAll(".stu-opt").forEach((option) => {
+                option.classList.remove("is-correct", "is-wrong");
+                option.setAttribute("aria-checked", "false");
+            });
+            const feedback = card.querySelector(".qb-feedback");
+            if (feedback) {
+                feedback.hidden = true;
+                feedback.classList.remove("is-correct", "is-wrong");
+            }
+        });
+        try {
+            window.localStorage.removeItem(progressStorageKey);
+        } catch (error) {
+            console.error("[Question Bank Enhancer] Could not reset progress.", error);
+        }
+        persistedAnsweredIds = new Set();
+        updateProgress();
+    });
+
     const savedButtons = [];
     const savedQuestionIds = new Set();
     const savedIdByCard = new WeakMap();
@@ -453,6 +511,8 @@
 
     const applySavedFilter = () => {
         let visibleSavedCount = 0;
+        const savedCount = savedQuestionIds.size;
+        savedToggle.textContent = `Saved (${savedCount})`;
         questionCards.forEach((card) => {
             const id = savedIdByCard.get(card);
             const isSaved = Boolean(id && savedQuestionIds.has(id));
@@ -486,7 +546,9 @@
         savedToggle.setAttribute("aria-pressed", String(savedOnly));
         savedToggle.setAttribute(
             "aria-label",
-            savedOnly ? "Show all questions" : "Show saved questions only"
+            savedOnly
+                ? `Show all questions (${savedCount} saved)`
+                : `Show saved questions only (${savedCount} saved)`
         );
     };
 
@@ -633,6 +695,15 @@
             return;
         }
         card.dataset.qbInitialized = "true";
+        const serial = card.querySelector(".stu-q-num");
+        if (serial) {
+            serial.textContent = `${index + 1}.`;
+        }
+        const storedQuestionNumber = String(index + 1);
+        const storedQuestionId = card.dataset.qid || storedQuestionNumber;
+        if (persistedAnsweredIds.has(storedQuestionId)) {
+            card.classList.add("qb-answered");
+        }
 
         const optionGroup = card.querySelector(".stu-options");
         const explanation = card.querySelector(".stu-explain");
@@ -665,8 +736,7 @@
                 saveButton.replaceChildren(saveLabel);
             }
 
-            const questionNumber = card.querySelector(".stu-q-num")
-                ?.textContent.trim().replace(/\.$/, "") || String(index + 1);
+            const questionNumber = String(index + 1);
             const id = `${bankName}:${card.dataset.qid || questionNumber}`;
             const entry = { button: saveButton, id, label: saveLabel, questionNumber };
             savedButtons.push(entry);
@@ -743,6 +813,7 @@
             card.classList.toggle("qb-answer-correct", answerIsCorrect);
             if (firstAttempt) {
                 updateProgress();
+                persistProgress();
             }
             feedback.hidden = false;
             feedback.classList.toggle("is-correct", answerIsCorrect);
@@ -783,6 +854,7 @@
             return;
         }
 
+        updateProgress();
         readSavedQuestions((storageError, savedIds) => {
             if (storageError) {
                 showStorageError(storageError.message);

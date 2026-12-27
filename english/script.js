@@ -43,16 +43,12 @@ function adaptEnglishCardsToOnushiloniStyle() {
         if (card.tagName !== 'LI') return;
         card.classList.add('qb-q', 'panel', 'stu-q', 'q-card');
         card.dataset.mode = 'practice';
+        card.dataset.englishNumber = String(index + 1);
         card.setAttribute('aria-label', `Question ${index + 1}`);
 
         const header = card.querySelector(':scope > div');
         if (header) {
-            const numberCandidates = Array.from(header.querySelectorAll('span'))
-                .filter((span) => /^\d{1,3}$/.test(span.textContent.trim()));
-            const number = numberCandidates.length
-                ? numberCandidates[0].textContent.trim()
-                : String(index + 1).padStart(2, '0');
-            card.dataset.englishNumber = number;
+            card.dataset.englishNumber = String(index + 1);
             header.className = 'q-head';
             header.innerHTML = '<div class="q-status"></div>';
         }
@@ -63,7 +59,7 @@ function adaptEnglishCardsToOnushiloniStyle() {
         if (questionContainer) {
             const heading = document.createElement('h3');
             heading.innerHTML = questionContainer.innerHTML;
-            heading.insertAdjacentHTML('afterbegin', `<span class="stu-q-num">${String(card.dataset.englishNumber).replace(/^0/, '')}.</span> `);
+            heading.insertAdjacentHTML('afterbegin', `<span class="stu-q-num">${card.dataset.englishNumber}.</span> `);
             questionContainer.replaceWith(heading);
         }
 
@@ -145,6 +141,11 @@ function initExamEnhancements() {
             if (numberCandidates.length) {
                 numberCandidates[0].textContent = String(index + 1).padStart(2, '0');
             }
+            Array.from(header.children).forEach((child) => {
+                if (/^[0-9০-৯]{1,3}$/.test(child.textContent.trim())) {
+                    child.textContent = String(index + 1).padStart(2, '0');
+                }
+            });
         }
 
         const blankLabels = Array.from(card.querySelectorAll('span')).filter((span) =>
@@ -233,32 +234,32 @@ function initExamEnhancements() {
     nav.innerHTML = `
         <div class="exam-brand qb-brand">${derivePageTitle()}</div>
         <div class="qb-progress" id="examProgress" aria-label="Question progress">
-            <div class="qb-progress-heading">উত্তরের অগ্রগতি</div>
+            <div class="qb-progress-heading">Answer Progress</div>
             <strong class="qb-progress-count" id="examProgressCount">0 / ${cards.length}</strong>
             <div class="qb-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${cards.length}" aria-valuenow="0">
                 <div class="qb-progress-fill" id="examProgressFill"></div>
             </div>
         </div>
         <div class="qb-toolbar-actions">
-            <button class="qb-bulk-button qb-show-solutions" id="examExplainToggle" type="button" aria-pressed="false">সব উত্তর + ব্যাখ্যা</button>
-            <button class="qb-bulk-button qb-show-answers" id="examAnswersToggle" type="button" aria-pressed="false">শুধু উত্তর</button>
-            <button class="qb-bulk-button exam-font-toggle" id="examFontsToggle" type="button" aria-expanded="false">⚙ সেটিংস</button>
-            <button class="qb-bulk-button exam-reset-progress" id="examResetProgress" type="button">Reset progress</button>
+            <button class="qb-bulk-button qb-show-solutions" id="examExplainToggle" type="button" aria-pressed="false">All Answers + Explanations</button>
+            <button class="qb-bulk-button qb-show-answers" id="examAnswersToggle" type="button" aria-pressed="false">Answers Only</button>
+            <button class="qb-bulk-button exam-font-toggle" id="examFontsToggle" type="button" aria-expanded="false">⚙ Settings</button>
+            <button class="qb-bulk-button exam-reset-progress" id="examResetProgress" type="button"><span class="exam-reset-icon" aria-hidden="true">↻</span><span>Reset progress</span></button>
         </div>
         <div class="exam-font-panel qb-font-panel" id="examFontPanel">
             <div class="qb-font-modal-header">
-                <strong>সেটিংস</strong>
-                <button type="button" class="qb-font-close" id="examFontClose" aria-label="ফন্ট modal বন্ধ করুন">×</button>
+                <strong>Settings</strong>
+                <button type="button" class="qb-font-close" id="examFontClose" aria-label="Close settings">×</button>
             </div>
             <div class="qb-settings-section">
-                <span class="qb-settings-label">থিম</span>
+                <span class="qb-settings-label">Theme</span>
                 <div class="qb-theme-options" role="group" aria-label="Website theme">
-                    <button type="button" class="qb-theme-option" data-theme="dark">ডার্ক মোড</button>
-                    <button type="button" class="qb-theme-option" data-theme="light">লাইট মোড</button>
+                    <button type="button" class="qb-theme-option" data-theme="dark">Dark Mode</button>
+                    <button type="button" class="qb-theme-option" data-theme="light">Light Mode</button>
                 </div>
             </div>
             <div class="qb-settings-section qb-font-settings">
-                <label class="qb-settings-label" for="examFontInput">ফন্ট</label>
+                <label class="qb-settings-label" for="examFontInput">Font</label>
                 <div class="qb-font-controls">
                     <input id="examFontInput" type="text" list="examGoogleFonts" placeholder="Google font name (e.g. Poppins)" aria-label="Google font name">
                     <datalist id="examGoogleFonts">
@@ -284,10 +285,10 @@ function initExamEnhancements() {
     nav.querySelector('.qb-toolbar-actions').appendChild(savedNavButton);
 
     [
-        ['examExplainToggle', 'সব উত্তর + ব্যাখ্যা দেখুন'],
-        ['examAnswersToggle', 'শুধু উত্তর দেখুন'],
-        ['examFontsToggle', 'সেটিংস'],
-        ['examResetProgress', 'Progress reset করুন'],
+        ['examExplainToggle', 'Show all answers and explanations'],
+        ['examAnswersToggle', 'Show answers only'],
+        ['examFontsToggle', 'Settings'],
+        ['examResetProgress', 'Reset progress'],
         ['examSavedToggle', 'Saved questions']
     ].forEach(([id, label]) => {
         const button = document.getElementById(id);
@@ -322,7 +323,7 @@ function initExamEnhancements() {
 
     const resetProgressButton = document.getElementById('examResetProgress');
     resetProgressButton.addEventListener('click', () => {
-        const confirmed = window.confirm('এই পেজের saved progress reset করবেন?');
+        const confirmed = window.confirm('Reset saved progress for this page?');
         if (!confirmed) return;
 
         progressAnswers = {};
@@ -478,7 +479,10 @@ function initExamEnhancements() {
                 option.setAttribute('role', 'button');
                 option.setAttribute('tabindex', '0');
                 const badge = option.querySelector(':scope > span');
-                if (badge) badge.classList.add('exam-option-badge');
+                if (badge) {
+                    badge.classList.add('exam-option-badge');
+                    badge.textContent = ['A', 'B', 'C', 'D'][optionIndex] || String(optionIndex + 1);
+                }
 
                 const optionText = option.querySelector(':scope > div');
                 if (optionText) {
@@ -544,26 +548,25 @@ function initExamEnhancements() {
             const solutionButton = document.createElement('button');
             solutionButton.type = 'button';
             solutionButton.className = 'exam-solution-toggle qb-explanation-toggle';
-            solutionButton.innerHTML = '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/></svg></span>';
+            solutionButton.innerHTML = '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path class="exam-bulb-glass" d="M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/><path d="M9 18h6M10 22h4"/></svg></span>';
             solutionButton.setAttribute('aria-expanded', 'false');
-            solutionButton.title = 'সমাধান দেখুন';
-            solutionButton.setAttribute('aria-label', 'সমাধান দেখুন');
+            solutionButton.title = 'Show explanation';
+            solutionButton.setAttribute('aria-label', 'Show explanation');
 
             const status = card.querySelector(':scope > .q-head > .q-status');
             if (status) status.prepend(solutionButton);
 
+            let solutionActionOpen = false;
             solutionButton.addEventListener('click', () => {
                 const revealed = solutionButton.getAttribute('aria-expanded') === 'true';
                 const shouldReveal = !revealed;
-                revealSolution(card, shouldReveal);
                 const explanation = card.querySelector('details.rp-explain');
                 if (explanation) explanation.open = shouldReveal;
+                solutionActionOpen = shouldReveal;
+                revealSolution(card, false);
                 solutionButton.setAttribute('aria-expanded', String(shouldReveal));
-                solutionButton.innerHTML = shouldReveal
-                    ? '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>'
-                    : '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/></svg></span>';
-                solutionButton.title = shouldReveal ? 'সমাধান লুকান' : 'সমাধান দেখুন';
-                solutionButton.setAttribute('aria-label', shouldReveal ? 'সমাধান লুকান' : 'সমাধান দেখুন');
+                solutionButton.title = shouldReveal ? 'Hide explanation' : 'Show explanation';
+                solutionButton.setAttribute('aria-label', shouldReveal ? 'Hide explanation' : 'Show explanation');
                 solutionButton.classList.toggle('is-active', shouldReveal);
             });
 
@@ -572,25 +575,29 @@ function initExamEnhancements() {
                 const summary = explanation.querySelector('summary');
                 if (summary) {
                     summary.innerHTML = '<span aria-hidden="true" class="exam-explanation-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H8l-4 4V4Z"/><path d="M8 8h8M8 12h6"/></svg></span>';
-                    summary.title = 'ব্যাখ্যা দেখুন';
-                    summary.setAttribute('aria-label', 'ব্যাখ্যা দেখুন');
+                    summary.title = 'Show explanation';
+                    summary.setAttribute('aria-label', 'Show explanation');
+                    summary.addEventListener('click', () => {
+                        solutionActionOpen = false;
+                        solutionButton.setAttribute('aria-expanded', 'false');
+                        solutionButton.classList.remove('is-active');
+                        setTimeout(() => {
+                            revealSolution(card, explanation.open);
+                        }, 0);
+                    });
                 }
-                summary.setAttribute('aria-label', explanation.open ? 'ব্যাখ্যা লুকান' : 'ব্যাখ্যা দেখুন');
                 explanation.addEventListener('toggle', () => {
-                    revealSolution(card, explanation.open);
-                    solutionButton.setAttribute('aria-expanded', String(explanation.open));
-                    solutionButton.innerHTML = explanation.open
-                        ? '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>'
-                        : '<span aria-hidden="true" class="exam-action-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/></svg></span>';
-                    solutionButton.title = explanation.open ? 'সমাধান লুকান' : 'সমাধান দেখুন';
-                    solutionButton.setAttribute('aria-label', explanation.open ? 'সমাধান লুকান' : 'সমাধান দেখুন');
-                    solutionButton.classList.toggle('is-active', explanation.open);
+                    if (!explanation.open) {
+                        solutionActionOpen = false;
+                        solutionButton.setAttribute('aria-expanded', 'false');
+                        solutionButton.classList.remove('is-active');
+                    }
                     if (summary) {
                         summary.innerHTML = explanation.open
                             ? '<span aria-hidden="true" class="exam-explanation-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H8l-4 4V4Z"/><path d="m8 11 2 2 5-5"/></svg></span>'
                             : '<span aria-hidden="true" class="exam-explanation-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H8l-4 4V4Z"/><path d="M8 8h8M8 12h6"/></svg></span>';
-                        summary.title = explanation.open ? 'ব্যাখ্যা লুকান' : 'ব্যাখ্যা দেখুন';
-                        summary.setAttribute('aria-label', explanation.open ? 'ব্যাখ্যা লুকান' : 'ব্যাখ্যা দেখুন');
+                        summary.title = explanation.open ? 'Hide explanation' : 'Show explanation';
+                        summary.setAttribute('aria-label', explanation.open ? 'Hide explanation' : 'Show explanation');
                     }
                 });
             }
@@ -662,7 +669,8 @@ function initExamEnhancements() {
             const button = card.querySelector('.exam-solution-toggle');
             if (button) {
                 button.setAttribute('aria-expanded', String(shouldReveal));
-                button.textContent = shouldReveal ? 'সমাধান লুকান' : 'সমাধান দেখুন';
+                button.title = shouldReveal ? 'Hide explanation' : 'Show explanation';
+                button.setAttribute('aria-label', shouldReveal ? 'Hide explanation' : 'Show explanation');
             }
         });
         answersButton.setAttribute('aria-pressed', String(shouldReveal));
