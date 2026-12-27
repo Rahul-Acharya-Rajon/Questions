@@ -30,13 +30,36 @@ function countQuestions(file) {
     return (html.match(/<li\b[^>]*class=["'][^"']*(?:border\s+rounded-\[14px\]|rounded-\[14px\])[^"']*["']/gi) || []).length;
 }
 
+function decodeBasicEntities(value) {
+    return value
+        .replace(/&nbsp;|&#160;/gi, " ")
+        .replace(/&amp;/gi, "&")
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">")
+        .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+        .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)));
+}
+
+function countTopics(file) {
+    const html = fs.readFileSync(file, "utf8");
+    const topics = new Set();
+    const badgePattern = /<span\b[^>]*class=["'][^"']*(?:badge[^"']*\bneutral\b|\bneutral\b[^"']*\bbadge\b)[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi;
+    let match;
+    while ((match = badgePattern.exec(html)) !== null) {
+        const topic = decodeBasicEntities(match[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
+        if (topic) topics.add(topic);
+    }
+    return topics.size;
+}
+
 const inventory = walk(root)
     .map(file => path.relative(root, file).split(path.sep).join("/"))
     .filter(file => file !== "index.html")
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }))
     .map(file => ({
         path: file,
-        questionCount: countQuestions(path.join(root, file))
+        questionCount: countQuestions(path.join(root, file)),
+        topicCount: countTopics(path.join(root, file))
     }));
 
 fs.writeFileSync(path.join(root, "inventory.json"), `${JSON.stringify(inventory, null, 2)}\n`);

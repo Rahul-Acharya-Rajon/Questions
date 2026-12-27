@@ -1,0 +1,99 @@
+Phsyics 1st
+1. Physical World and Measurement
+2. Vector
+3. Kinematics
+4. Newtonian Mechanics
+5. Work, Energy and Power
+6. Gravitation and Gravity
+7. Structural Properties of Matter
+8. Periodic Motion
+9. Waves
+10. Ideal Gas and Kinetic Theory of Gases
+
+Physics 2nd
+1. Thermodynamics
+2. Static Electricity
+3. Current Electricity
+4. Magnetic Effect of Current and Magnetism
+5. Electromagnetic Induction and Alternating Current
+6. Geometrical Optics
+7. Physical Optics
+8. Introduction to Modern Physics
+9. Atomic Model and Nuclear Physics
+10. Semiconductor and Electronics
+11. Astronomy
+
+Chemistry 1st
+1. Safe Use of Laboratory
+2. Qualitative Chemistry
+3. Periodic Properties of Elements and Chemical Bonding
+4. Chemical Changes
+5. Vocational Chemistry
+
+Chemistry 2nd
+1. Environmental Chemistry
+2. Organic Chemistry
+3. Quantitative Chemistry
+4. Electrochemistry
+5. Economic Chemistry
+
+Botany
+1. Cell and its Structure
+2. Cell Division
+3. Cell Chemistry
+4. Microorganisms
+5. Algae and Fungi
+6. Bryophyta and Pteridophyta
+7. Gymnosperms and Angiosperms
+8. Tissue and Tissue System
+9. Plant Physiology
+10. Plant Reproduction
+11. Biotechnology
+12. Environment, Distribution and Conservation of Organisms
+
+Zoology
+1. Animal Diversity and Classification
+2. Introduction to Animals
+3. Human Physiology: Digestion and Absorption
+4. Human Physiology: Blood and Circulation
+5. Human Physiology: Respiration and Breathing
+6. Human Physiology: Waste and Excretion
+7. Human Physiology: Locomotion and Movement
+8. Human Physiology: Coordination and Control
+9. Continuity of Human Life
+10. Defence of Human Body (Immunity)
+11. Genetics and Evolution
+12. Animal Behaviour
+
+Higher Math 1st
+1. Matrices and Determinants
+2. Vectors
+3. Straight Line
+4. Circles
+5. Permutations and Combinations
+6. Trigonometric Ratios
+7. Trigonometric Ratios of Associated and Compound Angles
+8. Functions and Graph of Functions
+9. Differentiation
+10. Integration
+
+Higher Math 2nd
+1. Real Numbers and Inequalities
+2. Linear Programming
+3. Complex Numbers
+4. Polynomials and Polynomial Equations
+5. Binomial Expansion
+6. Conics
+7. Inverse Trigonometric Functions and Trigonometric Equations
+8. Statics
+9. Motion of Particles in a Plane
+10. Measures of Displacement and Probability
+
+Math Extra
+1. Number systems (extra chapter)
+2. Sets and relations (extra chapter)
+3. Sequences and series (extra chapter)
+4. Indices and logarithms (extra chapter)
+5. Properties of triangles (extra chapter)
+6. Polar coordinates (extra chapter)
+7. Ratio, proportion and percentage (extra chapter)

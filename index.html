@@ -1,1628 +1,1978 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Question bank collection">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Question bank collection" />
     <title>Question Library</title>
     <style>
-        @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap");
 
-        :root {
-            --ink: #eff6ff;
-            --muted: #9ba9c3;
-            --page: #080b14;
-            --panel: rgba(20, 27, 47, 0.72);
-            --panel-strong: #171f36;
-            --line: rgba(255, 255, 255, 0.09);
-            --mint: #65e6bd;
-            --blue: #82aaff;
-            --violet: #bd91ff;
-            --orange: #ffbd80;
-        }
+      :root {
+        --ink: #eff6ff;
+        --muted: #9ba9c3;
+        --page: #080b14;
+        --panel: rgba(20, 27, 47, 0.72);
+        --panel-strong: #171f36;
+        --line: rgba(255, 255, 255, 0.09);
+        --mint: #65e6bd;
+        --blue: #82aaff;
+        --violet: #bd91ff;
+        --orange: #ffbd80;
+      }
 
-        * {
-            box-sizing: border-box;
-        }
+      * {
+        box-sizing: border-box;
+      }
 
-        html {
-            scroll-behavior: smooth;
-        }
+      html {
+        scroll-behavior: smooth;
+      }
 
-        body {
-            min-height: 100vh;
-            margin: 0;
-            overflow-x: hidden;
-            color: var(--ink);
-            background:
-                radial-gradient(circle at 12% 8%, rgba(101, 230, 189, 0.13), transparent 27rem),
-                radial-gradient(circle at 90% 20%, rgba(130, 170, 255, 0.14), transparent 30rem),
-                radial-gradient(circle at 55% 100%, rgba(189, 145, 255, 0.08), transparent 35rem),
-                var(--page);
-            font-family: "Manrope", "Noto Sans Bengali", sans-serif;
-        }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            circle at 12% 8%,
+            rgba(101, 230, 189, 0.13),
+            transparent 27rem
+          ),
+          radial-gradient(
+            circle at 90% 20%,
+            rgba(130, 170, 255, 0.14),
+            transparent 30rem
+          ),
+          radial-gradient(
+            circle at 55% 100%,
+            rgba(189, 145, 255, 0.08),
+            transparent 35rem
+          ),
+          var(--page);
+        font-family: "Manrope", "Noto Sans Bengali", sans-serif;
+      }
 
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0.22;
-            background-image: linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: linear-gradient(to bottom, black, transparent 85%);
-        }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.22;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, black, transparent 85%);
+      }
 
-        .shell {
-            position: relative;
-            width: min(1180px, calc(100% - 40px));
-            margin: 0 auto;
-            padding: 38px 0 80px;
-        }
+      .shell {
+        position: relative;
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 38px 0 80px;
+      }
 
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 54px;
-        }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 54px;
+      }
 
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 11px;
-            color: var(--ink);
-            font-size: 0.86rem;
-            font-weight: 800;
-            letter-spacing: 0.11em;
-            text-decoration: none;
-            text-transform: uppercase;
-        }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--ink);
+        font-size: 0.86rem;
+        font-weight: 800;
+        letter-spacing: 0.11em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
 
-        .brand-mark {
-            display: grid;
-            width: 37px;
-            height: 37px;
-            place-items: center;
-            border: 1px solid rgba(101, 230, 189, .42);
-            border-radius: 12px;
-            background: rgba(101, 230, 189, .12);
-            color: var(--mint);
-        }
+      .brand-mark {
+        display: grid;
+        width: 37px;
+        height: 37px;
+        place-items: center;
+        border: 1px solid rgba(101, 230, 189, 0.42);
+        border-radius: 12px;
+        background: rgba(101, 230, 189, 0.12);
+        color: var(--mint);
+      }
 
-        .live {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--muted);
-            font-size: 0.75rem;
-        }
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
 
-        .live::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--mint);
-            box-shadow: 0 0 14px var(--mint);
-        }
+      .live::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 14px var(--mint);
+      }
 
-        .topbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
 
-        .clear-storage {
-            height: 36px;
-            padding: 0 13px;
-            border: 1px solid rgba(255, 189, 128, .38);
-            border-radius: 11px;
-            color: #ffd7ad;
-            background: rgba(255, 189, 128, .09);
-            font: inherit;
-            font-size: .72rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
+      .clear-storage {
+        height: 36px;
+        padding: 0 13px;
+        border: 1px solid rgba(255, 189, 128, 0.38);
+        border-radius: 11px;
+        color: #ffd7ad;
+        background: rgba(255, 189, 128, 0.09);
+        font: inherit;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
 
-        .clear-storage:hover,
-        .clear-storage:focus-visible {
-            border-color: rgba(255, 189, 128, .72);
-            background: rgba(255, 189, 128, .16);
-            outline: none;
-        }
+      .clear-storage:hover,
+      .clear-storage:focus-visible {
+        border-color: rgba(255, 189, 128, 0.72);
+        background: rgba(255, 189, 128, 0.16);
+        outline: none;
+      }
 
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 330px;
+        gap: 48px;
+        align-items: end;
+        margin-bottom: 42px;
+      }
+
+      .kicker {
+        margin: 0 0 16px;
+        color: var(--mint);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(3.1rem, 7.5vw, 7.2rem);
+        line-height: 0.84;
+        letter-spacing: -0.075em;
+      }
+
+      h1 span {
+        color: transparent;
+        background: linear-gradient(
+          100deg,
+          var(--mint),
+          var(--blue) 58%,
+          var(--violet)
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+      }
+
+      .intro {
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-family: "Noto Sans Bengali", "Manrope", sans-serif;
+        line-height: 1.72;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat {
+        min-height: 112px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--panel);
+        backdrop-filter: blur(18px);
+      }
+
+      .stat strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 2.35rem;
+        line-height: 1;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.72rem;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: minmax(200px, 1fr) auto auto;
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+
+      .subject-sort {
+        height: 48px;
+        padding: 0 38px 0 15px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.055);
+        font: inherit;
+        font-size: 0.75rem;
+        cursor: pointer;
+      }
+
+      .subject-sort:focus {
+        border-color: rgba(101, 230, 189, 0.65);
+        outline: none;
+      }
+
+      .search-wrap {
+        position: relative;
+      }
+
+      .search-wrap::before {
+        content: "⌕";
+        position: absolute;
+        left: 17px;
+        top: 50%;
+        transform: translateY(-54%);
+        color: var(--muted);
+        font-size: 1.35rem;
+      }
+
+      .search {
+        width: 100%;
+        height: 48px;
+        padding: 0 18px 0 48px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        outline: none;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.055);
+        font: inherit;
+      }
+
+      .search:focus {
+        border-color: rgba(101, 230, 189, 0.65);
+        box-shadow: 0 0 0 4px rgba(101, 230, 189, 0.09);
+      }
+
+      .source {
+        display: inline-flex;
+        align-items: center;
+        height: 48px;
+        padding: 0 15px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.035);
+        font-size: 0.72rem;
+      }
+
+      .direct-open-notice {
+        display: none;
+        margin: 0 0 18px;
+        padding: 15px 17px;
+        border: 1px solid rgba(255, 189, 128, 0.38);
+        border-radius: 16px;
+        color: #ffd7ad;
+        background: rgba(255, 189, 128, 0.09);
+        font-family: "Noto Sans Bengali", "Manrope", sans-serif;
+        line-height: 1.55;
+      }
+
+      .direct-open-notice a {
+        color: var(--mint);
+        font-weight: 800;
+      }
+
+      #libraries {
+        display: grid;
+        gap: 36px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        margin-bottom: 13px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: 1.12rem;
+        letter-spacing: -0.02em;
+      }
+
+      .section-heading span {
+        color: var(--muted);
+        font-size: 0.72rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .bank-link {
+        position: relative;
+        display: grid;
+        grid-template-columns: 47px minmax(0, 1fr) 24px;
+        gap: 13px;
+        align-items: center;
+        min-height: 94px;
+        padding: 15px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        color: var(--ink);
+        background: var(--panel);
+        text-decoration: none;
+        backdrop-filter: blur(16px);
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .bank-link::before {
+        content: "";
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        right: -70px;
+        bottom: -85px;
+        border-radius: 50%;
+        background: var(--card-glow, var(--mint));
+        filter: blur(38px);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .bank-link:hover,
+      .bank-link:focus-visible {
+        transform: translateY(-4px);
+        border-color: rgba(130, 170, 255, 0.48);
+        background: var(--panel-strong);
+        outline: none;
+      }
+
+      .bank-link:hover::before {
+        opacity: 0.22;
+      }
+
+      .bank-icon {
+        display: grid;
+        width: 47px;
+        height: 47px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 15px;
+        color: #090d19;
+        background: linear-gradient(
+          135deg,
+          var(--card-color, var(--mint)),
+          rgba(255, 255, 255, 0.82)
+        );
+        font-size: 0.77rem;
+        font-weight: 850;
+      }
+
+      .bank-name {
+        display: block;
+        overflow: hidden;
+        font-size: 0.92rem;
+        font-weight: 760;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .bank-path {
+        display: block;
+        margin-top: 6px;
+        overflow: hidden;
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 500;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .bank-folder {
+        display: block;
+        margin-top: 5px;
+        overflow: hidden;
+        color: var(--mint);
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .bank-folder.exercise-folder {
+        width: fit-content;
+        max-width: 100%;
+        margin-top: 7px;
+        padding: 4px 8px;
+        border: 1px solid rgba(101, 230, 189, 0.28);
+        border-radius: 999px;
+        color: #08130f;
+        background: var(--mint);
+        font-family: "Noto Sans Bengali", "Manrope", sans-serif;
+        letter-spacing: 0.01em;
+      }
+
+      .bank-folder.folder-badge {
+        width: fit-content;
+        max-width: 100%;
+        padding: 4px 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink);
+        background: rgba(130, 170, 255, 0.12);
+        letter-spacing: 0.02em;
+      }
+
+      .bank-question-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        width: fit-content;
+        margin-top: 8px;
+        padding: 4px 8px;
+        border: 1px solid rgba(130, 170, 255, 0.28);
+        border-radius: 999px;
+        color: #dce8ff;
+        background: rgba(130, 170, 255, 0.12);
+        font-family: "Noto Sans Bengali", "Manrope", sans-serif;
+        font-size: 0.66rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .arrow {
+        color: var(--muted);
+        font-size: 1.15rem;
+        transition:
+          color 0.2s,
+          transform 0.2s;
+      }
+
+      .bank-link:hover .arrow {
+        color: var(--mint);
+        transform: translate(2px, -2px);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .empty {
+        padding: 38px;
+        border: 1px dashed var(--line);
+        border-radius: 20px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
         .hero {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 330px;
-            gap: 48px;
-            align-items: end;
-            margin-bottom: 42px;
-        }
-
-        .kicker {
-            margin: 0 0 16px;
-            color: var(--mint);
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            max-width: 760px;
-            margin: 0;
-            font-size: clamp(3.1rem, 7.5vw, 7.2rem);
-            line-height: .84;
-            letter-spacing: -.075em;
-        }
-
-        h1 span {
-            color: transparent;
-            background: linear-gradient(100deg, var(--mint), var(--blue) 58%, var(--violet));
-            background-clip: text;
-            -webkit-background-clip: text;
-        }
-
-        .intro {
-            margin: 20px 0 0;
-            color: var(--muted);
-            font-family: "Noto Sans Bengali", "Manrope", sans-serif;
-            line-height: 1.72;
+          grid-template-columns: 1fr;
         }
 
         .stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .stat {
-            min-height: 112px;
-            padding: 18px;
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            background: var(--panel);
-            backdrop-filter: blur(18px);
-        }
-
-        .stat strong {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 2.35rem;
-            line-height: 1;
-        }
-
-        .stat span {
-            color: var(--muted);
-            font-size: .72rem;
-        }
-
-        .toolbar {
-            display: grid;
-            grid-template-columns: minmax(200px, 1fr) auto auto;
-            gap: 12px;
-            margin-bottom: 26px;
-        }
-
-        .subject-sort {
-            height: 48px;
-            padding: 0 38px 0 15px;
-            border: 1px solid var(--line);
-            border-radius: 15px;
-            color: var(--ink);
-            background: rgba(255, 255, 255, .055);
-            font: inherit;
-            font-size: .75rem;
-            cursor: pointer;
-        }
-
-        .subject-sort:focus {
-            border-color: rgba(101, 230, 189, .65);
-            outline: none;
-        }
-
-        .search-wrap {
-            position: relative;
-        }
-
-        .search-wrap::before {
-            content: "⌕";
-            position: absolute;
-            left: 17px;
-            top: 50%;
-            transform: translateY(-54%);
-            color: var(--muted);
-            font-size: 1.35rem;
-        }
-
-        .search {
-            width: 100%;
-            height: 48px;
-            padding: 0 18px 0 48px;
-            border: 1px solid var(--line);
-            border-radius: 15px;
-            outline: none;
-            color: var(--ink);
-            background: rgba(255, 255, 255, .055);
-            font: inherit;
-        }
-
-        .search:focus {
-            border-color: rgba(101, 230, 189, .65);
-            box-shadow: 0 0 0 4px rgba(101, 230, 189, .09);
-        }
-
-        .source {
-            display: inline-flex;
-            align-items: center;
-            height: 48px;
-            padding: 0 15px;
-            border: 1px solid var(--line);
-            border-radius: 15px;
-            color: var(--muted);
-            background: rgba(255, 255, 255, .035);
-            font-size: .72rem;
-        }
-
-        .direct-open-notice {
-            display: none;
-            margin: 0 0 18px;
-            padding: 15px 17px;
-            border: 1px solid rgba(255, 189, 128, .38);
-            border-radius: 16px;
-            color: #ffd7ad;
-            background: rgba(255, 189, 128, .09);
-            font-family: "Noto Sans Bengali", "Manrope", sans-serif;
-            line-height: 1.55;
-        }
-
-        .direct-open-notice a {
-            color: var(--mint);
-            font-weight: 800;
-        }
-
-        #libraries {
-            display: grid;
-            gap: 36px;
-        }
-
-        .section-heading {
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            margin-bottom: 13px;
-        }
-
-        .section-heading h2 {
-            margin: 0;
-            font-size: 1.12rem;
-            letter-spacing: -.02em;
-        }
-
-        .section-heading span {
-            color: var(--muted);
-            font-size: .72rem;
+          max-width: 330px;
         }
 
         .grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+      }
 
-        .bank-link {
-            position: relative;
-            display: grid;
-            grid-template-columns: 47px minmax(0, 1fr) 24px;
-            gap: 13px;
-            align-items: center;
-            min-height: 94px;
-            padding: 15px;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            color: var(--ink);
-            background: var(--panel);
-            text-decoration: none;
-            backdrop-filter: blur(16px);
-            transition: transform .2s ease, border-color .2s ease, background .2s ease;
-        }
-
-        .bank-link::before {
-            content: "";
-            position: absolute;
-            width: 110px;
-            height: 110px;
-            right: -70px;
-            bottom: -85px;
-            border-radius: 50%;
-            background: var(--card-glow, var(--mint));
-            filter: blur(38px);
-            opacity: 0;
-            transition: opacity .2s ease;
-        }
-
-        .bank-link:hover,
-        .bank-link:focus-visible {
-            transform: translateY(-4px);
-            border-color: rgba(130, 170, 255, .48);
-            background: var(--panel-strong);
-            outline: none;
-        }
-
-        .bank-link:hover::before {
-            opacity: .22;
-        }
-
-        .bank-icon {
-            display: grid;
-            width: 47px;
-            height: 47px;
-            place-items: center;
-            border: 1px solid rgba(255, 255, 255, .13);
-            border-radius: 15px;
-            color: #090d19;
-            background: linear-gradient(135deg, var(--card-color, var(--mint)), rgba(255, 255, 255, .82));
-            font-size: .77rem;
-            font-weight: 850;
-        }
-
-        .bank-name {
-            display: block;
-            overflow: hidden;
-            font-size: .92rem;
-            font-weight: 760;
-            line-height: 1.25;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .bank-path {
-            display: block;
-            margin-top: 6px;
-            overflow: hidden;
-            color: var(--muted);
-            font-size: .68rem;
-            font-weight: 500;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .bank-folder {
-            display: block;
-            margin-top: 5px;
-            overflow: hidden;
-            color: var(--mint);
-            font-size: .68rem;
-            font-weight: 800;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .bank-folder.exercise-folder {
-            width: fit-content;
-            max-width: 100%;
-            margin-top: 7px;
-            padding: 4px 8px;
-            border: 1px solid rgba(101, 230, 189, .28);
-            border-radius: 999px;
-            color: #08130f;
-            background: var(--mint);
-            font-family: "Noto Sans Bengali", "Manrope", sans-serif;
-            letter-spacing: .01em;
-        }
-
-        .bank-question-count {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            width: fit-content;
-            margin-top: 8px;
-            padding: 4px 8px;
-            border: 1px solid rgba(130, 170, 255, .28);
-            border-radius: 999px;
-            color: #dce8ff;
-            background: rgba(130, 170, 255, .12);
-            font-family: "Noto Sans Bengali", "Manrope", sans-serif;
-            font-size: .66rem;
-            font-weight: 800;
-            line-height: 1;
-        }
-
-        .arrow {
-            color: var(--muted);
-            font-size: 1.15rem;
-            transition: color .2s, transform .2s;
-        }
-
-        .bank-link:hover .arrow {
-            color: var(--mint);
-            transform: translate(2px, -2px);
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-
-        .empty {
-            padding: 38px;
-            border: 1px dashed var(--line);
-            border-radius: 20px;
-            color: var(--muted);
-            text-align: center;
-        }
-
-        @media (max-width: 900px) {
-            .hero {
-                grid-template-columns: 1fr;
-            }
-
-            .stats {
-                max-width: 330px;
-            }
-
-            .grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 580px) {
-            .shell {
-                width: min(100% - 24px, 1180px);
-                padding-top: 22px;
-            }
-
-            .topbar {
-                margin-bottom: 38px;
-            }
-
-            .live {
-                display: none;
-            }
-
-            h1 {
-                font-size: 3.35rem;
-            }
-
-            .hero {
-                gap: 28px;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .toolbar {
-                grid-template-columns: 1fr;
-            }
-
-            .source {
-                display: none;
-            }
-        }
-        /* Professional question-bank presentation */
-        body {
-            background: #07111f;
-            font-family: "Manrope", "Noto Sans Bengali", sans-serif;
-        }
-
-        body::before {
-            z-index: -2;
-            opacity: .38;
-            background-image:
-                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-            background-size: 54px 54px;
-            mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
-        }
-
-        .ambient-wallpaper,
-        .ambient-wallpaper span {
-            position: fixed;
-            pointer-events: none;
-        }
-
-        .ambient-wallpaper {
-            z-index: 0;
-            inset: 0;
-            overflow: hidden;
-        }
-
-        .ambient-wallpaper span {
-            width: 34rem;
-            height: 34rem;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: .18;
-            animation: floatWallpaper 18s ease-in-out infinite alternate;
-        }
-
-        .ambient-wallpaper span:nth-child(1) {
-            top: -12rem;
-            left: -10rem;
-            background: #36d399;
-        }
-
-        .ambient-wallpaper span:nth-child(2) {
-            top: 8%;
-            right: -14rem;
-            background: #4f83ff;
-            animation-delay: -6s;
-        }
-
-        .ambient-wallpaper span:nth-child(3) {
-            bottom: -18rem;
-            left: 38%;
-            background: #a855f7;
-            animation-delay: -11s;
-        }
-
-        @keyframes floatWallpaper {
-            from { transform: translate3d(-2%, -2%, 0) scale(.95); }
-            to { transform: translate3d(7%, 5%, 0) scale(1.12); }
-        }
-
+      @media (max-width: 580px) {
         .shell {
-            width: min(1180px, calc(100% - 48px));
-            padding-top: 26px;
-            z-index: 1;
+          width: min(100% - 24px, 1180px);
+          padding-top: 22px;
         }
 
         .topbar {
-            min-height: 58px;
-            margin-bottom: 46px;
-            padding: 10px 12px 10px 16px;
-            border: 1px solid rgba(255,255,255,.1);
-            border-radius: 18px;
-            background: rgba(8, 17, 31, .72);
-            backdrop-filter: blur(18px);
+          margin-bottom: 38px;
         }
 
-        .brand {
-            letter-spacing: .04em;
-            text-transform: none;
-        }
-
-        .brand-mark {
-            border-radius: 10px;
-        }
-
-        .topbar-actions {
-            gap: 9px;
-        }
-
-        .clear-storage {
-            height: 38px;
-            border-color: rgba(255,255,255,.14);
-            color: #dce8f8;
-            background: rgba(255,255,255,.06);
-        }
-
-        .hero {
-            grid-template-columns: minmax(0, 1fr) 300px;
-            margin-bottom: 34px;
-        }
-
-        .kicker {
-            display: inline-flex;
-            margin-bottom: 12px;
-            padding: 7px 11px;
-            border: 1px solid rgba(101,230,189,.24);
-            border-radius: 999px;
-            background: rgba(101,230,189,.08);
-            letter-spacing: .08em;
+        .live {
+          display: none;
         }
 
         h1 {
-            font-size: clamp(3.2rem, 7vw, 6.2rem);
-            line-height: .9;
+          font-size: 3.35rem;
         }
 
-        .intro {
-            max-width: 620px;
-            color: #afbdd1;
-            font-size: 1.02rem;
-        }
-
-        .stat {
-            border-color: rgba(255,255,255,.11);
-            background: rgba(20,31,52,.68);
-            box-shadow: 0 18px 50px rgba(0,0,0,.18);
-        }
-
-        .toolbar {
-            grid-template-columns: minmax(220px, 1fr) minmax(210px, 260px) auto;
-            align-items: center;
-            margin-bottom: 38px;
-            padding: 12px;
-            border: 1px solid rgba(255,255,255,.1);
-            border-radius: 20px;
-            background: rgba(12,22,38,.84);
-            box-shadow: 0 20px 60px rgba(0,0,0,.22);
-            backdrop-filter: blur(18px);
-        }
-
-        .subject-control {
-            display: grid;
-            gap: 5px;
-            color: #aebbd0;
-            font-size: .68rem;
-            font-weight: 800;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-        }
-
-        .subject-sort {
-            height: 48px;
-            min-width: 210px;
-            border: 2px solid #65e6bd;
-            border-radius: 13px;
-            color: #08130f;
-            background: #65e6bd;
-            font-size: .86rem;
-            font-weight: 800;
-            box-shadow: 0 8px 24px rgba(101,230,189,.18);
-        }
-
-        .subject-sort option {
-            color: #111827;
-            background: #fff;
-        }
-
-        .mobile-subjects {
-            display: none;
-        }
-
-        .search,
-        .subject-sort,
-        .source {
-            height: 50px;
-        }
-
-        .search {
-            border-radius: 13px;
-            background: rgba(255,255,255,.07);
-        }
-
-        .source {
-            max-width: 190px;
-            border-radius: 13px;
-        }
-
-        #libraries {
-            gap: 44px;
-        }
-
-        .section-heading {
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255,255,255,.09);
-        }
-
-        .section-heading h2 {
-            font-size: 1.28rem;
+        .hero {
+          gap: 28px;
         }
 
         .grid {
-            gap: 14px;
+          grid-template-columns: 1fr;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+
+        .source {
+          display: none;
+        }
+      }
+      /* Professional question-bank presentation */
+      body {
+        background: #07111f;
+        font-family: "Manrope", "Noto Sans Bengali", sans-serif;
+      }
+
+      body::before {
+        z-index: -2;
+        opacity: 0.38;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 54px 54px;
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+      }
+
+      .ambient-wallpaper,
+      .ambient-wallpaper span {
+        position: fixed;
+        pointer-events: none;
+      }
+
+      .ambient-wallpaper {
+        z-index: 0;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .ambient-wallpaper span {
+        width: 34rem;
+        height: 34rem;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.18;
+        animation: floatWallpaper 18s ease-in-out infinite alternate;
+      }
+
+      .ambient-wallpaper span:nth-child(1) {
+        top: -12rem;
+        left: -10rem;
+        background: #36d399;
+      }
+
+      .ambient-wallpaper span:nth-child(2) {
+        top: 8%;
+        right: -14rem;
+        background: #4f83ff;
+        animation-delay: -6s;
+      }
+
+      .ambient-wallpaper span:nth-child(3) {
+        bottom: -18rem;
+        left: 38%;
+        background: #a855f7;
+        animation-delay: -11s;
+      }
+
+      @keyframes floatWallpaper {
+        from {
+          transform: translate3d(-2%, -2%, 0) scale(0.95);
+        }
+        to {
+          transform: translate3d(7%, 5%, 0) scale(1.12);
+        }
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 48px));
+        padding-top: 26px;
+        z-index: 1;
+      }
+
+      .topbar {
+        min-height: 58px;
+        margin-bottom: 46px;
+        padding: 10px 12px 10px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        background: rgba(8, 17, 31, 0.72);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        letter-spacing: 0.04em;
+        text-transform: none;
+      }
+
+      .brand-mark {
+        border-radius: 10px;
+      }
+
+      .topbar-actions {
+        gap: 9px;
+      }
+
+      .clear-storage {
+        height: 38px;
+        border-color: rgba(255, 255, 255, 0.14);
+        color: #dce8f8;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        margin-bottom: 34px;
+      }
+
+      .kicker {
+        display: inline-flex;
+        margin-bottom: 12px;
+        padding: 7px 11px;
+        border: 1px solid rgba(101, 230, 189, 0.24);
+        border-radius: 999px;
+        background: rgba(101, 230, 189, 0.08);
+        letter-spacing: 0.08em;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 7vw, 6.2rem);
+        line-height: 0.9;
+      }
+
+      .intro {
+        max-width: 620px;
+        color: #afbdd1;
+        font-size: 1.02rem;
+      }
+
+      .stat {
+        border-color: rgba(255, 255, 255, 0.11);
+        background: rgba(20, 31, 52, 0.68);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+      }
+
+      .toolbar {
+        grid-template-columns: minmax(220px, 1fr) minmax(210px, 260px) auto;
+        align-items: center;
+        margin-bottom: 38px;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        background: rgba(12, 22, 38, 0.84);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(18px);
+      }
+
+      .subject-control {
+        display: grid;
+        gap: 5px;
+        color: #aebbd0;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .subject-sort {
+        height: 48px;
+        min-width: 210px;
+        border: 2px solid #65e6bd;
+        border-radius: 13px;
+        color: #08130f;
+        background: #65e6bd;
+        font-size: 0.86rem;
+        font-weight: 800;
+        box-shadow: 0 8px 24px rgba(101, 230, 189, 0.18);
+      }
+
+      .subject-sort option {
+        color: #111827;
+        background: #fff;
+      }
+
+      .mobile-subjects {
+        display: none;
+      }
+
+      .search,
+      .subject-sort,
+      .source {
+        height: 50px;
+      }
+
+      .search {
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .source {
+        max-width: 190px;
+        border-radius: 13px;
+      }
+
+      #libraries {
+        gap: 44px;
+      }
+
+      .section-heading {
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      .section-heading h2 {
+        font-size: 1.28rem;
+      }
+
+      .grid {
+        gap: 14px;
+      }
+
+      .bank-link {
+        min-height: 112px;
+        border-color: rgba(255, 255, 255, 0.1);
+        background: rgba(20, 29, 48, 0.78);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+      }
+
+      .bank-link:hover,
+      .bank-link:focus-visible {
+        border-color: rgba(101, 230, 189, 0.55);
+        background: rgba(25, 38, 62, 0.96);
+      }
+
+      .bank-name {
+        font-size: 1rem;
+      }
+
+      .bank-folder.exercise-folder {
+        background: #65e6bd;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ambient-wallpaper span {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .toolbar {
+          grid-template-columns: 1fr 230px;
+        }
+
+        .source {
+          display: none;
+        }
+      }
+
+      @media (max-width: 580px) {
+        .shell {
+          width: min(100% - 20px, 1180px);
+          padding-top: 10px;
+        }
+
+        .topbar {
+          margin-bottom: 30px;
+        }
+
+        .brand {
+          font-size: 0.78rem;
+        }
+
+        .live {
+          display: none;
+        }
+
+        .clear-storage {
+          height: 36px;
+          max-width: 96px;
+          font-size: 0.66rem;
+        }
+
+        h1 {
+          font-size: 3.15rem;
+        }
+
+        .hero {
+          gap: 24px;
+        }
+
+        .stats {
+          max-width: none;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .subject-control,
+        .subject-sort {
+          width: 100%;
+        }
+
+        .subject-sort {
+          min-width: 0;
+        }
+      }
+
+      @media (max-width: 580px) {
+        body {
+          font-size: 15px;
+          font-family:
+            "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope",
+            sans-serif;
+          overflow-x: hidden;
+        }
+
+        .shell {
+          width: calc(100% - 24px);
+          max-width: 100%;
+          padding: 12px 0 48px;
+          overflow-x: hidden;
+        }
+
+        .topbar {
+          align-items: center;
+          gap: 8px;
+          min-height: 54px;
+          margin-bottom: 28px;
+          padding: 8px;
+        }
+
+        .brand {
+          min-width: 0;
+          gap: 8px;
+          font-size: 0.69rem;
+          line-height: 1.15;
+          white-space: nowrap;
+        }
+
+        .brand {
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .brand-mark {
+          flex: 0 0 34px;
+          width: 34px;
+          height: 34px;
+        }
+
+        .topbar-actions {
+          flex: 0 0 auto;
+        }
+
+        .clear-storage {
+          width: 76px;
+          height: 34px;
+          padding: 0 7px;
+          line-height: 1.05;
+          white-space: normal;
+        }
+
+        .hero {
+          gap: 22px;
+          margin-bottom: 26px;
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+
+        .hero > div {
+          width: 100%;
+          min-width: 0;
+        }
+
+        .kicker {
+          display: block;
+          width: 100%;
+          margin-bottom: 10px;
+          overflow: hidden;
+          font-size: 0.58rem;
+          line-height: 1.2;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+
+        h1 {
+          max-width: 100%;
+          font-family:
+            "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope",
+            sans-serif;
+          font-size: clamp(1.02rem, 5.2vw, 1.35rem);
+          line-height: 1.3;
+          letter-spacing: -0.035em;
+          overflow-wrap: normal;
+          word-break: normal;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        h1 span {
+          color: #82aaff;
+          background: none;
+          -webkit-text-fill-color: #82aaff;
+        }
+
+        .intro {
+          display: none;
+        }
+
+        .stats {
+          width: 100%;
+          max-width: 100% !important;
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .stat {
+          min-width: 0;
+          min-height: 82px;
+          padding: 14px 16px;
+          overflow: visible;
+        }
+
+        .stat strong {
+          display: block;
+          margin-bottom: 5px;
+          font-size: 2rem;
+        }
+
+        .stat span {
+          display: block;
+          width: 100%;
+          overflow: visible;
+          white-space: nowrap;
+          word-break: normal;
+          overflow-wrap: normal;
+          text-align: left;
+          text-overflow: clip;
+        }
+
+        .toolbar {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 10px;
+          margin-bottom: 24px;
+          padding: 10px;
+          min-width: 0;
+          width: 100%;
+          overflow: visible;
+        }
+
+        .subject-control {
+          min-width: 0;
+          display: none;
+        }
+
+        .subject-sort,
+        .search,
+        .subject-control {
+          width: 100%;
+        }
+
+        .subject-sort,
+        .search {
+          font-family:
+            "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope",
+            sans-serif;
+          font-size: 16px;
+          line-height: 1.35;
+        }
+
+        .subject-control,
+        .stat span,
+        .section-heading span,
+        .bank-name,
+        .bank-path,
+        .bank-folder {
+          font-family:
+            "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope",
+            sans-serif;
+        }
+
+        .subject-control {
+          line-height: 1.5;
+        }
+
+        .source {
+          display: none;
+        }
+
+        .mobile-subjects {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: nowrap;
+          width: 100%;
+          max-width: 100%;
+          gap: 8px;
+          min-width: 0;
+          overflow-x: auto;
+          overflow-y: hidden;
+          padding: 2px 1px 10px;
+          scroll-snap-type: x proximity;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: thin;
+        }
+
+        .mobile-subjects::-webkit-scrollbar {
+          height: 6px;
+        }
+
+        .mobile-subjects::-webkit-scrollbar-track {
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-subjects::-webkit-scrollbar-thumb {
+          border-radius: 999px;
+          background: rgba(101, 230, 189, 0.78);
+        }
+
+        .mobile-subject-chip {
+          flex: 0 0 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: auto;
+          min-width: max-content;
+          height: 38px;
+          padding: 0 13px;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 999px;
+          color: #dce8f8;
+          background: rgba(255, 255, 255, 0.07);
+          font: inherit;
+          font-size: 0.78rem;
+          font-weight: 800;
+          line-height: 38px;
+          white-space: nowrap;
+          overflow: visible;
+          scroll-snap-align: start;
+        }
+
+        .mobile-subject-chip.active {
+          border-color: #65e6bd;
+          color: #08130f;
+          background: #65e6bd;
+        }
+
+        #libraries {
+          gap: 34px;
+        }
+
+        .section-heading {
+          align-items: center;
+          gap: 12px;
+        }
+
+        .section-heading h2 {
+          min-width: 0;
+          overflow-wrap: anywhere;
+          font-size: 1.12rem;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
         }
 
         .bank-link {
-            min-height: 112px;
-            border-color: rgba(255,255,255,.1);
-            background: rgba(20,29,48,.78);
-            box-shadow: 0 12px 35px rgba(0,0,0,.14);
+          grid-template-columns: 44px minmax(0, 1fr) 20px;
+          gap: 11px;
+          min-height: 104px;
+          padding: 13px;
         }
 
-        .bank-link:hover,
-        .bank-link:focus-visible {
-            border-color: rgba(101,230,189,.55);
-            background: rgba(25,38,62,.96);
+        .bank-icon {
+          width: 44px;
+          height: 44px;
+        }
+
+        .bank-name,
+        .bank-path,
+        .bank-folder {
+          white-space: normal;
+          overflow-wrap: normal;
+          word-break: keep-all;
         }
 
         .bank-name {
-            font-size: 1rem;
+          line-height: 1.45;
+        }
+
+        .bank-path,
+        .bank-folder {
+          line-height: 1.4;
+        }
+
+        .bank-name {
+          text-overflow: clip;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .bank-folder.exercise-folder {
-            background: #65e6bd;
+          max-width: 100%;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .ambient-wallpaper span { animation: none; }
+        .direct-open-notice {
+          font-size: 0.86rem;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .shell {
+          width: calc(100% - 16px);
         }
 
-        @media (max-width: 900px) {
-            .toolbar {
-                grid-template-columns: 1fr 230px;
-            }
-
-            .source {
-                display: none;
-            }
+        .topbar {
+          border-radius: 14px;
         }
 
-        @media (max-width: 580px) {
-            .shell {
-                width: min(100% - 20px, 1180px);
-                padding-top: 10px;
-            }
-
-            .topbar {
-                margin-bottom: 30px;
-            }
-
-            .brand {
-                font-size: .78rem;
-            }
-
-            .live {
-                display: none;
-            }
-
-            .clear-storage {
-                height: 36px;
-                max-width: 96px;
-                font-size: .66rem;
-            }
-
-            h1 {
-                font-size: 3.15rem;
-            }
-
-            .hero {
-                gap: 24px;
-            }
-
-            .stats {
-                max-width: none;
-            }
-
-            .toolbar {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .subject-control,
-            .subject-sort {
-                width: 100%;
-            }
-
-            .subject-sort {
-                min-width: 0;
-            }
+        .brand {
+          max-width: 190px;
+          font-size: 0.64rem;
         }
 
-        @media (max-width: 580px) {
-            body {
-                font-size: 15px;
-                font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope", sans-serif;
-                overflow-x: hidden;
-            }
-
-            .shell {
-                width: calc(100% - 24px);
-                max-width: 100%;
-                padding: 12px 0 48px;
-                overflow-x: hidden;
-            }
-
-            .topbar {
-                align-items: center;
-                gap: 8px;
-                min-height: 54px;
-                margin-bottom: 28px;
-                padding: 8px;
-            }
-
-            .brand {
-                min-width: 0;
-                gap: 8px;
-                font-size: .69rem;
-                line-height: 1.15;
-                white-space: nowrap;
-            }
-
-            .brand {
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            .brand-mark {
-                flex: 0 0 34px;
-                width: 34px;
-                height: 34px;
-            }
-
-            .topbar-actions {
-                flex: 0 0 auto;
-            }
-
-            .clear-storage {
-                width: 76px;
-                height: 34px;
-                padding: 0 7px;
-                line-height: 1.05;
-                white-space: normal;
-            }
-
-            .hero {
-                gap: 22px;
-                margin-bottom: 26px;
-                grid-template-columns: minmax(0, 1fr) !important;
-            }
-
-            .hero > div {
-                width: 100%;
-                min-width: 0;
-            }
-
-            .kicker {
-                display: block;
-                width: 100%;
-                margin-bottom: 10px;
-                overflow: hidden;
-                font-size: .58rem;
-                line-height: 1.2;
-                white-space: nowrap;
-                text-overflow: ellipsis;
-            }
-
-            h1 {
-                max-width: 100%;
-                font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope", sans-serif;
-                font-size: clamp(1.02rem, 5.2vw, 1.35rem);
-                line-height: 1.3;
-                letter-spacing: -.035em;
-                overflow-wrap: normal;
-                word-break: normal;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            h1 span {
-                color: #82aaff;
-                background: none;
-                -webkit-text-fill-color: #82aaff;
-            }
-
-            .intro {
-                display: none;
-            }
-
-            .stats {
-                width: 100%;
-                max-width: 100% !important;
-                grid-template-columns: 1fr;
-                gap: 8px;
-            }
-
-            .stat {
-                min-width: 0;
-                min-height: 82px;
-                padding: 14px 16px;
-                overflow: visible;
-            }
-
-            .stat strong {
-                display: block;
-                margin-bottom: 5px;
-                font-size: 2rem;
-            }
-
-            .stat span {
-                display: block;
-                width: 100%;
-                overflow: visible;
-                white-space: nowrap;
-                word-break: normal;
-                overflow-wrap: normal;
-                text-align: left;
-                text-overflow: clip;
-            }
-
-            .toolbar {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 10px;
-                margin-bottom: 24px;
-                padding: 10px;
-                min-width: 0;
-                width: 100%;
-                overflow: visible;
-            }
-
-            .subject-control {
-                min-width: 0;
-                display: none;
-            }
-
-            .subject-sort,
-            .search,
-            .subject-control {
-                width: 100%;
-            }
-
-            .subject-sort,
-            .search {
-                font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope", sans-serif;
-                font-size: 16px;
-                line-height: 1.35;
-            }
-
-            .subject-control,
-            .stat span,
-            .section-heading span,
-            .bank-name,
-            .bank-path,
-            .bank-folder {
-                font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "Kalpurush", "Manrope", sans-serif;
-            }
-
-            .subject-control {
-                line-height: 1.5;
-            }
-
-            .source {
-                display: none;
-            }
-
-            .mobile-subjects {
-                display: flex;
-                flex-direction: row;
-                flex-wrap: nowrap;
-                width: 100%;
-                max-width: 100%;
-                gap: 8px;
-                min-width: 0;
-                overflow-x: auto;
-                overflow-y: hidden;
-                padding: 2px 1px 10px;
-                scroll-snap-type: x proximity;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: thin;
-            }
-
-            .mobile-subjects::-webkit-scrollbar {
-                height: 6px;
-            }
-
-            .mobile-subjects::-webkit-scrollbar-track {
-                border-radius: 999px;
-                background: rgba(255,255,255,.08);
-            }
-
-            .mobile-subjects::-webkit-scrollbar-thumb {
-                border-radius: 999px;
-                background: rgba(101,230,189,.78);
-            }
-
-            .mobile-subject-chip {
-                flex: 0 0 auto;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: auto;
-                min-width: max-content;
-                height: 38px;
-                padding: 0 13px;
-                border: 1px solid rgba(255,255,255,.14);
-                border-radius: 999px;
-                color: #dce8f8;
-                background: rgba(255,255,255,.07);
-                font: inherit;
-                font-size: .78rem;
-                font-weight: 800;
-                line-height: 38px;
-                white-space: nowrap;
-                overflow: visible;
-                scroll-snap-align: start;
-            }
-
-            .mobile-subject-chip.active {
-                border-color: #65e6bd;
-                color: #08130f;
-                background: #65e6bd;
-            }
-
-            #libraries {
-                gap: 34px;
-            }
-
-            .section-heading {
-                align-items: center;
-                gap: 12px;
-            }
-
-            .section-heading h2 {
-                min-width: 0;
-                overflow-wrap: anywhere;
-                font-size: 1.12rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .bank-link {
-                grid-template-columns: 44px minmax(0, 1fr) 20px;
-                gap: 11px;
-                min-height: 104px;
-                padding: 13px;
-            }
-
-            .bank-icon {
-                width: 44px;
-                height: 44px;
-            }
-
-            .bank-name,
-            .bank-path,
-            .bank-folder {
-                white-space: normal;
-                overflow-wrap: normal;
-                word-break: keep-all;
-            }
-
-            .bank-name {
-                line-height: 1.45;
-            }
-
-            .bank-path,
-            .bank-folder {
-                line-height: 1.4;
-            }
-
-            .bank-name {
-                text-overflow: clip;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            .bank-folder.exercise-folder {
-                max-width: 100%;
-            }
-
-            .direct-open-notice {
-                font-size: .86rem;
-            }
+        .clear-storage {
+          width: 68px;
+          font-size: 0.58rem;
         }
 
-        @media (max-width: 380px) {
-            .shell {
-                width: calc(100% - 16px);
-            }
-
-            .topbar {
-                border-radius: 14px;
-            }
-
-            .brand {
-                max-width: 190px;
-                font-size: .64rem;
-            }
-
-            .clear-storage {
-                width: 68px;
-                font-size: .58rem;
-            }
-
-            h1 {
-                font-size: clamp(.98rem, 5.2vw, 1.28rem);
-                line-height: 1.3;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            .stat {
-                padding: 12px 14px;
-            }
-
-            .stat span {
-                font-size: .72rem;
-                letter-spacing: -.01em;
-                white-space: nowrap;
-            }
+        h1 {
+          font-size: clamp(0.98rem, 5.2vw, 1.28rem);
+          line-height: 1.3;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
+
+        .stat {
+          padding: 12px 14px;
+        }
+
+        .stat span {
+          font-size: 0.72rem;
+          letter-spacing: -0.01em;
+          white-space: nowrap;
+        }
+      }
     </style>
     <script src="jsonbin-sync.js"></script>
-</head>
+  </head>
 
-<body>
-    <div class="ambient-wallpaper" aria-hidden="true"><span></span><span></span><span></span></div>
+  <body>
+    <div class="ambient-wallpaper" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
     <main class="shell">
-        <nav class="topbar" aria-label="Site navigation">
-            <a class="brand" href="#"><span class="brand-mark">Q</span> Exam Question Bank</a>
-            <div class="topbar-actions">
-                <span class="live" id="liveStatus">Library ready</span>
-                <button class="clear-storage" id="clearStorageButton" type="button">Saved data clear</button>
-            </div>
-        </nav>
-
-        <section class="hero">
-            <div>
-                <p class="kicker">Your preparation companion</p>
-                <h1>প্রস্তুতির <span>প্রশ্ন ব্যাংক</span></h1>
-                <p class="intro">বিষয় ও অধ্যায় অনুযায়ী সাজানো প্রশ্নগুলো থেকে সহজে পড়াশোনা ও অনুশীলন করুন।</p>
-            </div>
-            <div class="stats">
-                <div class="stat"><strong id="bankCount">0</strong><span>মোট প্রশ্ন সেট</span></div>
-                <div class="stat"><strong id="categoryCount">0</strong><span>বিষয় বিভাগ</span></div>
-            </div>
-        </section>
-
-        <div class="toolbar">
-            <div class="search-wrap">
-                <input id="search" class="search" type="search" placeholder="বিষয়, অধ্যায় বা প্রশ্ন সেট খুঁজুন…"
-                    aria-label="প্রশ্ন ব্যাংক খুঁজুন">
-            </div>
-            <label class="subject-control" for="subjectSort">
-                বিষয় নির্বাচন
-                <select id="subjectSort" class="subject-sort" aria-label="বিষয় দিয়ে সাজান">
-                    <option value="">সব বিষয়</option>
-                    <option value="Zoology">Zoology</option>
-                    <option value="Botany">Botany</option>
-                    <option value="Physics 1st">Physics 1st</option>
-                    <option value="Physics 2nd">Physics 2nd</option>
-                    <option value="Chemistry 1st">Chemistry 1st</option>
-                    <option value="Chemistry 2nd">Chemistry 2nd</option>
-                </select>
-            </label>
-            <div class="mobile-subjects" aria-label="বিষয় নির্বাচন">
-                <button class="mobile-subject-chip active" type="button" data-subject="">সব বিষয়</button>
-                <button class="mobile-subject-chip" type="button" data-subject="Zoology">Zoology</button>
-                <button class="mobile-subject-chip" type="button" data-subject="Botany">Botany</button>
-                <button class="mobile-subject-chip" type="button" data-subject="Physics 1st">Physics 1st</button>
-                <button class="mobile-subject-chip" type="button" data-subject="Physics 2nd">Physics 2nd</button>
-                <button class="mobile-subject-chip" type="button" data-subject="Chemistry 1st">Chemistry 1st</button>
-                <button class="mobile-subject-chip" type="button" data-subject="Chemistry 2nd">Chemistry 2nd</button>
-            </div>
-            <span class="source" id="sourceLabel">Library scanning…</span>
+      <nav class="topbar" aria-label="Site navigation">
+        <a class="brand" href="#"
+          ><span class="brand-mark">Q</span> Exam Question Bank</a
+        >
+        <div class="topbar-actions">
+          <span class="live" id="liveStatus">Library ready</span>
+          <button class="clear-storage" id="clearStorageButton" type="button">
+            Saved data clear
+          </button>
         </div>
+      </nav>
 
-        <p class="direct-open-notice" id="directOpenNotice">
-            আপনি index.html সরাসরি খুলেছেন। browser security-এর কারণে এই অবস্থায় local folder scan সম্ভব নয়।
-            <a href="http://127.0.0.1:8000">Local server URL-এ খুলুন</a> অথবা terminal-এ <strong>node serve.js</strong>
-            চালান।
-        </p>
+      <section class="hero">
+        <div>
+          <p class="kicker">Your preparation companion</p>
+          <h1>প্রস্তুতির <span>প্রশ্ন ব্যাংক</span></h1>
+          <p class="intro">
+            বিষয় ও অধ্যায় অনুযায়ী সাজানো প্রশ্নগুলো থেকে সহজে পড়াশোনা ও অনুশীলন করুন।
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong id="bankCount">0</strong><span>মোট প্রশ্ন সেট</span>
+          </div>
+          <div class="stat">
+            <strong id="categoryCount">0</strong><span>বিষয় বিভাগ</span>
+          </div>
+        </div>
+      </section>
 
-        <div id="libraries"></div>
-        <p id="empty" class="empty" hidden>কোনো question bank পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজুন।</p>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="বিষয়, অধ্যায় বা প্রশ্ন সেট খুঁজুন…"
+            aria-label="প্রশ্ন ব্যাংক খুঁজুন"
+          />
+        </div>
+        <label class="subject-control" for="subjectSort">
+          বিষয় নির্বাচন
+          <select
+            id="subjectSort"
+            class="subject-sort"
+            aria-label="বিষয় দিয়ে সাজান"
+          >
+            <option value="">সব বিষয়</option>
+            <option value="Zoology">Zoology</option>
+            <option value="Botany">Botany</option>
+            <option value="Physics 1st">Physics 1st</option>
+            <option value="Physics 2nd">Physics 2nd</option>
+            <option value="Chemistry 1st">Chemistry 1st</option>
+            <option value="Chemistry 2nd">Chemistry 2nd</option>
+          </select>
+        </label>
+        <div class="mobile-subjects" aria-label="বিষয় নির্বাচন">
+          <button
+            class="mobile-subject-chip active"
+            type="button"
+            data-subject=""
+          >
+            সব বিষয়
+          </button>
+          <button
+            class="mobile-subject-chip"
+            type="button"
+            data-subject="Zoology"
+          >
+            Zoology
+          </button>
+          <button
+            class="mobile-subject-chip"
+            type="button"
+            data-subject="Botany"
+          >
+            Botany
+          </button>
+          <button
+            class="mobile-subject-chip"
+            type="button"
+            data-subject="Physics 1st"
+          >
+            Physics 1st
+          </button>
+          <button
+            class="mobile-subject-chip"
+            type="button"
+            data-subject="Physics 2nd"
+          >
+            Physics 2nd
+          </button>
+          <button
+            class="mobile-subject-chip"
+            type="button"
+            data-subject="Chemistry 1st"
+          >
+            Chemistry 1st
+          </button>
+          <button
+            class="mobile-subject-chip"
+            type="button"
+            data-subject="Chemistry 2nd"
+          >
+            Chemistry 2nd
+          </button>
+        </div>
+        <span class="source" id="sourceLabel">Library scanning…</span>
+      </div>
+
+      <p class="direct-open-notice" id="directOpenNotice">
+        আপনি index.html সরাসরি খুলেছেন। browser security-এর কারণে এই অবস্থায় local
+        folder scan সম্ভব নয়।
+        <a href="http://127.0.0.1:8000">Local server URL-এ খুলুন</a> অথবা
+        terminal-এ <strong>node serve.js</strong>
+        চালান।
+      </p>
+
+      <div id="libraries"></div>
+      <p id="empty" class="empty" hidden>
+        কোনো question bank পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজুন।
+      </p>
     </main>
 
     <script>
-        const FALLBACK = [
-            ["onushiloni / physics_first", "onushiloni/physics_first/p101.html"],
-            ["onushiloni / physics_first", "onushiloni/physics_first/p102.html"],
-            ["onushiloni / physics_second", "onushiloni/physics_second/p201.html"],
-            ["question_bank / engineering", "question_bank/engineering/buet/mcq.html"],
-            ["question_bank / gst", "question_bank/gst/a_unit.html"],
-            ["question_bank / medical", "question_bank/medical/afmc.html"]
-        ].map(([category, path]) => ({ category, path }));
+      const FALLBACK = [
+        ["onushiloni / physics_first", "onushiloni/physics_first/p101.html"],
+        ["onushiloni / physics_first", "onushiloni/physics_first/p102.html"],
+        ["onushiloni / physics_second", "onushiloni/physics_second/p201.html"],
+        [
+          "question_bank / engineering",
+          "question_bank/engineering/buet/mcq.html",
+        ],
+        ["question_bank / gst", "question_bank/gst/a_unit.html"],
+        ["question_bank / medical", "question_bank/medical/afmc.html"],
+      ].map(([category, path]) => ({ category, path }));
 
-        const nameOverrides = {
-            p101: "p101", p102: "p102", p103: "p103", p104: "p104", p105: "p105", p106: "p106",
-            p107: "p107", p108: "p108", p109: "p109", p110: "p110", p201: "p201", p202: "p202",
-            p203: "p203", p204: "p204", p205: "p205", p206: "p206", p207: "p207",
-            mcq: "BUET MCQ", written: "BUET Written", a_unit: "GST A Unit", b_unit: "GST B Unit",
-            cou_a_unit: "COU A Unit", afmc: "AFMC", dental: "Dental"
-        };
+      const nameOverrides = {
+        p101: "p101",
+        p102: "p102",
+        p103: "p103",
+        p104: "p104",
+        p105: "p105",
+        p106: "p106",
+        p107: "p107",
+        p108: "p108",
+        p109: "p109",
+        p110: "p110",
+        p201: "p201",
+        p202: "p202",
+        p203: "p203",
+        p204: "p204",
+        p205: "p205",
+        p206: "p206",
+        p207: "p207",
+        mcq: "BUET MCQ",
+        written: "BUET Written",
+        a_unit: "GST A Unit",
+        b_unit: "GST B Unit",
+        cou_a_unit: "COU A Unit",
+        afmc: "AFMC",
+        dental: "Dental",
+      };
 
-        function humanName(path) {
-            const file = path.split("/").pop().replace(/\.html$/i, "");
-            const subject = subjectForPath(path);
-            const chapter = chapterForPath(path);
-            if (path.split("/")[0].toLowerCase() === "onushiloni" && subject && chapter) {
-                return `${subject} Chapter ${chapter}`;
-            }
-            if (nameOverrides[file]) return nameOverrides[file];
-            return file.split(/[-_]+/).filter(Boolean).map(word => word.length < 4
-                ? word.toUpperCase()
-                : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(" ");
+      function humanName(path) {
+        const file = path
+          .split("/")
+          .pop()
+          .replace(/\.html$/i, "");
+        const subject = subjectForPath(path);
+        const chapter = chapterForPath(path);
+        if (
+          ["onushiloni", "question_bank"].includes(
+            path.split("/")[0].toLowerCase(),
+          ) &&
+          subject &&
+          chapter
+        ) {
+          if (subject === "Math Extra") return `Math Extra Chapter ${chapter}`;
+          if (subject === "Higher Math 1st" || subject === "Higher Math 2nd") {
+            return `${subject} Chapter ${chapter}`;
+          }
+          return `${subject} Chapter ${chapter}`;
+        }
+        if (
+          path.split("/")[0].toLowerCase() === "question_bank" &&
+          path.split("/")[1]?.toLowerCase() === "varsity"
+        ) {
+          const topic = file
+            .replace(/_/g, " ")
+            .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+          if (topic) return `${topic} Question Bank`;
+        }
+        if (nameOverrides[file]) return nameOverrides[file];
+        return file
+          .split(/[-_]+/)
+          .filter(Boolean)
+          .map((word) =>
+            word.length < 4
+              ? word.toUpperCase()
+              : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
+          )
+          .join(" ");
+      }
+
+      function subjectForPath(path) {
+        const parts = path.split("/");
+        const file = parts[parts.length - 1]
+          .replace(/\.html$/i, "")
+          .toLowerCase();
+        if (
+          parts[0].toLowerCase() === "question_bank" &&
+          ["med", "varsity"].includes(parts[1]?.toLowerCase())
+        ) {
+          if (/^p1\d{2}$/.test(file)) return "Physics 1st";
+          if (/^p2\d{2}$/.test(file)) return "Physics 2nd";
+          if (/^c1\d{2}$/.test(file)) return "Chemistry 1st";
+          if (/^c2\d{2}$/.test(file)) return "Chemistry 2nd";
+          if (/^b\d{2}$/.test(file)) return "Botany";
+          if (/^z\d{2}$/.test(file)) return "Zoology";
+          if (/^h1\d{2}$/.test(file)) return "Higher Math 1st";
+          if (/^h2\d{2}$/.test(file)) return "Higher Math 2nd";
+          if (/^ex\d{2}$/.test(file)) return "Math Extra";
+        }
+        if (
+          parts[0].toLowerCase() === "question_bank" &&
+          parts[1]?.toLowerCase() === "varsity"
+        ) {
+          if (/^mental ability\b/i.test(parts[parts.length - 1])) return "IQ";
+          if (/^p1\d{2}$/.test(file)) return "Physics 1st";
+          if (/^p2\d{2}$/.test(file)) return "Physics 2nd";
+          if (/^c1\d{2}$/.test(file)) return "Chemistry 1st";
+          if (/^c2\d{2}$/.test(file)) return "Chemistry 2nd";
+          if (/^b\d{2}$/.test(file)) return "Botany";
+          if (/^z\d{2}$/.test(file)) return "Zoology";
+          if (/^h1\d{2}$/.test(file)) return "Higher Math 1st";
+          if (/^h2\d{2}$/.test(file)) return "Higher Math 2nd";
+          if (/^ex\d{2}$/.test(file)) return "Math Extra";
+          if (/^[_a-z]/.test(file)) return "English";
+        }
+        if (parts[0].toLowerCase() !== "onushiloni") return categoryFor(path);
+        if (/^z\d{2}$/.test(file)) return "Zoology";
+        if (/^b\d{2}$/.test(file)) return "Botany";
+        if (/^p1\d{2}$/.test(file)) return "Physics 1st";
+        if (/^p2\d{2}$/.test(file)) return "Physics 2nd";
+        if (/^c1\d{2}$/.test(file)) return "Chemistry 1st";
+        if (/^c2\d{2}$/.test(file)) return "Chemistry 2nd";
+        return categoryFor(path);
+      }
+
+      function chapterForPath(path) {
+        const parts = path.split("/");
+        if (!["onushiloni", "question_bank"].includes(parts[0].toLowerCase()))
+          return "";
+        const file = parts[parts.length - 1]
+          .replace(/\.html$/i, "")
+          .toLowerCase();
+        const match = file.match(
+          /^(?:z|b)(\d{2})$|^(?:p1|p2|c1|c2|h1|h2)(\d{2})$|^ex(\d{2})$/,
+        );
+        if (!match) return "";
+        return (match[1] || match[2] || match[3]).replace(/^0/, "");
+      }
+
+      function folderForPath(path) {
+        const parts = path.split("/");
+        parts.pop();
+        return parts.length ? parts.join(" / ") : "(root)";
+      }
+
+      function sourceLabelForPath(path) {
+        const parts = path.split("/");
+        if (parts[0].toLowerCase() === "onushiloni") {
+          return "অনুশীলনীর প্রশ্ন";
+        }
+        const folder = parts.length > 1 ? parts[parts.length - 2] : "(root)";
+        return folder;
+      }
+
+      function categoryFor(path) {
+        const parts = path.split("/");
+        if (parts.length > 2) return parts.slice(0, -1).join(" / ");
+        if (parts.length === 2) return parts[0];
+        return "Question Banks";
+      }
+
+      function normalize(items) {
+        return items
+          .map((item) =>
+            typeof item === "string"
+              ? { path: item, category: categoryFor(item) }
+              : item,
+          )
+          .filter(
+            (item) =>
+              item.path &&
+              item.path !== "index.html" &&
+              /\.html$/i.test(item.path),
+          )
+          .map((item) => ({
+            path: item.path.replace(/^\/+/, ""),
+            category: item.category || categoryFor(item.path),
+            questionCount:
+              item.questionCount !== null &&
+              item.questionCount !== undefined &&
+              Number.isFinite(Number(item.questionCount))
+                ? Number(item.questionCount)
+                : null,
+            topicCount:
+              item.topicCount !== null &&
+              item.topicCount !== undefined &&
+              Number.isFinite(Number(item.topicCount))
+                ? Number(item.topicCount)
+                : null,
+          }))
+          .filter(
+            (item, index, all) =>
+              all.findIndex((other) => other.path === item.path) === index,
+          )
+          .sort((a, b) =>
+            a.path.localeCompare(b.path, undefined, { numeric: true }),
+          );
+      }
+
+      async function fromLocalApi() {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 2500);
+        let response;
+        try {
+          response = await fetch(`/api/question-banks?ts=${Date.now()}`, {
+            cache: "no-store",
+            signal: controller.signal,
+          });
+        } finally {
+          window.clearTimeout(timeout);
+        }
+        if (!response.ok) throw new Error("Local API unavailable");
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Invalid local API response");
+        return normalize(data);
+      }
+
+      async function fromInventoryFile() {
+        const response = await fetch(`./inventory.json?ts=${Date.now()}`, {
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Inventory file unavailable");
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Invalid inventory file");
+        return normalize(data);
+      }
+
+      function githubRepository() {
+        const fallback = { owner: "Rahul-Acharya-Rajon", repo: "Questions" };
+        const hostname = window.location.hostname.toLowerCase();
+        const pathParts = window.location.pathname.split("/").filter(Boolean);
+
+        if (hostname.endsWith(".github.io")) {
+          const owner = hostname.slice(0, -".github.io".length);
+          if (!owner) return fallback;
+          if (pathParts.length && pathParts[0].toLowerCase() !== "index.html") {
+            return { owner, repo: pathParts[0] };
+          }
+          return {
+            owner,
+            repo:
+              owner === fallback.owner.toLowerCase()
+                ? fallback.repo
+                : `${owner}.github.io`,
+          };
         }
 
-        function subjectForPath(path) {
-            const parts = path.split("/");
-            if (parts[0].toLowerCase() !== "onushiloni") return categoryFor(path);
+        return fallback;
+      }
 
-            const file = parts[parts.length - 1].replace(/\.html$/i, "").toLowerCase();
-            if (/^z\d{2}$/.test(file)) return "Zoology";
-            if (/^b\d{2}$/.test(file)) return "Botany";
-            if (/^p1\d{2}$/.test(file)) return "Physics 1st";
-            if (/^p2\d{2}$/.test(file)) return "Physics 2nd";
-            if (/^c1\d{2}$/.test(file)) return "Chemistry 1st";
-            if (/^c2\d{2}$/.test(file)) return "Chemistry 2nd";
-            return categoryFor(path);
-        }
+      async function githubJson(url) {
+        const response = await fetch(url, {
+          headers: { Accept: "application/vnd.github+json" },
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+        return response.json();
+      }
 
-        function chapterForPath(path) {
-            const parts = path.split("/");
-            if (parts[0].toLowerCase() !== "onushiloni") return "";
-            const file = parts[parts.length - 1].replace(/\.html$/i, "").toLowerCase();
-            const match = file.match(/^(?:z|b)(\d{2})$|^(?:p1|p2|c1|c2)(\d{2})$/);
-            if (!match) return "";
-            return (match[1] || match[2]).replace(/^0/, "");
-        }
+      async function fromGitHub() {
+        const { owner, repo } = githubRepository();
+        let branches = [];
 
-        function folderForPath(path) {
-            const parts = path.split("/");
-            parts.pop();
-            return parts.length ? parts.join(" / ") : "(root)";
-        }
+        try {
+          const repository = await githubJson(
+            `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+          );
+          if (repository.default_branch)
+            branches.push(repository.default_branch);
+        } catch (_) {}
 
-        function sourceLabelForPath(path) {
-            const parts = path.split("/");
-            if (parts[0].toLowerCase() === "onushiloni") {
-                return "অনুশীলনীর প্রশ্ন";
-            }
-            return `Folder: ${folderForPath(path)}`;
-        }
+        ["main", "master"].forEach((branch) => {
+          if (!branches.includes(branch)) branches.push(branch);
+        });
 
-        function categoryFor(path) {
-            const parts = path.split("/");
-            if (parts.length > 2) return parts.slice(0, -1).join(" / ");
-            if (parts.length === 2) return parts[0];
-            return "Question Banks";
-        }
-
-        function normalize(items) {
-            return items
-                .map(item => typeof item === "string" ? { path: item, category: categoryFor(item) } : item)
-                .filter(item => item.path && item.path !== "index.html" && /\.html$/i.test(item.path))
-                .map(item => ({
-                    path: item.path.replace(/^\/+/, ""),
-                    category: item.category || categoryFor(item.path),
-                    questionCount: item.questionCount !== null && item.questionCount !== undefined && Number.isFinite(Number(item.questionCount))
-                        ? Number(item.questionCount)
-                        : null
-                }))
-                .filter((item, index, all) => all.findIndex(other => other.path === item.path) === index)
-                .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
-        }
-
-        async function fromLocalApi() {
-            const controller = new AbortController();
-            const timeout = window.setTimeout(() => controller.abort(), 2500);
-            let response;
-            try {
-                response = await fetch(`/api/question-banks?ts=${Date.now()}`, {
-                    cache: "no-store",
-                    signal: controller.signal
-                });
-            } finally {
-                window.clearTimeout(timeout);
-            }
-            if (!response.ok) throw new Error("Local API unavailable");
-            const data = await response.json();
-            if (!Array.isArray(data)) throw new Error("Invalid local API response");
-            return normalize(data);
-        }
-
-        async function fromInventoryFile() {
-            const response = await fetch(`./inventory.json?ts=${Date.now()}`, { cache: "no-store" });
-            if (!response.ok) throw new Error("Inventory file unavailable");
-            const data = await response.json();
-            if (!Array.isArray(data)) throw new Error("Invalid inventory file");
-            return normalize(data);
-        }
-
-        function githubRepository() {
-            const fallback = { owner: "Rahul-Acharya-Rajon", repo: "Questions" };
-            const hostname = window.location.hostname.toLowerCase();
-            const pathParts = window.location.pathname.split("/").filter(Boolean);
-
-            if (hostname.endsWith(".github.io")) {
-                const owner = hostname.slice(0, -".github.io".length);
-                if (!owner) return fallback;
-                if (pathParts.length && pathParts[0].toLowerCase() !== "index.html") {
-                    return { owner, repo: pathParts[0] };
-                }
-                return { owner, repo: owner === fallback.owner.toLowerCase() ? fallback.repo : `${owner}.github.io` };
-            }
-
-            return fallback;
-        }
-
-        async function githubJson(url) {
-            const response = await fetch(url, {
-                headers: { "Accept": "application/vnd.github+json" },
-                cache: "no-store"
-            });
-            if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-            return response.json();
-        }
-
-        async function fromGitHub() {
-            const { owner, repo } = githubRepository();
-            let branches = [];
-
-            try {
-                const repository = await githubJson(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
-                if (repository.default_branch) branches.push(repository.default_branch);
-            } catch (_) { }
-
-            ["main", "master"].forEach(branch => {
-                if (!branches.includes(branch)) branches.push(branch);
-            });
-
-            for (const branch of branches) {
-                try {
-                    const data = await githubJson(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
-                    const paths = (data.tree || [])
-                        .filter(item => item.type === "blob" && /\.html$/i.test(item.path) && item.path !== "index.html")
-                        .map(item => item.path);
-                    if (paths.length) return normalize(paths);
-                } catch (_) { }
-            }
-
-            throw new Error("GitHub inventory unavailable");
-        }
-
-        function flattenJsDelivrFiles(entries, prefix = "") {
-            const files = [];
-            (entries || []).forEach(entry => {
-                const name = prefix ? `${prefix}/${entry.name}` : entry.name;
-                if (entry.type === "file") files.push(name);
-                if (entry.type === "directory" && entry.files) {
-                    files.push(...flattenJsDelivrFiles(entry.files, name));
-                }
-            });
-            return files;
-        }
-
-        async function fromJsDelivr() {
-            const { owner, repo } = githubRepository();
-            for (const branch of ["", "main", "master"]) {
-                try {
-                    const ref = branch ? `@${encodeURIComponent(branch)}` : "";
-                    const data = await githubJson(`https://data.jsdelivr.com/v1/package/gh/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${ref}`);
-                    const paths = flattenJsDelivrFiles(data.files)
-                        .filter(path => /\.html$/i.test(path) && path !== "index.html");
-                    if (paths.length) return normalize(paths);
-                } catch (_) { }
-            }
-            throw new Error("CDN inventory unavailable");
-        }
-
-        async function discover() {
-            if (window.location.protocol === "file:") {
-                return { items: normalize(FALLBACK), source: "Direct file mode — server required" };
-            }
-            try {
-                const items = await fromInventoryFile();
-                if (items.length) return { items, source: "Repository inventory" };
-            } catch (_) { }
-            if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
-                try {
-                    const items = await fromLocalApi();
-                    if (items.length) return { items, source: "Live folder scan" };
-                } catch (_) { }
-            }
-            try {
-                const items = await fromGitHub();
-                return { items, source: "GitHub live inventory" };
-            } catch (_) { }
-            try {
-                const items = await fromJsDelivr();
-                return { items, source: "Repository CDN inventory" };
-            } catch (_) { }
-            return { items: normalize(FALLBACK), source: "Built-in fallback" };
-        }
-
-        function countQuestionsFromHtml(html) {
-            const dataQuestionCount = (html.match(/data-question-id\s*=/gi) || []).length;
-            if (dataQuestionCount) return dataQuestionCount;
-
-            const qbCount = (html.match(/class=["'][^"']*\bqb-q\b[^"']*["']/gi) || []).length;
-            if (qbCount) return qbCount;
-
-            return (html.match(/<li\b[^>]*class=["'][^"']*(?:border\s+rounded-\[14px\]|rounded-\[14px\])[^"']*["']/gi) || []).length;
-        }
-
-        async function hydrateQuestionCounts(items, onProgress) {
-            const pending = items.filter(item =>
-                !Number.isFinite(item.questionCount) || item.questionCount < 0
+        for (const branch of branches) {
+          try {
+            const data = await githubJson(
+              `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`,
             );
-            let completed = 0;
-            const concurrency = 6;
-            let nextIndex = 0;
-
-            async function worker() {
-                while (nextIndex < pending.length) {
-                    const item = pending[nextIndex++];
-                    try {
-                        const response = await fetch(`./${item.path}?ts=${Date.now()}`, { cache: "no-store" });
-                        if (response.ok) {
-                            item.questionCount = countQuestionsFromHtml(await response.text());
-                        }
-                    } catch (_) { }
-                    completed++;
-                    if (onProgress) onProgress(completed, pending.length, item);
-                }
-            }
-
-            await Promise.all(Array.from({ length: Math.min(concurrency, pending.length) }, worker));
-            return items;
+            const paths = (data.tree || [])
+              .filter(
+                (item) =>
+                  item.type === "blob" &&
+                  /\.html$/i.test(item.path) &&
+                  item.path !== "index.html",
+              )
+              .map((item) => item.path);
+            if (paths.length) return normalize(paths);
+          } catch (_) {}
         }
 
-        function palette(index) {
-            const colors = ["#65e6bd", "#82aaff", "#bd91ff", "#ffbd80", "#70d8ff", "#ed91c5"];
-            return colors[index % colors.length];
+        throw new Error("GitHub inventory unavailable");
+      }
+
+      function flattenJsDelivrFiles(entries, prefix = "") {
+        const files = [];
+        (entries || []).forEach((entry) => {
+          const name = prefix ? `${prefix}/${entry.name}` : entry.name;
+          if (entry.type === "file") files.push(name);
+          if (entry.type === "directory" && entry.files) {
+            files.push(...flattenJsDelivrFiles(entry.files, name));
+          }
+        });
+        return files;
+      }
+
+      async function fromJsDelivr() {
+        const { owner, repo } = githubRepository();
+        for (const branch of ["", "main", "master"]) {
+          try {
+            const ref = branch ? `@${encodeURIComponent(branch)}` : "";
+            const data = await githubJson(
+              `https://data.jsdelivr.com/v1/package/gh/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${ref}`,
+            );
+            const paths = flattenJsDelivrFiles(data.files).filter(
+              (path) => /\.html$/i.test(path) && path !== "index.html",
+            );
+            if (paths.length) return normalize(paths);
+          } catch (_) {}
         }
+        throw new Error("CDN inventory unavailable");
+      }
 
-        function render(items) {
-            const libraries = document.getElementById("libraries");
-            libraries.innerHTML = "";
-            const grouped = new Map();
-            items.forEach(item => {
-                const subject = subjectForPath(item.path);
-                if (!grouped.has(subject)) grouped.set(subject, []);
-                grouped.get(subject).push(item);
-            });
-
-            const subjectOrder = [
-                "Zoology", "Botany", "Physics 1st", "Physics 2nd",
-                "Chemistry 1st", "Chemistry 2nd"
-            ];
-            const orderedSubjects = [
-                ...subjectOrder.filter(subject => grouped.has(subject)),
-                ...[...grouped.keys()].filter(subject => !subjectOrder.includes(subject))
-                    .sort((a, b) => a.localeCompare(b))
-            ];
-
-            orderedSubjects.forEach((subject, sectionIndex) => {
-                const banks = grouped.get(subject);
-                const section = document.createElement("section");
-                section.dataset.section = "";
-                section.dataset.subject = subject;
-                section.innerHTML = `<div class="section-heading"><h2></h2><span></span></div><div class="grid"></div>`;
-                section.querySelector("h2").textContent = subject;
-                section.querySelector(".section-heading span").textContent = `${banks.length} bank${banks.length === 1 ? "" : "s"}`;
-                const grid = section.querySelector(".grid");
-
-                banks.sort((a, b) => {
-                    const chapterA = chapterForPath(a.path);
-                    const chapterB = chapterForPath(b.path);
-                    if (chapterA && chapterB) return Number(chapterA) - Number(chapterB);
-                    return a.path.localeCompare(b.path, undefined, { numeric: true });
-                }).forEach((bank, bankIndex) => {
-                    const color = palette(sectionIndex + bankIndex);
-                    const link = document.createElement("a");
-                    link.className = "bank-link";
-                    link.href = bank.path;
-                    link.dataset.path = bank.path;
-                    link.dataset.name = `${subject} ${humanName(bank.path)} ${bank.path}`.toLowerCase();
-                    link.dataset.subject = subject;
-                    link.style.setProperty("--card-color", color);
-                    link.style.setProperty("--card-glow", color);
-                    link.innerHTML = `<span class="bank-icon"></span><span><span class="bank-name"></span><small class="bank-folder"></small><small class="bank-question-count"></small><small class="bank-path"></small></span><span class="arrow">↗</span>`;
-                    link.querySelector(".bank-icon").textContent = humanName(bank.path).replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "QB";
-                    link.querySelector(".bank-name").textContent = humanName(bank.path);
-                    const folderLabel = link.querySelector(".bank-folder");
-                    folderLabel.textContent = sourceLabelForPath(bank.path);
-                    if (bank.path.split("/")[0].toLowerCase() === "onushiloni") {
-                        folderLabel.classList.add("exercise-folder");
-                    }
-                    const countLabel = link.querySelector(".bank-question-count");
-                    countLabel.textContent = Number.isFinite(bank.questionCount) && bank.questionCount >= 0
-                        ? `${bank.questionCount.toLocaleString("bn-BD")}টি প্রশ্ন`
-                        : "প্রশ্নসংখ্যা গণনা হচ্ছে...";
-                    link.querySelector(".bank-path").textContent = bank.path;
-                    grid.appendChild(link);
-                });
-                libraries.appendChild(section);
-            });
-
-            document.getElementById("bankCount").textContent = items.length;
-            document.getElementById("categoryCount").textContent = grouped.size;
-        }
-
-        function setupSearch() {
-            const search = document.getElementById("search");
-            const subjectSort = document.getElementById("subjectSort");
-            const empty = document.getElementById("empty");
-
-            function applyFilters() {
-                const query = search.value.trim().toLowerCase();
-                const selectedSubject = subjectSort.value;
-                let visible = 0;
-                document.querySelectorAll("[data-section]").forEach(section => {
-                    let sectionVisible = 0;
-                    const subjectMatches = !selectedSubject || section.dataset.subject === selectedSubject;
-                    section.querySelectorAll(".bank-link").forEach(link => {
-                        const match = subjectMatches && link.dataset.name.includes(query);
-                        link.hidden = !match;
-                        if (match) sectionVisible++;
-                    });
-                    section.hidden = sectionVisible === 0;
-                    visible += sectionVisible;
-                });
-                empty.hidden = visible !== 0;
-            }
-
-            search.addEventListener("input", applyFilters);
-            subjectSort.addEventListener("change", applyFilters);
-            document.querySelectorAll(".mobile-subject-chip").forEach(chip => {
-                chip.addEventListener("click", () => {
-                    subjectSort.value = chip.dataset.subject;
-                    document.querySelectorAll(".mobile-subject-chip").forEach(item => {
-                        item.classList.toggle("active", item === chip);
-                    });
-                    subjectSort.dispatchEvent(new Event("change"));
-                });
-            });
-        }
-
-        let searchInitialized = false;
-        let refreshTimer = null;
-
-        async function refreshInventory() {
-            const { items, source } = await discover();
-            render(items);
-            if (!searchInitialized) {
-                setupSearch();
-                searchInitialized = true;
-            } else {
-                document.getElementById("subjectSort").dispatchEvent(new Event("change"));
-            }
-            document.getElementById("sourceLabel").textContent = source;
-            document.getElementById("liveStatus").textContent = source;
-
-            const pendingCount = items.filter(item =>
-                !Number.isFinite(item.questionCount) || item.questionCount < 0
-            ).length;
-            if (!pendingCount) return;
-
-            document.getElementById("liveStatus").textContent = `প্রশ্নসংখ্যা গণনা হচ্ছে… (0/${pendingCount})`;
-            await hydrateQuestionCounts(items, (completed, total, item) => {
-                const link = Array.from(document.querySelectorAll(".bank-link"))
-                    .find(candidate => candidate.dataset.path === item.path);
-                if (link) {
-                    const countLabel = link.querySelector(".bank-question-count");
-                    countLabel.textContent = Number.isFinite(item.questionCount) && item.questionCount >= 0
-                        ? `${item.questionCount.toLocaleString("bn-BD")}টি প্রশ্ন`
-                        : "প্রশ্নসংখ্যা গণনা করা যায়নি";
-                }
-                document.getElementById("liveStatus").textContent =
-                    completed === total
-                        ? `প্রশ্নসংখ্যা গণনা সম্পন্ন (${total}/${total})`
-                        : `প্রশ্নসংখ্যা গণনা হচ্ছে… (${completed}/${total})`;
-            });
-        }
-
+      async function discover() {
         if (window.location.protocol === "file:") {
-            document.getElementById("directOpenNotice").style.display = "block";
+          return {
+            items: normalize(FALLBACK),
+            source: "Direct file mode — server required",
+          };
+        }
+        try {
+          const items = await fromInventoryFile();
+          if (items.length) return { items, source: "Repository inventory" };
+        } catch (_) {}
+        if (
+          window.location.hostname === "127.0.0.1" ||
+          window.location.hostname === "localhost"
+        ) {
+          try {
+            const items = await fromLocalApi();
+            if (items.length) return { items, source: "Live folder scan" };
+          } catch (_) {}
+        }
+        try {
+          const items = await fromGitHub();
+          return { items, source: "GitHub live inventory" };
+        } catch (_) {}
+        try {
+          const items = await fromJsDelivr();
+          return { items, source: "Repository CDN inventory" };
+        } catch (_) {}
+        return { items: normalize(FALLBACK), source: "Built-in fallback" };
+      }
+
+      function countQuestionsFromHtml(html) {
+        const dataQuestionCount = (html.match(/data-question-id\s*=/gi) || [])
+          .length;
+        if (dataQuestionCount) return dataQuestionCount;
+
+        const qbCount = (
+          html.match(/class=["'][^"']*\bqb-q\b[^"']*["']/gi) || []
+        ).length;
+        if (qbCount) return qbCount;
+
+        return (
+          html.match(
+            /<li\b[^>]*class=["'][^"']*(?:border\s+rounded-\[14px\]|rounded-\[14px\])[^"']*["']/gi,
+          ) || []
+        ).length;
+      }
+
+      function decodeBasicEntities(value) {
+        const textarea = document.createElement("textarea");
+        textarea.innerHTML = value;
+        return textarea.value;
+      }
+
+      function countTopicsFromHtml(html) {
+        const topics = new Set();
+        const badgePattern =
+          /<span\b[^>]*class=["'][^"']*(?:badge[^"']*\bneutral\b|\bneutral\b[^"']*\bbadge\b)[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi;
+        let match;
+        while ((match = badgePattern.exec(html)) !== null) {
+          const topic = decodeBasicEntities(
+            match[1]
+              .replace(/<[^>]*>/g, " ")
+              .replace(/\s+/g, " ")
+              .trim(),
+          );
+          if (topic) topics.add(topic);
+        }
+        return topics.size;
+      }
+
+      async function hydrateQuestionCounts(items, onProgress) {
+        const pending = items.filter(
+          (item) =>
+            !Number.isFinite(item.questionCount) ||
+            item.questionCount < 0 ||
+            !Number.isFinite(item.topicCount) ||
+            item.topicCount < 0,
+        );
+        let completed = 0;
+        const concurrency = 6;
+        let nextIndex = 0;
+
+        async function worker() {
+          while (nextIndex < pending.length) {
+            const item = pending[nextIndex++];
+            try {
+              const response = await fetch(`./${item.path}?ts=${Date.now()}`, {
+                cache: "no-store",
+              });
+              if (response.ok) {
+                const html = await response.text();
+                item.questionCount = countQuestionsFromHtml(html);
+                item.topicCount = countTopicsFromHtml(html);
+              }
+            } catch (_) {}
+            completed++;
+            if (onProgress) onProgress(completed, pending.length, item);
+          }
         }
 
-        const clearStorageButton = document.getElementById("clearStorageButton");
-        clearStorageButton.addEventListener("click", () => {
-            try {
-                localStorage.clear();
-                clearStorageButton.textContent = "Cleared";
-                document.getElementById("liveStatus").textContent = "Local storage cleared";
-                window.setTimeout(() => {
-                    clearStorageButton.textContent = "Saved data clear";
-                }, 1800);
-            } catch (error) {
-                clearStorageButton.textContent = "Clear failed";
-                window.setTimeout(() => {
-                    clearStorageButton.textContent = "Saved data clear";
-                }, 1800);
-            }
+        await Promise.all(
+          Array.from({ length: Math.min(concurrency, pending.length) }, worker),
+        );
+        return items;
+      }
+
+      function palette(index) {
+        const colors = [
+          "#65e6bd",
+          "#82aaff",
+          "#bd91ff",
+          "#ffbd80",
+          "#70d8ff",
+          "#ed91c5",
+        ];
+        return colors[index % colors.length];
+      }
+
+      function render(items) {
+        const libraries = document.getElementById("libraries");
+        libraries.innerHTML = "";
+        const grouped = new Map();
+        items.forEach((item) => {
+          const subject = subjectForPath(item.path);
+          if (!grouped.has(subject)) grouped.set(subject, []);
+          grouped.get(subject).push(item);
         });
 
-        refreshInventory();
-        refreshTimer = window.setInterval(refreshInventory, 30000);
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible") refreshInventory();
+        const subjectOrder = [
+          "Zoology",
+          "Botany",
+          "Physics 1st",
+          "Physics 2nd",
+          "Chemistry 1st",
+          "Chemistry 2nd",
+        ];
+        const orderedSubjects = [
+          ...subjectOrder.filter((subject) => grouped.has(subject)),
+          ...[...grouped.keys()]
+            .filter((subject) => !subjectOrder.includes(subject))
+            .sort((a, b) => a.localeCompare(b)),
+        ];
+
+        orderedSubjects.forEach((subject, sectionIndex) => {
+          const banks = grouped.get(subject);
+          const section = document.createElement("section");
+          section.dataset.section = "";
+          section.dataset.subject = subject;
+          section.innerHTML = `<div class="section-heading"><h2></h2><span></span></div><div class="grid"></div>`;
+          section.querySelector("h2").textContent = subject;
+          section.querySelector(".section-heading span").textContent =
+            `${banks.length} bank${banks.length === 1 ? "" : "s"}`;
+          const grid = section.querySelector(".grid");
+
+          banks
+            .sort((a, b) => {
+              const chapterA = chapterForPath(a.path);
+              const chapterB = chapterForPath(b.path);
+              if (chapterA && chapterB)
+                return Number(chapterA) - Number(chapterB);
+              return a.path.localeCompare(b.path, undefined, { numeric: true });
+            })
+            .forEach((bank, bankIndex) => {
+              const color = palette(sectionIndex + bankIndex);
+              const link = document.createElement("a");
+              link.className = "bank-link";
+              link.href = bank.path;
+              link.dataset.path = bank.path;
+              link.dataset.name =
+                `${subject} ${humanName(bank.path)} ${bank.path}`.toLowerCase();
+              link.dataset.subject = subject;
+              link.style.setProperty("--card-color", color);
+              link.style.setProperty("--card-glow", color);
+              link.innerHTML = `<span class="bank-icon"></span><span><span class="bank-name"></span><small class="bank-folder"></small><small class="bank-question-count"></small><small class="bank-path"></small></span><span class="arrow">↗</span>`;
+              link.querySelector(".bank-icon").textContent =
+                humanName(bank.path)
+                  .replace(/[^A-Za-z0-9]/g, "")
+                  .slice(0, 3)
+                  .toUpperCase() || "QB";
+              link.querySelector(".bank-name").textContent = humanName(
+                bank.path,
+              );
+              const folderLabel = link.querySelector(".bank-folder");
+              folderLabel.textContent = sourceLabelForPath(bank.path);
+              if (bank.path.split("/")[0].toLowerCase() === "onushiloni") {
+                folderLabel.classList.add("exercise-folder");
+              } else {
+                folderLabel.classList.add("folder-badge");
+              }
+              const countLabel = link.querySelector(".bank-question-count");
+              countLabel.textContent =
+                Number.isFinite(bank.questionCount) && bank.questionCount >= 0
+                  ? `${bank.questionCount.toLocaleString("bn-BD")}টি প্রশ্ন`
+                  : "প্রশ্নসংখ্যা গণনা হচ্ছে...";
+              link.querySelector(".bank-path").textContent =
+                Number.isFinite(bank.topicCount) && bank.topicCount >= 0
+                  ? `${bank.topicCount.toLocaleString("bn-BD")}টি টপিক`
+                  : "টপিকসংখ্যা গণনা হচ্ছে...";
+              grid.appendChild(link);
+            });
+          libraries.appendChild(section);
         });
+
+        document.getElementById("bankCount").textContent = items.length;
+        document.getElementById("categoryCount").textContent = grouped.size;
+      }
+
+      function setupSearch() {
+        const search = document.getElementById("search");
+        const subjectSort = document.getElementById("subjectSort");
+        const empty = document.getElementById("empty");
+
+        function applyFilters() {
+          const query = search.value.trim().toLowerCase();
+          const selectedSubject = subjectSort.value;
+          let visible = 0;
+          document.querySelectorAll("[data-section]").forEach((section) => {
+            let sectionVisible = 0;
+            const subjectMatches =
+              !selectedSubject || section.dataset.subject === selectedSubject;
+            section.querySelectorAll(".bank-link").forEach((link) => {
+              const match = subjectMatches && link.dataset.name.includes(query);
+              link.hidden = !match;
+              if (match) sectionVisible++;
+            });
+            section.hidden = sectionVisible === 0;
+            visible += sectionVisible;
+          });
+          empty.hidden = visible !== 0;
+        }
+
+        search.addEventListener("input", applyFilters);
+        subjectSort.addEventListener("change", applyFilters);
+        document.querySelectorAll(".mobile-subject-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            subjectSort.value = chip.dataset.subject;
+            document
+              .querySelectorAll(".mobile-subject-chip")
+              .forEach((item) => {
+                item.classList.toggle("active", item === chip);
+              });
+            subjectSort.dispatchEvent(new Event("change"));
+          });
+        });
+      }
+
+      let searchInitialized = false;
+      let refreshTimer = null;
+
+      async function refreshInventory() {
+        const { items, source } = await discover();
+        render(items);
+        if (!searchInitialized) {
+          setupSearch();
+          searchInitialized = true;
+        } else {
+          document
+            .getElementById("subjectSort")
+            .dispatchEvent(new Event("change"));
+        }
+        document.getElementById("sourceLabel").textContent = source;
+        document.getElementById("liveStatus").textContent = source;
+
+        const pendingCount = items.filter(
+          (item) =>
+            !Number.isFinite(item.questionCount) ||
+            item.questionCount < 0 ||
+            !Number.isFinite(item.topicCount) ||
+            item.topicCount < 0,
+        ).length;
+        if (!pendingCount) return;
+
+        document.getElementById("liveStatus").textContent =
+          `প্রশ্নসংখ্যা গণনা হচ্ছে… (0/${pendingCount})`;
+        await hydrateQuestionCounts(items, (completed, total, item) => {
+          const link = Array.from(document.querySelectorAll(".bank-link")).find(
+            (candidate) => candidate.dataset.path === item.path,
+          );
+          if (link) {
+            const countLabel = link.querySelector(".bank-question-count");
+            countLabel.textContent =
+              Number.isFinite(item.questionCount) && item.questionCount >= 0
+                ? `${item.questionCount.toLocaleString("bn-BD")}টি প্রশ্ন`
+                : "প্রশ্নসংখ্যা গণনা করা যায়নি";
+            const topicLabel = link.querySelector(".bank-path");
+            topicLabel.textContent =
+              Number.isFinite(item.topicCount) && item.topicCount >= 0
+                ? `${item.topicCount.toLocaleString("bn-BD")}টি টপিক`
+                : "টপিকসংখ্যা গণনা করা যায়নি";
+          }
+          document.getElementById("liveStatus").textContent =
+            completed === total
+              ? `প্রশ্নসংখ্যা গণনা সম্পন্ন (${total}/${total})`
+              : `প্রশ্নসংখ্যা গণনা হচ্ছে… (${completed}/${total})`;
+        });
+      }
+
+      if (window.location.protocol === "file:") {
+        document.getElementById("directOpenNotice").style.display = "block";
+      }
+
+      const clearStorageButton = document.getElementById("clearStorageButton");
+      clearStorageButton.addEventListener("click", () => {
+        try {
+          localStorage.clear();
+          clearStorageButton.textContent = "Cleared";
+          document.getElementById("liveStatus").textContent =
+            "Local storage cleared";
+          window.setTimeout(() => {
+            clearStorageButton.textContent = "Saved data clear";
+          }, 1800);
+        } catch (error) {
+          clearStorageButton.textContent = "Clear failed";
+          window.setTimeout(() => {
+            clearStorageButton.textContent = "Saved data clear";
+          }, 1800);
+        }
+      });
+
+      refreshInventory();
+      refreshTimer = window.setInterval(refreshInventory, 30000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") refreshInventory();
+      });
     </script>
-</body>
-
+  </body>
 </html>
