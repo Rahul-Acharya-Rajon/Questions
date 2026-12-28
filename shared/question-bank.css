@@ -105,6 +105,17 @@ body.qb-enhanced {
     padding: 6px;
 }
 
+.qb-enhanced .q-status .q-report svg[data-icon="flag"] {
+    fill: transparent;
+    color: inherit;
+    transition: fill 160ms ease, color 160ms ease;
+}
+
+.qb-enhanced .q-status .q-report.is-revealed svg[data-icon="flag"] {
+    fill: #d4a017;
+    color: #d4a017;
+}
+
 .qb-enhanced .q-status .qb-save-label {
     display: none;
 }
@@ -730,9 +741,13 @@ body.qb-enhanced {
 .qb-enhanced .qb-explanation-toggle {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 38px;
+    min-width: 38px;
     min-height: 38px;
-    margin-top: 14px;
-    padding: 7px 13px;
+    margin-top: 0;
+    padding: 7px;
+    overflow: visible;
     border: 1px solid #5b4935;
     border-radius: 10px;
     background: linear-gradient(135deg, #2a241e, #211d19);
@@ -743,6 +758,32 @@ body.qb-enhanced {
     transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
+.qb-enhanced .q-status .qb-explanation-toggle {
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 6px;
+    border-color: #786143;
+    border-radius: 9px;
+    background: #211f1c;
+    color: #e7bc82;
+    box-shadow: none;
+}
+
+.qb-enhanced .q-status .qb-explanation-toggle:hover {
+    border-color: #786143;
+    background: #2a2621;
+    transform: translateY(-1px);
+}
+
+.qb-enhanced .q-status .qb-explanation-toggle.is-active {
+    border-color: #786143;
+    background: #17283b;
+    color: #ffd34d;
+}
+
 .qb-enhanced .qb-explanation-toggle:hover {
     transform: translateY(-1px);
     border-color: #b08a5e;
@@ -750,10 +791,33 @@ body.qb-enhanced {
 }
 
 .qb-enhanced .qb-explanation-toggle::before {
-    content: "ⓘ";
-    margin-right: 7px;
-    color: #e9b879;
-    font-size: 16px;
+    content: none;
+}
+
+.qb-enhanced .qb-explanation-icon,
+.qb-enhanced .qb-explanation-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.qb-enhanced .qb-explanation-icon svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.qb-enhanced .qb-explanation-toggle.is-active {
+    border-color: #ffd34d;
+    background: #17283b;
+    color: #ffd34d;
+}
+
+.qb-enhanced .qb-explanation-toggle.is-active .qb-bulb-glass {
+    fill: #ffd34d;
+    filter: drop-shadow(0 0 3px rgba(255, 211, 77, .85));
 }
 
 .qb-enhanced .stu-explain {

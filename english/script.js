@@ -192,11 +192,13 @@ function initExamEnhancements() {
         }
     });
 
+    const bookmarkIconMarkup = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="bookmark"><path d="M4.5 18.212V8.23515C4.5 5.53157 4.5 4.17979 5.32376 3.33989C6.14752 2.5 7.47335 2.5 10.125 2.5H13.875C16.5267 2.5 17.8525 2.5 18.6762 3.33989C19.5 4.17979 19.5 5.53158 19.5 8.23515V18.212C19.5 20.1274 19.5 21.0852 18.8987 21.4076C18.2975 21.7301 17.5234 21.1875 15.9753 20.1024L14.1245 18.805C13.0964 18.0843 12.5824 17.724 12 17.724C11.4176 17.724 10.9036 18.0843 9.87552 18.805L8.02469 20.1024C6.47657 21.1875 5.70252 21.7301 5.10126 21.4076C4.5 21.0852 4.5 20.1274 4.5 18.212Z"/></svg>';
+
     const savedNavButton = document.createElement('button');
     savedNavButton.className = 'exam-nav-action';
     savedNavButton.id = 'examSavedToggle';
     savedNavButton.type = 'button';
-    savedNavButton.innerHTML = '<span aria-hidden="true">★</span><span>Saved</span>';
+    savedNavButton.innerHTML = `${bookmarkIconMarkup}<span>Saved</span>`;
     savedNavButton.setAttribute('aria-pressed', 'false');
 
     const derivePageTitle = () => {
@@ -281,7 +283,7 @@ function initExamEnhancements() {
     document.body.appendChild(fontBackdrop);
     document.body.appendChild(document.getElementById('examFontPanel'));
     savedNavButton.className = 'qb-bulk-button qb-saved-toggle';
-    savedNavButton.innerHTML = '<span aria-hidden="true">★</span><span>Saved</span>';
+    savedNavButton.innerHTML = `${bookmarkIconMarkup}<span>Saved</span>`;
     nav.querySelector('.qb-toolbar-actions').appendChild(savedNavButton);
 
     [
@@ -402,8 +404,8 @@ function initExamEnhancements() {
 
     const updateSavedNavButton = () => {
         savedNavButton.innerHTML = savedIds.size
-            ? `<span aria-hidden="true">★</span><span>Saved (${savedIds.size})</span>`
-            : '<span aria-hidden="true">★</span><span>Saved</span>';
+            ? `${bookmarkIconMarkup}<span>Saved (${savedIds.size})</span>`
+            : `${bookmarkIconMarkup}<span>Saved</span>`;
         const isOn = savedNavButton.getAttribute('aria-pressed') === 'true';
         savedNavButton.classList.toggle('active', isOn);
         savedNavButton.classList.toggle('is-active', isOn);
@@ -431,8 +433,9 @@ function initExamEnhancements() {
 
         const syncSaveButton = () => {
             const isSaved = savedIds.has(card.dataset.examId);
-            saveButton.innerHTML = `<span aria-hidden="true">${isSaved ? '★' : '☆'}</span>`;
+            saveButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="bookmark"><path d="M4.5 18.212V8.23515C4.5 5.53157 4.5 4.17979 5.32376 3.33989C6.14752 2.5 7.47335 2.5 10.125 2.5H13.875C16.5267 2.5 17.8525 2.5 18.6762 3.33989C19.5 4.17979 19.5 5.53158 19.5 8.23515V18.212C19.5 20.1274 19.5 21.0852 18.8987 21.4076C18.2975 21.7301 17.5234 21.1875 15.9753 20.1024L14.1245 18.805C13.0964 18.0843 12.5824 17.724 12 17.724C11.4176 17.724 10.9036 18.0843 9.87552 18.805L8.02469 20.1024C6.47657 21.1875 5.70252 21.7301 5.10126 21.4076C4.5 21.0852 4.5 20.1274 4.5 18.212Z"/></svg>';
             saveButton.classList.toggle('saved', isSaved);
+            saveButton.querySelector('svg').setAttribute('fill', isSaved ? 'currentColor' : 'none');
             saveButton.setAttribute('aria-pressed', String(isSaved));
             saveButton.setAttribute('aria-label', isSaved ? 'Remove saved question' : 'Save question');
             saveButton.title = isSaved ? 'Save removed' : 'Save question';
@@ -556,7 +559,7 @@ function initExamEnhancements() {
             solutionButton.setAttribute('aria-label', 'Show explanation');
 
             const status = card.querySelector(':scope > .q-head > .q-status');
-            if (status) status.prepend(solutionButton);
+            if (status) status.append(solutionButton);
 
             let solutionActionOpen = false;
             solutionButton.addEventListener('click', () => {

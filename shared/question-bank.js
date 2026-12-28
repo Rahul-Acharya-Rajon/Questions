@@ -53,6 +53,7 @@
 
     const correctAnswers = new WeakMap();
     const answerKeySnapshots = new WeakMap();
+    const reportSnapshots = new WeakMap();
     const teacherByCard = new WeakMap();
     const questionCards = document.querySelectorAll(".qb-q");
     questionCards.forEach((card, index) => {
@@ -324,6 +325,8 @@
     questionList.insertBefore(examFilters, topicFilters.nextSibling);
     questionList.insertBefore(savedEmpty, examFilters.nextSibling);
 
+    const explanationIconMarkup = '<span aria-hidden="true" class="qb-explanation-icon"><svg viewBox="0 0 24 24"><path class="qb-bulb-glass" d="M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/><path d="M9 18h6M10 22h4"/></svg></span>';
+
     const setExplanationVisibility = (card, visible) => {
         const explanation = card.querySelector(".stu-explain");
         const toggle = card.querySelector(".qb-explanation-toggle");
@@ -333,7 +336,10 @@
 
         explanation.hidden = !visible;
         toggle.setAttribute("aria-expanded", String(visible));
-        toggle.textContent = visible ? "ব্যাখ্যা লুকান" : "ব্যাখ্যা দেখুন";
+        toggle.innerHTML = explanationIconMarkup;
+        toggle.title = visible ? "Hide explanation" : "Show explanation";
+        toggle.setAttribute("aria-label", visible ? "Hide explanation" : "Show explanation");
+        toggle.classList.toggle("is-active", visible);
     };
 
     const captureQuestionState = (card) => {
@@ -403,7 +409,11 @@
         const toggle = card.querySelector(".qb-explanation-toggle");
         if (toggle && state.toggle) {
             toggle.setAttribute("aria-expanded", state.toggle.expanded);
-            toggle.textContent = state.toggle.text;
+            toggle.innerHTML = explanationIconMarkup;
+            const visible = state.toggle.expanded === "true";
+            toggle.title = visible ? "Hide explanation" : "Show explanation";
+            toggle.setAttribute("aria-label", visible ? "Hide explanation" : "Show explanation");
+            toggle.classList.toggle("is-active", visible);
         }
     };
 
@@ -813,6 +823,45 @@
             option.setAttribute("aria-checked", "false");
         });
 
+        const reportButton = card.querySelector(".q-report");
+        if (reportButton) {
+            reportButton.setAttribute("aria-pressed", "false");
+            reportButton.setAttribute("aria-label", "উত্তর ও ব্যাখ্যা দেখান");
+            reportButton.addEventListener("click", () => {
+                const isRevealed = reportButton.classList.contains("is-revealed");
+                if (isRevealed) {
+                    const previousState = reportSnapshots.get(card);
+                    if (previousState) {
+                        restoreQuestionState(card, previousState);
+                        reportSnapshots.delete(card);
+                    }
+                    reportButton.classList.remove("is-revealed");
+                    reportButton.setAttribute("aria-pressed", "false");
+                    reportButton.setAttribute("aria-label", "উত্তর ও ব্যাখ্যা দেখান");
+                    return;
+                }
+
+                reportSnapshots.set(card, captureQuestionState(card));
+                options.forEach((option) => {
+                    option.classList.remove("is-correct", "is-wrong");
+                    option.setAttribute("aria-checked", "false");
+                });
+                correctOption.classList.add("is-correct");
+                card.classList.add("qb-key-revealed");
+                setExplanationVisibility(card, true);
+
+                const feedback = card.querySelector(".qb-feedback");
+                if (feedback) {
+                    feedback.hidden = true;
+                    feedback.classList.remove("is-correct", "is-wrong");
+                }
+
+                reportButton.classList.add("is-revealed");
+                reportButton.setAttribute("aria-pressed", "true");
+                reportButton.setAttribute("aria-label", "উত্তর ও ব্যাখ্যা লুকান");
+            });
+        }
+
         const feedback = document.createElement("p");
         feedback.className = "qb-feedback";
         feedback.setAttribute("aria-live", "polite");
@@ -825,20 +874,30 @@
             const explanationHeading = explanation.querySelector("strong");
             toggle.type = "button";
             toggle.className = "qb-explanation-toggle";
-            toggle.textContent = "ব্যাখ্যা দেখুন";
+            toggle.innerHTML = explanationIconMarkup;
             toggle.setAttribute("aria-expanded", "false");
             toggle.setAttribute("aria-controls", explanationId);
+            toggle.title = "Show explanation";
+            toggle.setAttribute("aria-label", "Show explanation");
             if (explanationHeading) {
                 explanationHeading.textContent = "ব্যাখ্যা";
             }
             explanation.id = explanationId;
             explanation.hidden = true;
-            explanation.insertAdjacentElement("beforebegin", toggle);
+            const status = card.querySelector(".q-status");
+            if (status) {
+                status.append(toggle);
+            } else {
+                explanation.insertAdjacentElement("beforebegin", toggle);
+            }
 
             toggle.addEventListener("click", () => {
                 explanation.hidden = !explanation.hidden;
                 toggle.setAttribute("aria-expanded", String(!explanation.hidden));
-                toggle.textContent = explanation.hidden ? "ব্যাখ্যা দেখুন" : "ব্যাখ্যা লুকান";
+                toggle.innerHTML = explanationIconMarkup;
+                toggle.title = explanation.hidden ? "Show explanation" : "Hide explanation";
+                toggle.setAttribute("aria-label", explanation.hidden ? "Show explanation" : "Hide explanation");
+                toggle.classList.toggle("is-active", !explanation.hidden);
             });
         }
 

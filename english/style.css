@@ -329,7 +329,17 @@ body.qb-enhanced .qb-saved-toggle {
 }
 
 body.qb-enhanced .qb-saved-toggle::before {
-    color: #9ba4b3;
+    display: none;
+}
+
+body.qb-enhanced .qb-saved-toggle > svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+}
+
+body.qb-enhanced .qb-saved-toggle.is-active > svg {
+    fill: currentColor;
 }
 
 @media (min-width: 641px) {
@@ -502,13 +512,17 @@ body.qb-enhanced .exam-action-label {
 body.qb-enhanced .exam-save-button,
 body.qb-enhanced .exam-solution-toggle,
 body.qb-enhanced .stu-q details.rp-explain.stu-explain summary {
-    width: 38px;
-    min-width: 38px;
-    height: 38px;
-    min-height: 38px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
     padding: 0;
     align-items: center;
     justify-content: center;
+    border: 1px solid #786143;
+    border-radius: 9px;
+    background: #211f1c;
+    color: #e7bc82;
     font-size: 20px;
 }
 
@@ -716,8 +730,16 @@ body.qb-enhanced .stu-q > .q-head .q-status {
 }
 
 body.qb-enhanced .stu-q > .q-head .exam-solution-toggle {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 6px;
     margin-top: 0;
-    min-height: 38px;
+    border: 1px solid #786143;
+    border-radius: 9px;
+    background: #211f1c;
+    color: #e7bc82;
     white-space: nowrap;
 }
 
@@ -916,8 +938,44 @@ body.qb-enhanced .exam-solution-toggle .exam-action-icon {
 }
 
 body.qb-enhanced .exam-save-button {
-    font-size: 26px !important;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 6px;
+    border: 1px solid #786143;
+    border-radius: 9px;
+    background: #211f1c;
+    color: #e7bc82;
+    font-size: 0 !important;
     line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.qb-enhanced .stu-q > .q-head .q-status .exam-save-row .exam-save-button {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 6px;
+    border: 1px solid #786143;
+    border-radius: 9px;
+    background: #211f1c;
+    color: #e7bc82;
+}
+
+body.qb-enhanced .exam-save-button svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+}
+
+body.qb-enhanced .exam-save-button.saved {
+    border-color: #786143;
+    background: #211f1c;
+    color: #e7bc82;
 }
 
 body.qb-enhanced .stu-q details.rp-explain.stu-explain summary::-webkit-details-marker {
