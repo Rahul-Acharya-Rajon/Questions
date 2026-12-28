@@ -64,6 +64,37 @@ document.documentElement.setAttribute("data-theme", initialTheme);
 document.addEventListener("DOMContentLoaded", function () {
     var questions = Array.from(document.querySelectorAll("[data-question-id]"));
     var questionStates = [];
+    var mcqProgressStorageKey;
+    try {
+        mcqProgressStorageKey = "mcqAnswers:" + decodeURIComponent(window.location.pathname).toLowerCase();
+    } catch (error) {
+        mcqProgressStorageKey = "mcqAnswers:" + window.location.pathname.toLowerCase();
+    }
+    var persistedMcqAnswers = {};
+    try {
+        var storedMcqAnswers = JSON.parse(localStorage.getItem(mcqProgressStorageKey) || "{}");
+        if (storedMcqAnswers && typeof storedMcqAnswers === "object" && !Array.isArray(storedMcqAnswers)) {
+            persistedMcqAnswers = storedMcqAnswers;
+        }
+    } catch (error) {
+        persistedMcqAnswers = {};
+    }
+
+    function persistMcqAnswers() {
+        var answers = {};
+        questionStates.forEach(function (state, index) {
+            if (!state.answered) return;
+            answers[index] = {
+                selectedIndex: state.options.indexOf(state.selectedOption),
+                answerCorrect: state.answerCorrect
+            };
+        });
+        try {
+            localStorage.setItem(mcqProgressStorageKey, JSON.stringify(answers));
+        } catch (error) {
+            console.warn("Could not save MCQ answers.", error);
+        }
+    }
     var performanceCharts = [];
     var performancePanel = null;
     var timeMode = false;
@@ -1412,10 +1443,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 updateQuestionFeedback(state);
                 updateToggleButton(toggleButton);
                 updatePerformanceCharts();
+                persistMcqAnswers();
                 scrollToNextQuestion(state);
             });
         });
     });
+
+    questionStates.forEach(function (state, index) {
+        var savedAnswer = persistedMcqAnswers[index];
+        if (!savedAnswer || !Number.isInteger(savedAnswer.selectedIndex)) return;
+        var selectedOption = state.options[savedAnswer.selectedIndex];
+        if (!selectedOption) return;
+        state.answered = true;
+        state.selectedOption = selectedOption;
+        state.answerCorrect = selectedOption === state.correctAnswer;
+        updateQuestionFeedback(state);
+    });
+    updatePerformanceCharts();
 
     function setupExplanationControls(questionList) {
         questionList.forEach(function (question) {

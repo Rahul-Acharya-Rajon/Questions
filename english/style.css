@@ -221,9 +221,9 @@ html.qb-enhanced.qb-light-theme body.qb-enhanced .qb-brand {
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 5px 8px;
-        min-height: 78px;
-        padding: 5px 8px;
+        gap: 2px 8px;
+        min-height: 70px;
+        padding: 3px 6px;
         overflow: visible;
     }
     body.qb-enhanced .qb-brand {
@@ -242,9 +242,9 @@ html.qb-enhanced.qb-light-theme body.qb-enhanced .qb-brand {
         display: block;
         flex: 0 0 120px;
         max-width: 120px;
-        height: 32px;
-        min-height: 32px;
-        padding: 3px 6px;
+        height: 28px;
+        min-height: 28px;
+        padding: 2px 6px;
         box-sizing: border-box;
     }
     body.qb-enhanced .qb-progress-heading {
@@ -259,12 +259,14 @@ html.qb-enhanced.qb-light-theme body.qb-enhanced .qb-brand {
         margin-top: 2px;
     }
     body.qb-enhanced .qb-toolbar-actions {
-        flex: 0 0 100%;
+        flex: 0 1 auto;
         flex-wrap: nowrap;
         justify-content: center;
-        gap: 6px;
-        width: 100%;
-        height: 38px;
+        gap: 8px;
+        width: auto;
+        max-width: calc(100% - 12px);
+        margin-inline: auto;
+        height: 34px;
         overflow: visible;
     }
     body.qb-enhanced .qb-toolbar-actions .qb-bulk-button {
@@ -273,8 +275,8 @@ html.qb-enhanced.qb-light-theme body.qb-enhanced .qb-brand {
         display: block;
         width: 40px;
         min-width: 40px;
-        min-height: 38px;
-        height: 38px;
+        min-height: 34px;
+        height: 34px;
         padding: 0;
         font-size: 0;
         overflow: visible;
@@ -328,6 +330,143 @@ body.qb-enhanced .qb-saved-toggle {
 
 body.qb-enhanced .qb-saved-toggle::before {
     color: #9ba4b3;
+}
+
+@media (min-width: 641px) {
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button::before {
+        display: none !important;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button > span {
+        display: inline;
+        width: auto;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 980px) {
+    body.qb-enhanced .qb-toolbar {
+        min-height: 72px;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions {
+        flex: 0 1 auto;
+        width: auto;
+        max-width: calc(100% - 190px);
+        justify-content: flex-end;
+        gap: 5px;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button {
+        flex: 0 0 58px;
+        width: 58px;
+        min-width: 58px;
+        height: 44px;
+        min-height: 44px;
+        padding: 3px 2px;
+        flex-direction: column;
+        gap: 1px;
+        font-size: 0 !important;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button > span {
+        display: block !important;
+        width: 100%;
+        text-align: center;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button > span:first-child {
+        height: 20px;
+        font-size: 18px !important;
+        line-height: 20px;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button > span:last-child {
+        font-size: 8px !important;
+        line-height: 9px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 640px) {
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button::before {
+        position: absolute;
+        inset: 3px 0 auto;
+        width: 100%;
+        height: 17px;
+        background: none !important;
+        color: inherit;
+        -webkit-mask: none !important;
+        mask: none !important;
+        content: "";
+        transform: none;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 17px;
+        text-align: center;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button::after {
+        position: absolute;
+        right: 0;
+        bottom: 2px;
+        left: 0;
+        display: block;
+        color: inherit;
+        font-size: 7px;
+        font-weight: 700;
+        line-height: 8px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    body.qb-enhanced .qb-show-solutions::before { content: "☷"; color: #ecc58d; }
+    body.qb-enhanced .qb-show-solutions::after { content: "All"; }
+    body.qb-enhanced .qb-show-answers::before { content: "✓"; color: #a7dcb6; }
+    body.qb-enhanced .qb-show-answers::after { content: "Answers"; }
+    body.qb-enhanced .exam-font-toggle::before { content: "⚙"; color: #aeb8c8; }
+    body.qb-enhanced .exam-font-toggle::after { content: "Settings"; }
+    body.qb-enhanced .exam-reset-progress::before { content: "↻"; color: #efadaf; }
+    body.qb-enhanced .exam-reset-progress::after { content: "Reset"; }
+    body.qb-enhanced .qb-saved-toggle::before { content: "★"; color: #9ba4b3; }
+    body.qb-enhanced .qb-saved-toggle::after { content: "Saved"; }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button {
+        font-size: 0 !important;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button > span {
+        position: relative;
+        z-index: 2;
+        display: block !important;
+        width: 100%;
+        text-align: center;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button > span:first-child {
+        height: 17px;
+        font-size: 17px !important;
+        line-height: 17px;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button > span:last-child {
+        font-size: 7px !important;
+        line-height: 8px;
+    }
+
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button::before,
+    body.qb-enhanced .qb-toolbar-actions .qb-bulk-button::after {
+        display: none !important;
+    }
 }
 
 body.qb-enhanced .qb-saved-toggle.active,

@@ -247,16 +247,17 @@
         const record = await downloadRecord();
         const account = record.accounts[activeAccount];
         if (!account || !account.payload || typeof account.payload !== "object") throw new Error("No cloud data found.");
-        const rememberedUsername = localStorage.getItem(storageKeys.username);
-        const rememberedKey = localStorage.getItem(storageKeys.accessKey);
-        const rememberedBinId = localStorage.getItem(storageKeys.binId);
         for (let i = localStorage.length - 1; i >= 0; i--) {
-            localStorage.removeItem(localStorage.key(i));
+            const key = localStorage.key(i);
+            if (!Object.values(storageKeys).includes(key) && !Object.prototype.hasOwnProperty.call(account.payload, key)) {
+                localStorage.removeItem(key);
+            }
         }
-        Object.entries(account.payload).forEach(([key, value]) => localStorage.setItem(key, value));
-        if (rememberedUsername) localStorage.setItem(storageKeys.username, rememberedUsername);
-        if (rememberedKey) localStorage.setItem(storageKeys.accessKey, rememberedKey);
-        if (rememberedBinId) localStorage.setItem(storageKeys.binId, rememberedBinId);
+        Object.entries(account.payload).forEach(([key, value]) => {
+            if (!Object.values(storageKeys).includes(key)) {
+                localStorage.setItem(key, value);
+            }
+        });
         setStatus("Cloud data synced. Reloading...");
         location.reload();
     }

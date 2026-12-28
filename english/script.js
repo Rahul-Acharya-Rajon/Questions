@@ -3,10 +3,10 @@
     script.src = new URL('../jsonbin-sync.js', document.currentScript.src).href;
     document.head.appendChild(script);
 
-    const onushiloniStyle = document.createElement('link');
-    onushiloniStyle.rel = 'stylesheet';
-    onushiloniStyle.href = new URL('../onushiloni/question-bank-enhancer/question-bank.css', document.currentScript.src).href;
-    document.head.appendChild(onushiloniStyle);
+    const sharedQuestionStyle = document.createElement('link');
+    sharedQuestionStyle.rel = 'stylesheet';
+    sharedQuestionStyle.href = new URL('../shared/question-bank.css', document.currentScript.src).href;
+    document.head.appendChild(sharedQuestionStyle);
 
     const adapterOverrides = document.createElement('style');
     adapterOverrides.textContent = `
@@ -196,7 +196,7 @@ function initExamEnhancements() {
     savedNavButton.className = 'exam-nav-action';
     savedNavButton.id = 'examSavedToggle';
     savedNavButton.type = 'button';
-    savedNavButton.textContent = 'Saved';
+    savedNavButton.innerHTML = '<span aria-hidden="true">★</span><span>Saved</span>';
     savedNavButton.setAttribute('aria-pressed', 'false');
 
     const derivePageTitle = () => {
@@ -241,10 +241,10 @@ function initExamEnhancements() {
             </div>
         </div>
         <div class="qb-toolbar-actions">
-            <button class="qb-bulk-button qb-show-solutions" id="examExplainToggle" type="button" aria-pressed="false">All Answers + Explanations</button>
-            <button class="qb-bulk-button qb-show-answers" id="examAnswersToggle" type="button" aria-pressed="false">Answers Only</button>
-            <button class="qb-bulk-button exam-font-toggle" id="examFontsToggle" type="button" aria-expanded="false">⚙ Settings</button>
-            <button class="qb-bulk-button exam-reset-progress" id="examResetProgress" type="button"><span class="exam-reset-icon" aria-hidden="true">↻</span><span>Reset progress</span></button>
+            <button class="qb-bulk-button qb-show-solutions" id="examExplainToggle" type="button" aria-pressed="false"><span aria-hidden="true">☷</span><span>All</span></button>
+            <button class="qb-bulk-button qb-show-answers" id="examAnswersToggle" type="button" aria-pressed="false"><span aria-hidden="true">✓</span><span>Answers</span></button>
+            <button class="qb-bulk-button exam-font-toggle" id="examFontsToggle" type="button" aria-expanded="false"><span aria-hidden="true">⚙</span><span>Settings</span></button>
+            <button class="qb-bulk-button exam-reset-progress" id="examResetProgress" type="button"><span class="exam-reset-icon" aria-hidden="true">↻</span><span>Reset</span></button>
         </div>
         <div class="exam-font-panel qb-font-panel" id="examFontPanel">
             <div class="qb-font-modal-header">
@@ -281,7 +281,7 @@ function initExamEnhancements() {
     document.body.appendChild(fontBackdrop);
     document.body.appendChild(document.getElementById('examFontPanel'));
     savedNavButton.className = 'qb-bulk-button qb-saved-toggle';
-    savedNavButton.textContent = 'Saved';
+    savedNavButton.innerHTML = '<span aria-hidden="true">★</span><span>Saved</span>';
     nav.querySelector('.qb-toolbar-actions').appendChild(savedNavButton);
 
     [
@@ -401,7 +401,9 @@ function initExamEnhancements() {
     });
 
     const updateSavedNavButton = () => {
-        savedNavButton.textContent = savedIds.size ? `Saved (${savedIds.size})` : 'Saved';
+        savedNavButton.innerHTML = savedIds.size
+            ? `<span aria-hidden="true">★</span><span>Saved (${savedIds.size})</span>`
+            : '<span aria-hidden="true">★</span><span>Saved</span>';
         const isOn = savedNavButton.getAttribute('aria-pressed') === 'true';
         savedNavButton.classList.toggle('active', isOn);
         savedNavButton.classList.toggle('is-active', isOn);

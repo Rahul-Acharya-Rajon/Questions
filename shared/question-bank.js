@@ -1,13 +1,26 @@
 (() => {
-    const syncScript = document.createElement("script");
-    syncScript.src = new URL("../../jsonbin-sync.js", document.currentScript.src).href;
-    document.head.appendChild(syncScript);
+    const syncUrl = new URL("../jsonbin-sync.js", document.currentScript.src).href;
+    if (!Array.from(document.scripts).some((script) => script.src === syncUrl)) {
+        const syncScript = document.createElement("script");
+        syncScript.src = syncUrl;
+        document.head.appendChild(syncScript);
+    }
 
     const pagePath = decodeURIComponent(window.location.pathname)
         .replace(/\\/g, "/")
         .toLowerCase();
-    const supportedBank = pagePath.includes("/onushiloni/")
-        && !pagePath.includes("/onushiloni/question-bank-enhancer/")
+    const bankScope = pagePath.includes("/onushiloni/")
+        ? "onushiloni"
+        : pagePath.includes("/question_bank/med/")
+            ? "med"
+            : pagePath.includes("/question_bank/varsity/")
+                ? "varsity"
+                : null;
+    const supportedBank = bankScope
+        && (pagePath.includes("/onushiloni/")
+            || pagePath.includes("/question_bank/med/")
+            || pagePath.includes("/question_bank/varsity/"))
+        && !pagePath.includes("/question-bank-enhancer/")
         && /\.html$/.test(pagePath);
     const supportedProtocol = ["file:", "http:", "https:"].includes(window.location.protocol);
 
@@ -19,6 +32,18 @@
     document.documentElement.classList.add("qb-enhanced");
     if (document.body) {
         document.body.classList.add("qb-enhanced");
+    }
+
+    document.querySelectorAll(".qbv-lock").forEach((element) => element.remove());
+    document.querySelectorAll(".qb-more").forEach((element) => {
+        element.remove();
+    });
+
+    if (!document.querySelector(".qb-site-footer")) {
+        const footer = document.createElement("footer");
+        footer.className = "qb-site-footer";
+        footer.textContent = "© Rahul Acharya Rajon";
+        document.body.appendChild(footer);
     }
 
     const lazyRenderStyle = document.createElement("style");
@@ -39,27 +64,48 @@
     const questionList = document.querySelector(".stu-questions");
     const bankName = pagePath.substring(pagePath.lastIndexOf("/") + 1, pagePath.lastIndexOf("."));
     let revealMode = null;
-    const progressStorageKey = `allin1exam:progress:${bankName}`;
+    const legacyProgressStorageKey = `allin1exam:progress:${bankName}`;
+    const progressStorageKey = `allin1exam:progress:${bankScope}:${bankName}`;
+    const answerStateStorageKey = `${progressStorageKey}:answers`;
     let persistedAnsweredIds = new Set();
+    let persistedAnswerStates = {};
     try {
-        const storedProgress = JSON.parse(window.localStorage.getItem(progressStorageKey) || "[]");
+        const storedProgress = JSON.parse(
+            window.localStorage.getItem(progressStorageKey)
+            || window.localStorage.getItem(legacyProgressStorageKey)
+            || "[]"
+        );
         if (Array.isArray(storedProgress)) {
             persistedAnsweredIds = new Set(storedProgress.filter((id) => typeof id === "string"));
         }
+        const storedAnswerStates = JSON.parse(window.localStorage.getItem(answerStateStorageKey) || "{}");
+        if (storedAnswerStates && typeof storedAnswerStates === "object" && !Array.isArray(storedAnswerStates)) {
+            persistedAnswerStates = storedAnswerStates;
+        }
     } catch (error) {
         persistedAnsweredIds = new Set();
+        persistedAnswerStates = {};
     }
 
     const persistProgress = () => {
+        const answerStates = {};
         const answeredIds = Array.from(questionCards)
             .filter((card) => card.classList.contains("qb-answered"))
             .map((card, index) => {
                 const questionNumber = card.querySelector(".stu-q-num")
                     ?.textContent.trim().replace(/\.$/, "") || String(index + 1);
-                return card.dataset.qid || questionNumber;
+                const id = card.dataset.qid || questionNumber;
+                if (card.dataset.qbSelectedIndex !== undefined) {
+                    answerStates[id] = {
+                        selectedIndex: Number(card.dataset.qbSelectedIndex),
+                        answerCorrect: card.classList.contains("qb-answer-correct")
+                    };
+                }
+                return id;
             });
         try {
             window.localStorage.setItem(progressStorageKey, JSON.stringify(answeredIds));
+            window.localStorage.setItem(answerStateStorageKey, JSON.stringify(answerStates));
         } catch (error) {
             console.error("[Question Bank Enhancer] Could not save progress.", error);
         }
@@ -134,7 +180,10 @@
     const savedToggle = document.createElement("button");
     savedToggle.type = "button";
     savedToggle.className = "qb-bulk-button qb-saved-toggle";
-    savedToggle.textContent = "Saved (0)";
+    savedToggle.innerHTML =
+        '<svg class="qb-saved-icon aio-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+        '<path d="M4.5 18.212V8.23515C4.5 5.53157 4.5 4.17979 5.32376 3.33989C6.14752 2.5 7.47335 2.5 10.125 2.5H13.875C16.5267 2.5 17.8525 2.5 18.6762 3.33989C19.5 4.17979 19.5 5.53158 19.5 8.23515V18.212C19.5 20.1274 19.5 21.0852 18.8987 21.4076C18.2975 21.7301 17.5234 21.1875 15.9753 20.1024L14.1245 18.805C13.0964 18.0843 12.5824 17.724 12 17.724C11.4176 17.724 10.9036 18.0843 9.87552 18.805L8.02469 20.1024C6.47657 21.1875 5.70252 21.7301 5.10126 21.4076C4.5 21.0852 4.5 20.1274 4.5 18.212Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg><span class="qb-saved-count">Saved (0)</span>';
     savedToggle.setAttribute("aria-label", "Show saved questions only");
     savedToggle.setAttribute("aria-expanded", "false");
     savedToggle.setAttribute("aria-pressed", "false");
@@ -488,6 +537,8 @@
         });
         try {
             window.localStorage.removeItem(progressStorageKey);
+            window.localStorage.removeItem(answerStateStorageKey);
+            window.localStorage.removeItem(legacyProgressStorageKey);
         } catch (error) {
             console.error("[Question Bank Enhancer] Could not reset progress.", error);
         }
@@ -512,7 +563,8 @@
     const applySavedFilter = () => {
         let visibleSavedCount = 0;
         const savedCount = savedQuestionIds.size;
-        savedToggle.textContent = `Saved (${savedCount})`;
+        const savedCountLabel = savedToggle.querySelector(".qb-saved-count");
+        if (savedCountLabel) savedCountLabel.textContent = `Saved (${savedCount})`;
         questionCards.forEach((card) => {
             const id = savedIdByCard.get(card);
             const isSaved = Boolean(id && savedQuestionIds.has(id));
@@ -591,7 +643,11 @@
                 ? `Remove saved question ${entry.questionNumber}`
                 : `Save question ${entry.questionNumber}`
         );
-        entry.label.textContent = isSaved ? "Saved" : "Save";
+        entry.label.textContent = "";
+        entry.button.dataset.saved = String(isSaved);
+        entry.button.title = isSaved
+            ? `Unsave question ${entry.questionNumber}`
+            : `Save question ${entry.questionNumber}`;
     };
 
     const setSaveButtonsDisabled = (disabled) => {
@@ -735,6 +791,7 @@
             } else {
                 saveButton.replaceChildren(saveLabel);
             }
+            saveLabel.setAttribute("aria-hidden", "true");
 
             const questionNumber = String(index + 1);
             const id = `${bankName}:${card.dataset.qid || questionNumber}`;
@@ -785,6 +842,26 @@
             });
         }
 
+        const persistedAnswer = persistedAnswerStates[storedQuestionId];
+        if (persistedAnswer && Number.isInteger(persistedAnswer.selectedIndex) && options[persistedAnswer.selectedIndex]) {
+            const persistedOption = options[persistedAnswer.selectedIndex];
+            options.forEach((option) => {
+                option.classList.remove("is-correct", "is-wrong");
+                option.setAttribute("aria-checked", String(option === persistedOption));
+            });
+            correctOption.classList.add("is-correct");
+            if (persistedOption !== correctOption) {
+                persistedOption.classList.add("is-wrong");
+            }
+            card.dataset.qbSelectedIndex = String(persistedAnswer.selectedIndex);
+            card.classList.add("qb-answered");
+            card.classList.toggle("qb-answer-correct", persistedOption === correctOption);
+            feedback.hidden = false;
+            feedback.classList.toggle("is-correct", persistedOption === correctOption);
+            feedback.classList.toggle("is-wrong", persistedOption !== correctOption);
+            feedback.textContent = persistedOption === correctOption ? "সঠিক!" : "ভুল!";
+        }
+
         optionGroup.addEventListener("click", (event) => {
             const target = event.target;
             if (!(target instanceof Element)) {
@@ -811,8 +888,11 @@
             const firstAttempt = !card.classList.contains("qb-answered");
             card.classList.add("qb-answered");
             card.classList.toggle("qb-answer-correct", answerIsCorrect);
+            card.dataset.qbSelectedIndex = String(options.indexOf(selectedOption));
             if (firstAttempt) {
                 updateProgress();
+                persistProgress();
+            } else {
                 persistProgress();
             }
             feedback.hidden = false;
